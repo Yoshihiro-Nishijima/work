@@ -419,6 +419,11 @@ Categories／Filters／ValueRangeFilterListは、それぞれ自機能の条件�
 Histogram側へ完成済みの条件を渡す。Histogramは共通条件の正本や全体統合を
 管理せず、受け取った条件から自FeatureのQueryを生成する。
 
+カテゴリ条件は共通設計書の意味を維持し、`categoryConditions: null`をカテゴリ条件なし、
+`categoryConditions: []`を該当カテゴリなし（0件）として扱う。Histogramはこの区別を
+保持してQuery／APIへ渡し、`null`と空配列の相互変換や空配列から全件取得への
+フォールバックを行わない。暫定HostでCategories条件を適用しない場合は`null`を渡す。
+
 ValueRangeFilterListは、受け取った統合条件のうちHistogram取得に必要な条件を使い、
 行順から`priorSliderConditions`を構成する。Providerへは条件変換済みの
 `DefectHistogramQuery`を渡し、Providerは条件の所有・論理解決・変換を行わず、
@@ -1676,7 +1681,7 @@ function buildDefectHistogramQuery(
     resultIdentity: ResultIdentity;
     snapshot: SnapshotReference;
     filterConditions: DefectFilterCondition[];
-    categoryConditions: DefectCategoryCondition[];
+    categoryConditions: DefectCategoryCondition[] | null;
   },
   row: ValueRangeFilterItemModel,
   priorSliderConditions: SliderCondition[],
@@ -1730,7 +1735,7 @@ type ValueRangeFilterListProps = {
   snapshotStatus: SnapshotPreparationStatus;
   snapshotError: string | null;
   filterConditions: DefectFilterCondition[];
-  categoryConditions: DefectCategoryCondition[];
+  categoryConditions: DefectCategoryCondition[] | null;
   onSliderConditionsChange?: (conditions: SliderCondition[]) => void;
 };
 
@@ -1765,7 +1770,9 @@ type RangeSliderProps = {
 
 暫定Hostと正式Hostは、同じ`ValueRangeFilterListProps`を用いてFeatureを呼び出す。
 暫定HostはIntegratedViewerの既存Filter状態を直接書き換えず、Filter条件は初期値の
-空配列として渡す。将来の正式Hostでは、親FeatureがFilter／Categoryの条件を渡し、
+空配列として渡す。Categories条件を適用しない暫定Hostは`categoryConditions: null`を
+渡す。`categoryConditions: []`は共通設計書に従い該当カテゴリなし（0件）を意味する。
+将来の正式Hostでは、親FeatureがFilter／Categoryの条件を渡し、
 `onSliderConditionsChange`でListが生成した有効なSlider条件を受け取って
 `DefectFilterConditionSet`へ統合する。
 
@@ -1832,10 +1839,14 @@ type DefectHistogramApiRequest = {
   snapshotId: string;
   field: DefectHistogramField;
   filterConditions: DefectFilterCondition[];
-  categoryConditions: DefectCategoryCondition[];
+  categoryConditions: DefectCategoryCondition[] | null;
   sliderConditions: SliderCondition[];
 };
 ```
+
+`categoryConditions`は`null`と空配列を区別して保持する。`null`はカテゴリ条件をQueryへ
+追加しない。空配列は0件条件であり、Backendは全件取得として扱ってはならない。
+この区別は共通条件設計書に従う。
 
 `sliderConditions`には対象行より前の有効な条件だけを格納する。自行の条件、
 全範囲の条件、未設定行やEmpty行から生成される条件は含めない。
@@ -2079,7 +2090,8 @@ Analysis Viewer内部の`DefectFilterCondition`は、既存Backendの
 `field`／`operator`／`value`形式を基礎とするUI非依存型として確定する。
 MUIの`GridFilterItem`はAnalysis Viewer内部Modelへ持ち込まない。
 Filters／Categoriesの具体的なfieldとoperatorは各Feature仕様確定時に追加するが、
-Histogram初期実装では両方を空配列として扱う。
+Histogram初期実装では`filterConditions`を空配列とし、
+`categoryConditions`は未適用を示す`null`として扱う。
 
 ### 18.3 実装着手条件
 
@@ -2091,14 +2103,16 @@ Histogram初期実装では両方を空配列として扱う。
 - 既存Histogram計算・Response意味・ログ方式は再利用する
 - Analysis ViewerのAtom、Hook、Query Service、Providerは専用実装とする
 - Slider変更ではRange集計APIを呼ばず、後続行Queryだけを再実行する
-- Filters／Categoriesの実条件は初期実装では空条件とする
+- Filter条件は初期実装で空配列とし、Categories条件は未適用を示す`null`とする
 
 このレビューにより、Histogram単体の初期実装とIntegratedViewer暫定Hostでの
 確認に必要な主要な差分は解消した。Filters／Categoriesの具体仕様は本スレッドの
 Histogram実装完了条件ではなく、後続Featureの設計時に確定する。
 
-本スレッドの対象範囲では、Filter条件・Category条件を空配列として扱うため、
-それらの具体型やUIを確定する必要はない。Histogramは、将来それらを受け取れる
+本スレッドの対象範囲では、Filter条件を空配列で受け取り、Categories条件は
+未適用を示す`null`で受け取る。カテゴリ条件の空配列は該当なし（0件）を意味するため、
+未適用の代替として使用しない。それらの具体型やUIを確定する必要はない。Histogramは、
+将来それらを受け取れる
 `DefectFilterConditionSet`とProvider境界だけを用意した状態で実装可能とする。
 
 ### 18.4 最終レビュー完了記録

@@ -218,7 +218,8 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - Allotment vertical、`height`／`min-height`／`overflow`の成立性
 - Chart初期基準値（幅320px、高さ280px、切替幅640px）の可読性・操作性
 - 既存IntegratedViewer機能への非影響
-- 初期Filter／Category条件を空配列で渡す接続可否
+- 初期`filterConditions: []`と`categoryConditions: null`の接続可否
+- `categoryConditions: []`が該当カテゴリなし（0件）として維持されること
 
 ### 完了条件
 

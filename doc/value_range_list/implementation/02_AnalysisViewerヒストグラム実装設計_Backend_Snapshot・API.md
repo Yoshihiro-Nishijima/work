@@ -39,6 +39,9 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 
 Histogram QueryはSnapshot ID、field、`filterConditions`、
 `categoryConditions`、先行Slider条件を受け取る。HTTP DTOと内部Queryは分離する。
+`categoryConditions: null`はカテゴリ条件を適用しない状態、`categoryConditions: []`は
+該当カテゴリなし（0件）として扱う。DTO検証・Query変換でこの区別を保持し、
+空配列を条件なしや全件取得へ正規化してはならない。
 
 ## 4. Snapshot
 

@@ -50,7 +50,9 @@ ComponentはAtom、Provider、APIを直接参照しない。
 ## 4. 暫定Host
 
 IntegratedViewerへ専用Featureを接続する。既存IntegratedViewer Histogramの
-Filter Operator連携は変更しない。初期HistogramではFilter／Category条件を空配列で渡す。
+Filter Operator連携は変更しない。初期Histogramでは`filterConditions`を空配列、
+`categoryConditions`を`null`で渡す。`categoryConditions: []`は該当カテゴリなし
+（0件）を表し、初期の条件なし状態には使用しない。
 
 HostはResultIdentityとSnapshot準備状態をFeatureへ渡し、Featureが公開するListを描画する。
 

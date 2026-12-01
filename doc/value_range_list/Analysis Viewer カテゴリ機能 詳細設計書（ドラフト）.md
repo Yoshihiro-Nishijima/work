@@ -39,33 +39,32 @@ Categories第2弾の責務は次のとおり。
 
 ## 3. カテゴリの対象範囲
 
-### 3.1 対象カテゴリ
+### 3.1 Categories一覧の表示対象
 
-Categoriesの画面表示・件数表示・選択対象は、次のカテゴリとする。
+Categories一覧は、現在のSnapshotとFilter／Slider条件に基づくDefectデータを集計し、
+そのデータに存在するカテゴリだけを表示する。該当データがない通常カテゴリは一覧に表示しない。
 
-- `UndefinedCategory`（内部値`0`、画面表示`undefined`）
-- 通常カテゴリ`1`〜`10`
+通常カテゴリ`1`〜`10`に加え、通常カテゴリへ分類できないデータが存在する場合は、
+`undefined`を1つのカテゴリとして表示する。`undefined`は件数確認および絞り込みの対象とする。
 
-### 3.2 対象外カテゴリ
-
-`Unknown`（内部値`-1`）は、Categoriesの画面表示・件数表示・選択対象外とする。
-
-ただし、`-1`は既存Histogramなどの内部分類として存在し得るため、
-既存Feature側の内部データから除去することは本設計の対象外とする。
+Category Settingは一覧とは独立して、各Areaの通常カテゴリ`1`〜`10`を設定対象とする。
+`undefined`は表示上の分類名として扱い、通常カテゴリの表示定義とは別管理とする。
 
 ### 3.3 UndefinedCategoryの命名
 
-既存実装では、内部値`0`がFeatureにより`Unclassified`または`undefined`と表示されている。
-Categoriesでは名称を統一し、次の対応とする。
+既存実装やデータには、`Unknown`（`-1`）、`Unclassified`（`0`）、
+欠損、範囲外、判定不能など、通常カテゴリへ分類できない値が存在し得る。
+Categoriesではこれらを表示上の`undefined`へ統一する。ただし、Query変換時に
+元の値を区別できるよう、内部の分類情報は失わない。
 
 | 項目 | 定義 |
 |---|---|
-| 内部値 | `0` |
-| 内部の正式名称 | `UndefinedCategory` |
+| 表示対象となる内部分類 | `-1`、`0`、欠損、範囲外、判定不能 |
+| 内部の分類 | 元の値・欠損状態を保持 |
 | 画面表示名 | `undefined` |
 
 `undefined`はJavaScriptの未指定値を表す値としては使用せず、
-カテゴリの表示ラベルとして扱う。
+カテゴリの表示ラベルおよびCategories上の論理カテゴリとして扱う。
 
 ## 4. Areaの概念
 
@@ -135,9 +134,12 @@ APIスコープ：resultKey
 カテゴリ情報は`AreaKey × categoryNo`単位で管理する。
 同じ`categoryNo`が複数Areaに存在する場合も、Area単位の別カテゴリとして扱う。
 
-Categories一覧におけるAreaの表示範囲、Areaの明示方法、Category Settingとの連携方法は
-未確定事項として扱う。管理単位が`AreaKey × categoryNo`であることと、
-画面上で全Areaを同時に表示することは同義としない。
+Categories一覧はResultから取得した全Areaを対象とし、Areaごとにグループ化して表示する。
+Areaは`areaNo`昇順、Area内の通常カテゴリはカテゴリ番号昇順とする。
+同一カテゴリ番号が複数Areaに存在する場合も、Area見出しにより識別できる。
+`undefined`は通常カテゴリの後に表示する。
+
+Area一覧に欠番がある場合は番号を詰めず、取得できたAreaのみ表示する。
 
 ## 6. 選択状態
 
@@ -148,19 +150,20 @@ Categories一覧におけるAreaの表示範囲、Areaの明示方法、Category
 概念モデルは次のとおり。
 
 ```ts
-Map<AreaKey, Set<CategoryNo>>
+Map<AreaKey, Set<CategorySelectionKey>>
 ```
 
-選択キーは`AreaKey`と`categoryNo`の組み合わせであり、
-`UndefinedCategory（0）`および通常カテゴリ`1`〜`10`を指定できる。
+`CategorySelectionKey`は通常カテゴリ番号または論理カテゴリ`undefined`を表す。
+`undefined`の選択は、内部の`-1`、`0`、欠損、範囲外、判定不能に対応する。
+表示されている`undefined`も通常カテゴリと同じくチェックボックスで選択できる。
 
 ### 6.2 初期選択状態
 
 Categories初回表示時は、対象カテゴリを全て選択済みとする。
 
-- 全Area・全カテゴリ選択状態：カテゴリ条件なし
+- 全Area・全カテゴリ選択状態：通常カテゴリおよび`undefined`を含む全カテゴリ条件
 - 一部選択状態：選択された`AreaKey × categoryNo`の集合を保持
-- 全解除状態：カテゴリ条件なしとして扱う
+- 全解除状態：空のカテゴリ条件として扱い、カテゴリ該当データは0件とする
 
 したがって、特定Areaの全カテゴリを選択し、他Areaのカテゴリを選択しない状態は、
 「そのAreaの欠陥のみを表示する」条件として表現できる。
@@ -181,18 +184,24 @@ Categories初回表示時は、対象カテゴリを全て選択済みとする�
 ### 6.4 Area間の条件合成
 
 Categoriesの選択条件は、選択された`AreaKey × categoryNo`を正規化した
-`categoryConditions`として第4弾へ公開する。
+`categoryConditions`として第4弾へ公開する。全解除時は空配列となるが、
+「カテゴリ条件なし」とは異なるため、親機能へは空集合であることを識別可能な状態として渡す。
 
 ```ts
 type DefectCategoryCondition = {
   areaKey: AreaKey;
-  categoryNo: CategoryNo;
+  category: {
+    kind: "categoryNo";
+    value: CategoryNo;
+  } | {
+    kind: "undefined";
+  };
 };
 ```
 
-`categoryConditions`は選択対象の配列であり、同一Area内・Area間のAND／ORなどの
-論理規則を配列の形や並び順に埋め込まない。論理規則と`defectClass`への変換は、
-親機能の共通条件解決層で扱う。
+`categoryConditions`は選択対象の配列であり、同一Area内・Area間ともにORで統合する。
+配列の形や並び順に論理規則を埋め込まず、共通条件解決層で条件として解釈する。
+`undefined`は共通条件解決層で内部分類値のOR条件またはBackendの未分類条件へ変換する。
 
 ### 6.5 外部参照用の公開情報と変換境界
 
@@ -226,7 +235,8 @@ Categories
 ### 7.1 編集・保存単位
 
 Category Settingは、対象Resultに含まれる全Inspection Areaを対象とし、
-Areaごとの全対象カテゴリを編集できる。
+Areaごとの通常カテゴリ`1`〜`10`を編集できる。`undefined`は一覧上の論理カテゴリとして
+表示するが、通常カテゴリの表示定義編集対象には含めない。
 
 画面上はArea単位の切り替えまたはグルーピングにより、全Areaのカテゴリ定義を
 編集可能とする。Area切り替え時に、切り替え前Areaの編集状態を保持する。
@@ -425,12 +435,12 @@ Backendは保存時に再検証・既定値補完・正規化を行う。
 
 Areaごとの色表現は、Appendixの次の3パターンを前提とする。
 
-- Area1：単色
-- Area2：縦ストライプ
-- Area3：横ストライプ
+- Area 1：単色
+- Area 2：縦ストライプ
+- Area 3：横ストライプ
 
-ただし、色パターンの描画仕様、Area4以降の扱い、具体的な表示生成式は、
-追加の設計論点として扱う。
+Area 4以降は、3パターンをArea番号に応じて循環適用する。
+具体的な描画生成式は実装時に確定する。
 
 ## 11. 既存実装から踏襲する方針
 
@@ -501,7 +511,7 @@ Result変更時は、旧Resultの定義、選択状態、下書き、取得・�
 新しい`resultKey`で全Area取得を開始する。取得成功後に次の順で初期化する。
 
 1. Backendの確定済み定義を`categoryDefinitions`へ反映
-2. 対象カテゴリを全選択状態として`categorySelectionByArea`を生成
+2. Categories一覧で取得できた対象カテゴリを全選択状態として`categorySelectionByArea`を生成
 3. 確定済み定義から`draftCategoryDefinitions`を生成
 
 新Resultの取得に失敗した場合は、定義・選択状態を未初期化のまま保持し、
@@ -532,29 +542,11 @@ Apply成功時はBackend Responseを確定済み定義と現在値へ反映す�
 
 #### 1. Categories一覧とCategory Settingの画面利用イメージ
 
-案1・案2の記載だけでは、Categories一覧におけるAreaの扱いと、
-Category Settingとの画面連携が確定できないため、次を確認する。
-
-- Category SettingでAreaを選択した場合、Categories一覧には選択Areaのカテゴリだけを表示するのか
-- Categories一覧に全Area × 全カテゴリを同時に表示し、Areaを明示してカテゴリを選択するのか
-- 全Area × 全カテゴリは、設定上は扱えるが画面には同時表示しない
-  （潜在的に取り扱う）のか、画面上でも明示的に取り扱うのか
-- Categories一覧でAreaを選択する場合、Area選択はCategories一覧内で行うのか、
-  Category Settingなどの別画面で行うのか
-- Category Settingは表示定義を編集する子画面であり、Area選択がCategories一覧の
-  表示範囲や絞り込み条件に影響するのか
-- 特定Areaの欠陥だけを表示する操作は、どの画面で、どの操作により実行するのか
-- Categories一覧とCategory Settingを開いた直後の初期表示範囲は何か
-
-確認結果に応じて、Categories一覧の表示単位、Area選択状態、カテゴリ選択状態、
-Category Settingとの連携境界を確定する。
+Categories一覧はCategory SettingのArea選択とは独立して、Resultから取得した全Areaを
+Areaごとにグループ化して表示する。Area選択は表示定義の編集対象を切り替えるために
+使用し、Categories一覧の絞り込み条件には反映しない。
 
 #### 2. Areaごとの色パターン
-
-- Area 1〜3の既定パターン（単色・縦ストライプ・横ストライプ）でよいか
-- Area 4以降の既定パターンをどのように扱うか
-  （パターン循環、追加パターン、任意選択など）
-- 色パターンの具体的な表示方法で問題ないか
 
 #### 3. CategoryName／Commentの入力制約
 

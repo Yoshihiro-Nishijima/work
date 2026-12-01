@@ -54,12 +54,14 @@ Histogram ──┘      ├─ 共通条件を統合
 ```ts
 type DefectFilterConditionSet = {
   filterConditions: DefectFilterCondition[];
-  categoryConditions: DefectCategoryCondition[];
+  categoryConditions: DefectCategoryCondition[] | null;
   sliderConditions: SliderCondition[];
 };
 ```
 
-このモデルは条件を表現・保持する共通定義であり、Backend Queryへの変換処理を内包しない。
+`categoryConditions`は、`null`をカテゴリ条件なし、空配列をカテゴリ該当なし
+（0件）として扱う。このモデルは条件を表現・保持する共通定義であり、
+Backend Queryへの変換処理を内包しない。
 
 ### 3.2 Categoriesの公開条件
 
@@ -69,7 +71,12 @@ Categoriesは、カテゴリ固有の選択状態と、共通条件として正�
 ```ts
 type DefectCategoryCondition = {
   areaKey: AreaKey;
-  categoryNo: CategoryNo;
+  category: {
+    kind: "categoryNo";
+    value: CategoryNo;
+  } | {
+    kind: "undefined";
+  };
 };
 ```
 
@@ -85,7 +92,8 @@ categoryConditions
 親機能は`categoryConditions`を参照する。
 
 `defectClass`はCategoriesの公開モデルには含めない。
-`categoryNo`から`defectClass`への変換は親機能の共通条件解決層で一元管理する。
+通常カテゴリの`categoryNo`および論理カテゴリ`undefined`からBackend条件への変換は、
+親機能の共通条件解決層で一元管理する。
 
 ### 3.3 Filtersの公開条件
 
@@ -119,8 +127,8 @@ Filter条件
   AND Slider条件
 ```
 
-ただし、Categories内部の複数条件については、全Area × 全カテゴリの画面取扱いと
-密接に関係するため、同一Area内・Area間のAND／OR規則は別途確定する。
+Categories内部の複数条件は、同一Area内・Area間ともにORで合成する。
+Filter条件およびSlider条件との間は、従来どおりANDで合成する。
 
 ## 5. 条件解決・Query変換
 
@@ -148,15 +156,17 @@ Backend向けの意味条件
 各Featureは、共通条件解決層が作成した条件を、自FeatureのAPIまたはQuery形式へ
 変換する。各Featureが個別に`categoryNo`から`defectClass`へ変換する方式は採用しない。
 
-### 5.2 空条件
+### 5.2 カテゴリ条件の空集合と条件なし
 
-次の場合、カテゴリ条件はSnapshotへの追加絞り込みを行わない。
+Categoriesの全未選択は、カテゴリ条件の空集合として扱う。これは「カテゴリ条件なし」
+とは異なり、カテゴリに該当するデータを0件とする。
 
-- 全対象カテゴリが選択されている
-- Categoriesの選択条件が空である
+一方、全選択は通常カテゴリおよび`undefined`を含む全カテゴリを明示的に選択した状態である。
+`undefined`は、`Unknown`（`-1`）、`Unclassified`（`0`）、欠損、範囲外、判定不能を
+表示上まとめた論理カテゴリであり、条件解決層で内部値のOR条件またはBackendの未分類条件へ変換する。
 
-全解除状態もカテゴリ条件なしとして扱う。カテゴリ条件なしは、Snapshotへの追加絞り込みを
-行わないことを意味する。
+カテゴリ条件自体を適用しない「条件なし」は、全未選択とは別の状態として、
+`categoryConditions: null`で明示的に表現する。
 
 ### 5.3 条件世代
 
@@ -231,17 +241,14 @@ React Context Providerは導入しない。
 
 ### 9.1 要件・業務仕様に依存する事項
 
-- Categories一覧とCategory SettingにおけるAreaの表示・選択方式
 - `AreaKey`の正式な共通業務概念としての契約
-- 同一Area内の複数カテゴリのAND／OR
-- 複数Areaにまたがるカテゴリ条件のAND／OR
-- 全解除状態を「条件なし」とするか、結果0件とするか
-- 特定Areaのみを対象とするUI操作と条件表現
+- `undefined`に対応する内部分類値をBackend Queryへ変換する具体的な規則
+- カテゴリ条件なし（`null`）を設定する親機能側のUI操作
 
 ### 9.2 第4弾の実装設計で確定する事項
 
 - 共通条件解決層の配置（親Feature内のDomain／Service／Utility等）
-- `categoryNo`から`defectClass`への具体的な対応表・変換規則
+- `categoryNo`および`undefined`からBackend Queryへの具体的な対応表・変換規則
 - Backend Query形式とFeature別Adapterの構造
 - Filter条件とCategory条件の具体的な組合せ
 - 条件変更時の再取得・再集計対象

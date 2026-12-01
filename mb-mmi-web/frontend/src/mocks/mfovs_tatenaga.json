@@ -1,0 +1,2795 @@
+[
+	{
+		"mfovNo": 1,
+		"mfovX": 4104237,
+		"mfovY": 816212,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 2,
+		"mfovX": 4206237,
+		"mfovY": 764212,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 3,
+		"mfovX": 4302237,
+		"mfovY": 826612,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 4,
+		"mfovX": 4404237,
+		"mfovY": 774612,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 5,
+		"mfovX": 4506237,
+		"mfovY": 722612,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 6,
+		"mfovX": 4602237,
+		"mfovY": 785012,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 7,
+		"mfovX": 4704237,
+		"mfovY": 733012,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 8,
+		"mfovX": 4800237,
+		"mfovY": 795412,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 9,
+		"mfovX": 4902237,
+		"mfovY": 743412,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 10,
+		"mfovX": 4998237,
+		"mfovY": 805812,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 11,
+		"mfovX": 5100237,
+		"mfovY": 753812,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 12,
+		"mfovX": 5196237,
+		"mfovY": 816212,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 13,
+		"mfovX": 5298237,
+		"mfovY": 764212,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 14,
+		"mfovX": 5394237,
+		"mfovY": 826612,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 15,
+		"mfovX": 5496237,
+		"mfovY": 774612,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 16,
+		"mfovX": 5598237,
+		"mfovY": 722612,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 17,
+		"mfovX": 5694237,
+		"mfovY": 785012,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 18,
+		"mfovX": 5796237,
+		"mfovY": 733012,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 19,
+		"mfovX": 5892237,
+		"mfovY": 795412,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 20,
+		"mfovX": 5994237,
+		"mfovY": 743412,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 21,
+		"mfovX": 6090237,
+		"mfovY": 805812,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 22,
+		"mfovX": 6084127,
+		"mfovY": 920402,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 23,
+		"mfovX": 5988127,
+		"mfovY": 858002,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 24,
+		"mfovX": 5886127,
+		"mfovY": 910002,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 25,
+		"mfovX": 5790127,
+		"mfovY": 847602,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 26,
+		"mfovX": 5688127,
+		"mfovY": 899602,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 27,
+		"mfovX": 5592127,
+		"mfovY": 837202,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 28,
+		"mfovX": 5490127,
+		"mfovY": 889202,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 29,
+		"mfovX": 5388127,
+		"mfovY": 941202,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 30,
+		"mfovX": 5292127,
+		"mfovY": 878802,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 31,
+		"mfovX": 5190127,
+		"mfovY": 930802,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 32,
+		"mfovX": 5094127,
+		"mfovY": 868402,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 33,
+		"mfovX": 4992127,
+		"mfovY": 920402,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 34,
+		"mfovX": 4896127,
+		"mfovY": 858002,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 35,
+		"mfovX": 4794127,
+		"mfovY": 910002,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 36,
+		"mfovX": 4698127,
+		"mfovY": 847602,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 37,
+		"mfovX": 4596127,
+		"mfovY": 899602,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 38,
+		"mfovX": 4500127,
+		"mfovY": 837202,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 39,
+		"mfovX": 4398127,
+		"mfovY": 889202,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 40,
+		"mfovX": 4296127,
+		"mfovY": 941202,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 41,
+		"mfovX": 4200127,
+		"mfovY": 878802,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 42,
+		"mfovX": 4098327,
+		"mfovY": 929270,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 43,
+		"mfovX": 4092417,
+		"mfovY": 1042329,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 44,
+		"mfovX": 4194017,
+		"mfovY": 993392,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 45,
+		"mfovX": 4290017,
+		"mfovY": 1055792,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 46,
+		"mfovX": 4392017,
+		"mfovY": 1003792,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 47,
+		"mfovX": 4494017,
+		"mfovY": 951792,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 48,
+		"mfovX": 4590017,
+		"mfovY": 1014192,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 49,
+		"mfovX": 4692017,
+		"mfovY": 962192,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 50,
+		"mfovX": 4788017,
+		"mfovY": 1024592,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 51,
+		"mfovX": 4890017,
+		"mfovY": 972592,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 52,
+		"mfovX": 4986017,
+		"mfovY": 1034992,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 53,
+		"mfovX": 5088017,
+		"mfovY": 982992,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 54,
+		"mfovX": 5184017,
+		"mfovY": 1045392,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 55,
+		"mfovX": 5286017,
+		"mfovY": 993392,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 56,
+		"mfovX": 5382017,
+		"mfovY": 1055792,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 57,
+		"mfovX": 5484017,
+		"mfovY": 1003792,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 58,
+		"mfovX": 5586017,
+		"mfovY": 951792,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 59,
+		"mfovX": 5682017,
+		"mfovY": 1014192,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 60,
+		"mfovX": 5784017,
+		"mfovY": 962192,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 61,
+		"mfovX": 5880017,
+		"mfovY": 1024592,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 62,
+		"mfovX": 5982017,
+		"mfovY": 972592,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 63,
+		"mfovX": 6078017,
+		"mfovY": 1034992,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 64,
+		"mfovX": 6071907,
+		"mfovY": 1149582,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 65,
+		"mfovX": 5975907,
+		"mfovY": 1087182,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 66,
+		"mfovX": 5873907,
+		"mfovY": 1139182,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 67,
+		"mfovX": 5777907,
+		"mfovY": 1076782,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 68,
+		"mfovX": 5675907,
+		"mfovY": 1128782,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 69,
+		"mfovX": 5579907,
+		"mfovY": 1066382,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 70,
+		"mfovX": 5477907,
+		"mfovY": 1118382,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 71,
+		"mfovX": 5375907,
+		"mfovY": 1170382,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 72,
+		"mfovX": 5279907,
+		"mfovY": 1107982,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 73,
+		"mfovX": 5177907,
+		"mfovY": 1159982,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 74,
+		"mfovX": 5081907,
+		"mfovY": 1097582,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 75,
+		"mfovX": 4979907,
+		"mfovY": 1149582,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 76,
+		"mfovX": 4883907,
+		"mfovY": 1087182,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 77,
+		"mfovX": 4781907,
+		"mfovY": 1139182,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 78,
+		"mfovX": 4685907,
+		"mfovY": 1076782,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 79,
+		"mfovX": 4583907,
+		"mfovY": 1128782,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 80,
+		"mfovX": 4487907,
+		"mfovY": 1066382,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 81,
+		"mfovX": 4385907,
+		"mfovY": 1118382,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 82,
+		"mfovX": 4283907,
+		"mfovY": 1170382,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 83,
+		"mfovX": 4187907,
+		"mfovY": 1107982,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 84,
+		"mfovX": 4086507,
+		"mfovY": 1155387,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 85,
+		"mfovX": 4080597,
+		"mfovY": 1268445,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 86,
+		"mfovX": 4181797,
+		"mfovY": 1222572,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 87,
+		"mfovX": 4277797,
+		"mfovY": 1284972,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 88,
+		"mfovX": 4379797,
+		"mfovY": 1232972,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 89,
+		"mfovX": 4481797,
+		"mfovY": 1180972,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 90,
+		"mfovX": 4577797,
+		"mfovY": 1243372,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 91,
+		"mfovX": 4679797,
+		"mfovY": 1191372,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 92,
+		"mfovX": 4775797,
+		"mfovY": 1253772,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 93,
+		"mfovX": 4877797,
+		"mfovY": 1201772,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 94,
+		"mfovX": 4973797,
+		"mfovY": 1264172,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 95,
+		"mfovX": 5075797,
+		"mfovY": 1212172,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 96,
+		"mfovX": 5171797,
+		"mfovY": 1274572,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 97,
+		"mfovX": 5273797,
+		"mfovY": 1222572,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 98,
+		"mfovX": 5369797,
+		"mfovY": 1284972,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 99,
+		"mfovX": 5471797,
+		"mfovY": 1232972,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 100,
+		"mfovX": 5573797,
+		"mfovY": 1180972,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 101,
+		"mfovX": 5669797,
+		"mfovY": 1243372,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 102,
+		"mfovX": 5771797,
+		"mfovY": 1191372,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 103,
+		"mfovX": 5867797,
+		"mfovY": 1253772,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 104,
+		"mfovX": 5969797,
+		"mfovY": 1201772,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 105,
+		"mfovX": 6065797,
+		"mfovY": 1264172,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 106,
+		"mfovX": 6059687,
+		"mfovY": 1378762,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 107,
+		"mfovX": 5963687,
+		"mfovY": 1316362,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 108,
+		"mfovX": 5861687,
+		"mfovY": 1368362,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 109,
+		"mfovX": 5765687,
+		"mfovY": 1305962,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 110,
+		"mfovX": 5663687,
+		"mfovY": 1357962,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 111,
+		"mfovX": 5567687,
+		"mfovY": 1295562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 112,
+		"mfovX": 5465687,
+		"mfovY": 1347562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 113,
+		"mfovX": 5363687,
+		"mfovY": 1399562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 114,
+		"mfovX": 5267687,
+		"mfovY": 1337162,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 115,
+		"mfovX": 5165687,
+		"mfovY": 1389162,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 116,
+		"mfovX": 5069687,
+		"mfovY": 1326762,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 117,
+		"mfovX": 4967687,
+		"mfovY": 1378762,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 118,
+		"mfovX": 4871687,
+		"mfovY": 1316362,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 119,
+		"mfovX": 4769687,
+		"mfovY": 1368362,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 120,
+		"mfovX": 4673687,
+		"mfovY": 1305962,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 121,
+		"mfovX": 4571687,
+		"mfovY": 1357962,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 122,
+		"mfovX": 4475687,
+		"mfovY": 1295562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 123,
+		"mfovX": 4373687,
+		"mfovY": 1347562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 124,
+		"mfovX": 4271687,
+		"mfovY": 1399562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 125,
+		"mfovX": 4175687,
+		"mfovY": 1337162,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 126,
+		"mfovX": 4074687,
+		"mfovY": 1381504,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 127,
+		"mfovX": 4068777,
+		"mfovY": 1494562,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 128,
+		"mfovX": 4169577,
+		"mfovY": 1451752,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 129,
+		"mfovX": 4265577,
+		"mfovY": 1514152,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 130,
+		"mfovX": 4367577,
+		"mfovY": 1462152,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 131,
+		"mfovX": 4469577,
+		"mfovY": 1410152,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 132,
+		"mfovX": 4565577,
+		"mfovY": 1472552,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 133,
+		"mfovX": 4667577,
+		"mfovY": 1420552,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 134,
+		"mfovX": 4763577,
+		"mfovY": 1482952,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 135,
+		"mfovX": 4865577,
+		"mfovY": 1430952,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 136,
+		"mfovX": 4961577,
+		"mfovY": 1493352,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 137,
+		"mfovX": 5063577,
+		"mfovY": 1441352,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 138,
+		"mfovX": 5159577,
+		"mfovY": 1503752,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 139,
+		"mfovX": 5261577,
+		"mfovY": 1451752,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 140,
+		"mfovX": 5357577,
+		"mfovY": 1514152,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 141,
+		"mfovX": 5459577,
+		"mfovY": 1462152,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 142,
+		"mfovX": 5561577,
+		"mfovY": 1410152,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 143,
+		"mfovX": 5657577,
+		"mfovY": 1472552,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 144,
+		"mfovX": 5759577,
+		"mfovY": 1420552,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 145,
+		"mfovX": 5855577,
+		"mfovY": 1482952,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 146,
+		"mfovX": 5957577,
+		"mfovY": 1430952,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 147,
+		"mfovX": 6053577,
+		"mfovY": 1493352,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 148,
+		"mfovX": 6047467,
+		"mfovY": 1607942,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 149,
+		"mfovX": 5951467,
+		"mfovY": 1545542,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 150,
+		"mfovX": 5849467,
+		"mfovY": 1597542,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 151,
+		"mfovX": 5753467,
+		"mfovY": 1535142,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 152,
+		"mfovX": 5651467,
+		"mfovY": 1587142,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 153,
+		"mfovX": 5555467,
+		"mfovY": 1524742,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 154,
+		"mfovX": 5453467,
+		"mfovY": 1576742,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 155,
+		"mfovX": 5351467,
+		"mfovY": 1628742,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 156,
+		"mfovX": 5255467,
+		"mfovY": 1566342,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 157,
+		"mfovX": 5153467,
+		"mfovY": 1618342,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 158,
+		"mfovX": 5057467,
+		"mfovY": 1555942,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 159,
+		"mfovX": 4955467,
+		"mfovY": 1607942,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 160,
+		"mfovX": 4859467,
+		"mfovY": 1545542,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 161,
+		"mfovX": 4757467,
+		"mfovY": 1597542,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 162,
+		"mfovX": 4661467,
+		"mfovY": 1535142,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 163,
+		"mfovX": 4559467,
+		"mfovY": 1587142,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 164,
+		"mfovX": 4463467,
+		"mfovY": 1524742,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 165,
+		"mfovX": 4361467,
+		"mfovY": 1576742,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 166,
+		"mfovX": 4259467,
+		"mfovY": 1628742,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 167,
+		"mfovX": 4163467,
+		"mfovY": 1566342,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 168,
+		"mfovX": 4062867,
+		"mfovY": 1607620,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 169,
+		"mfovX": 4056957,
+		"mfovY": 1720678,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 170,
+		"mfovX": 4157357,
+		"mfovY": 1680932,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 171,
+		"mfovX": 4253357,
+		"mfovY": 1743332,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 172,
+		"mfovX": 4355357,
+		"mfovY": 1691332,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 173,
+		"mfovX": 4457357,
+		"mfovY": 1639332,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 174,
+		"mfovX": 4553357,
+		"mfovY": 1701732,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 175,
+		"mfovX": 4655357,
+		"mfovY": 1649732,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 176,
+		"mfovX": 4751357,
+		"mfovY": 1712132,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 177,
+		"mfovX": 4853357,
+		"mfovY": 1660132,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 178,
+		"mfovX": 4949357,
+		"mfovY": 1722532,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 179,
+		"mfovX": 5051357,
+		"mfovY": 1670532,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 180,
+		"mfovX": 5147357,
+		"mfovY": 1732932,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 181,
+		"mfovX": 5249357,
+		"mfovY": 1680932,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 182,
+		"mfovX": 5345357,
+		"mfovY": 1743332,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 183,
+		"mfovX": 5447357,
+		"mfovY": 1691332,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 184,
+		"mfovX": 5549357,
+		"mfovY": 1639332,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 185,
+		"mfovX": 5645357,
+		"mfovY": 1701732,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 186,
+		"mfovX": 5747357,
+		"mfovY": 1649732,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 187,
+		"mfovX": 5843357,
+		"mfovY": 1712132,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 188,
+		"mfovX": 5945357,
+		"mfovY": 1660132,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 189,
+		"mfovX": 6041357,
+		"mfovY": 1722532,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 190,
+		"mfovX": 6035247,
+		"mfovY": 1837122,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 191,
+		"mfovX": 5939247,
+		"mfovY": 1774722,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 192,
+		"mfovX": 5837247,
+		"mfovY": 1826722,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 193,
+		"mfovX": 5741247,
+		"mfovY": 1764322,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 194,
+		"mfovX": 5639247,
+		"mfovY": 1816322,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 195,
+		"mfovX": 5543247,
+		"mfovY": 1753922,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 196,
+		"mfovX": 5441247,
+		"mfovY": 1805922,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 197,
+		"mfovX": 5339247,
+		"mfovY": 1857922,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 198,
+		"mfovX": 5243247,
+		"mfovY": 1795522,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 199,
+		"mfovX": 5141247,
+		"mfovY": 1847522,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 200,
+		"mfovX": 5045247,
+		"mfovY": 1785122,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 201,
+		"mfovX": 4943247,
+		"mfovY": 1837122,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 202,
+		"mfovX": 4847247,
+		"mfovY": 1774722,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 203,
+		"mfovX": 4745247,
+		"mfovY": 1826722,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 204,
+		"mfovX": 4649247,
+		"mfovY": 1764322,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 205,
+		"mfovX": 4547247,
+		"mfovY": 1816322,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 206,
+		"mfovX": 4451247,
+		"mfovY": 1753922,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 207,
+		"mfovX": 4349247,
+		"mfovY": 1805922,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 208,
+		"mfovX": 4247247,
+		"mfovY": 1857922,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 209,
+		"mfovX": 4151247,
+		"mfovY": 1795522,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 210,
+		"mfovX": 4051047,
+		"mfovY": 1833737,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 211,
+		"mfovX": 4045137,
+		"mfovY": 1946795,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 212,
+		"mfovX": 4145137,
+		"mfovY": 1910112,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 213,
+		"mfovX": 4241137,
+		"mfovY": 1972512,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 214,
+		"mfovX": 4343137,
+		"mfovY": 1920512,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 215,
+		"mfovX": 4445137,
+		"mfovY": 1868512,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 216,
+		"mfovX": 4541137,
+		"mfovY": 1930912,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 217,
+		"mfovX": 4643137,
+		"mfovY": 1878912,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 218,
+		"mfovX": 4739137,
+		"mfovY": 1941312,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 219,
+		"mfovX": 4841137,
+		"mfovY": 1889312,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 220,
+		"mfovX": 4937137,
+		"mfovY": 1951712,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 221,
+		"mfovX": 5039137,
+		"mfovY": 1899712,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 222,
+		"mfovX": 5135137,
+		"mfovY": 1962112,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 223,
+		"mfovX": 5237137,
+		"mfovY": 1910112,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 224,
+		"mfovX": 5333137,
+		"mfovY": 1972512,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 225,
+		"mfovX": 5435137,
+		"mfovY": 1920512,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 226,
+		"mfovX": 5537137,
+		"mfovY": 1868512,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 227,
+		"mfovX": 5633137,
+		"mfovY": 1930912,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 228,
+		"mfovX": 5735137,
+		"mfovY": 1878912,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 229,
+		"mfovX": 5831137,
+		"mfovY": 1941312,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 230,
+		"mfovX": 5933137,
+		"mfovY": 1889312,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 231,
+		"mfovX": 6029137,
+		"mfovY": 1951712,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 232,
+		"mfovX": 6128537,
+		"mfovY": 1988073,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 233,
+		"mfovX": 6023027,
+		"mfovY": 2066302,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 234,
+		"mfovX": 5927027,
+		"mfovY": 2003902,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 235,
+		"mfovX": 5825027,
+		"mfovY": 2055902,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 236,
+		"mfovX": 5729027,
+		"mfovY": 1993502,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 237,
+		"mfovX": 5627027,
+		"mfovY": 2045502,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 238,
+		"mfovX": 5531027,
+		"mfovY": 1983102,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 239,
+		"mfovX": 5429027,
+		"mfovY": 2035102,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 240,
+		"mfovX": 5327027,
+		"mfovY": 2087102,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 241,
+		"mfovX": 5231027,
+		"mfovY": 2024702,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 242,
+		"mfovX": 5129027,
+		"mfovY": 2076702,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 243,
+		"mfovX": 5033027,
+		"mfovY": 2014302,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 244,
+		"mfovX": 4931027,
+		"mfovY": 2066302,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 245,
+		"mfovX": 4835027,
+		"mfovY": 2003902,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 246,
+		"mfovX": 4733027,
+		"mfovY": 2055902,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 247,
+		"mfovX": 4637027,
+		"mfovY": 1993502,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 248,
+		"mfovX": 4535027,
+		"mfovY": 2045502,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 249,
+		"mfovX": 4439027,
+		"mfovY": 1983102,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 250,
+		"mfovX": 4337027,
+		"mfovY": 2035102,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 251,
+		"mfovX": 4235027,
+		"mfovY": 2087102,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 252,
+		"mfovX": 4139027,
+		"mfovY": 2024702,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 253,
+		"mfovX": 4039227,
+		"mfovY": 2059853,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 254,
+		"mfovX": 4033317,
+		"mfovY": 2172912,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 255,
+		"mfovX": 4132917,
+		"mfovY": 2139292,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 256,
+		"mfovX": 4228917,
+		"mfovY": 2201692,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 257,
+		"mfovX": 4330917,
+		"mfovY": 2149692,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 258,
+		"mfovX": 4432917,
+		"mfovY": 2097692,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 259,
+		"mfovX": 4528917,
+		"mfovY": 2160092,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 260,
+		"mfovX": 4630917,
+		"mfovY": 2108092,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 261,
+		"mfovX": 4726917,
+		"mfovY": 2170492,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 262,
+		"mfovX": 4828917,
+		"mfovY": 2118492,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 263,
+		"mfovX": 4924917,
+		"mfovY": 2180892,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 264,
+		"mfovX": 5026917,
+		"mfovY": 2128892,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 265,
+		"mfovX": 5122917,
+		"mfovY": 2191292,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 266,
+		"mfovX": 5224917,
+		"mfovY": 2139292,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 267,
+		"mfovX": 5320917,
+		"mfovY": 2201692,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 268,
+		"mfovX": 5422917,
+		"mfovY": 2149692,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 269,
+		"mfovX": 5524917,
+		"mfovY": 2097692,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 270,
+		"mfovX": 5620917,
+		"mfovY": 2160092,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 271,
+		"mfovX": 5722917,
+		"mfovY": 2108092,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 272,
+		"mfovX": 5818917,
+		"mfovY": 2170492,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 273,
+		"mfovX": 5920917,
+		"mfovY": 2118492,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 274,
+		"mfovX": 6016917,
+		"mfovY": 2180892,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 275,
+		"mfovX": 6122427,
+		"mfovY": 2102663,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 276,
+		"mfovX": 6116317,
+		"mfovY": 2217253,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 277,
+		"mfovX": 6010807,
+		"mfovY": 2295482,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 278,
+		"mfovX": 5914807,
+		"mfovY": 2233082,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 279,
+		"mfovX": 5812807,
+		"mfovY": 2285082,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 280,
+		"mfovX": 5716807,
+		"mfovY": 2222682,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 281,
+		"mfovX": 5614807,
+		"mfovY": 2274682,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 282,
+		"mfovX": 5518807,
+		"mfovY": 2212282,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 283,
+		"mfovX": 5416807,
+		"mfovY": 2264282,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 284,
+		"mfovX": 5314807,
+		"mfovY": 2316282,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 285,
+		"mfovX": 5218807,
+		"mfovY": 2253882,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 286,
+		"mfovX": 5116807,
+		"mfovY": 2305882,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 287,
+		"mfovX": 5020807,
+		"mfovY": 2243482,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 288,
+		"mfovX": 4918807,
+		"mfovY": 2295482,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 289,
+		"mfovX": 4822807,
+		"mfovY": 2233082,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 290,
+		"mfovX": 4720807,
+		"mfovY": 2285082,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 291,
+		"mfovX": 4624807,
+		"mfovY": 2222682,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 292,
+		"mfovX": 4522807,
+		"mfovY": 2274682,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 293,
+		"mfovX": 4426807,
+		"mfovY": 2212282,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 294,
+		"mfovX": 4324807,
+		"mfovY": 2264282,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 295,
+		"mfovX": 4222807,
+		"mfovY": 2316282,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 296,
+		"mfovX": 4126807,
+		"mfovY": 2253882,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 297,
+		"mfovX": 4027407,
+		"mfovY": 2285970,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 298,
+		"mfovX": 4021497,
+		"mfovY": 2399028,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 299,
+		"mfovX": 4120697,
+		"mfovY": 2368472,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 300,
+		"mfovX": 4216697,
+		"mfovY": 2430872,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 301,
+		"mfovX": 4318697,
+		"mfovY": 2378872,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 302,
+		"mfovX": 4420697,
+		"mfovY": 2326872,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 303,
+		"mfovX": 4516697,
+		"mfovY": 2389272,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 304,
+		"mfovX": 4618697,
+		"mfovY": 2337272,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 305,
+		"mfovX": 4714697,
+		"mfovY": 2399672,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 306,
+		"mfovX": 4816697,
+		"mfovY": 2347672,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 307,
+		"mfovX": 4912697,
+		"mfovY": 2410072,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 308,
+		"mfovX": 5014697,
+		"mfovY": 2358072,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 309,
+		"mfovX": 5110697,
+		"mfovY": 2420472,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 310,
+		"mfovX": 5212697,
+		"mfovY": 2368472,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 311,
+		"mfovX": 5308697,
+		"mfovY": 2430872,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 312,
+		"mfovX": 5410697,
+		"mfovY": 2378872,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 313,
+		"mfovX": 5512697,
+		"mfovY": 2326872,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 314,
+		"mfovX": 5608697,
+		"mfovY": 2389272,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 315,
+		"mfovX": 5710697,
+		"mfovY": 2337272,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 316,
+		"mfovX": 5806697,
+		"mfovY": 2399672,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 317,
+		"mfovX": 5908697,
+		"mfovY": 2347672,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 318,
+		"mfovX": 6004697,
+		"mfovY": 2410072,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 319,
+		"mfovX": 6110207,
+		"mfovY": 2331843,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 320,
+		"mfovX": 6104097,
+		"mfovY": 2446433,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 321,
+		"mfovX": 5998587,
+		"mfovY": 2524662,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 322,
+		"mfovX": 5902587,
+		"mfovY": 2462262,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 323,
+		"mfovX": 5800587,
+		"mfovY": 2514262,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 324,
+		"mfovX": 5704587,
+		"mfovY": 2451862,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 325,
+		"mfovX": 5602587,
+		"mfovY": 2503862,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 326,
+		"mfovX": 5506587,
+		"mfovY": 2441462,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 327,
+		"mfovX": 5404587,
+		"mfovY": 2493462,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 328,
+		"mfovX": 5302587,
+		"mfovY": 2545462,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 329,
+		"mfovX": 5206587,
+		"mfovY": 2483062,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 330,
+		"mfovX": 5104587,
+		"mfovY": 2535062,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 331,
+		"mfovX": 5008587,
+		"mfovY": 2472662,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 332,
+		"mfovX": 4906587,
+		"mfovY": 2524662,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 333,
+		"mfovX": 4810587,
+		"mfovY": 2462262,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 334,
+		"mfovX": 4708587,
+		"mfovY": 2514262,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 335,
+		"mfovX": 4612587,
+		"mfovY": 2451862,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 336,
+		"mfovX": 4510587,
+		"mfovY": 2503862,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 337,
+		"mfovX": 4414587,
+		"mfovY": 2441462,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 338,
+		"mfovX": 4312587,
+		"mfovY": 2493462,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 339,
+		"mfovX": 4210587,
+		"mfovY": 2545462,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 340,
+		"mfovX": 4114587,
+		"mfovY": 2483062,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 341,
+		"mfovX": 4015587,
+		"mfovY": 2512087,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 342,
+		"mfovX": 4009677,
+		"mfovY": 2625145,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 343,
+		"mfovX": 4108477,
+		"mfovY": 2597652,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 344,
+		"mfovX": 4204477,
+		"mfovY": 2660052,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 345,
+		"mfovX": 4306477,
+		"mfovY": 2608052,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 346,
+		"mfovX": 4408477,
+		"mfovY": 2556052,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 347,
+		"mfovX": 4504477,
+		"mfovY": 2618452,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 348,
+		"mfovX": 4606477,
+		"mfovY": 2566452,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 349,
+		"mfovX": 4702477,
+		"mfovY": 2628852,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 350,
+		"mfovX": 4804477,
+		"mfovY": 2576852,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 351,
+		"mfovX": 4900477,
+		"mfovY": 2639252,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 352,
+		"mfovX": 5002477,
+		"mfovY": 2587252,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 353,
+		"mfovX": 5098477,
+		"mfovY": 2649652,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 354,
+		"mfovX": 5200477,
+		"mfovY": 2597652,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 355,
+		"mfovX": 5296477,
+		"mfovY": 2660052,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 356,
+		"mfovX": 5398477,
+		"mfovY": 2608052,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 357,
+		"mfovX": 5500477,
+		"mfovY": 2556052,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 358,
+		"mfovX": 5596477,
+		"mfovY": 2618452,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 359,
+		"mfovX": 5698477,
+		"mfovY": 2566452,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 360,
+		"mfovX": 5794477,
+		"mfovY": 2628852,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 361,
+		"mfovX": 5896477,
+		"mfovY": 2576852,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 362,
+		"mfovX": 5992477,
+		"mfovY": 2639252,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 363,
+		"mfovX": 6097987,
+		"mfovY": 2561023,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 364,
+		"mfovX": 6091877,
+		"mfovY": 2675613,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 365,
+		"mfovX": 5989767,
+		"mfovY": 2727803,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 366,
+		"mfovX": 5890367,
+		"mfovY": 2691442,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 367,
+		"mfovX": 5791767,
+		"mfovY": 2717403,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 368,
+		"mfovX": 5692367,
+		"mfovY": 2681042,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 369,
+		"mfovX": 5590367,
+		"mfovY": 2733042,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 370,
+		"mfovX": 5494367,
+		"mfovY": 2670642,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 371,
+		"mfovX": 5392367,
+		"mfovY": 2722642,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 372,
+		"mfovX": 5293767,
+		"mfovY": 2748603,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 373,
+		"mfovX": 5194367,
+		"mfovY": 2712242,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 374,
+		"mfovX": 5095767,
+		"mfovY": 2738203,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 375,
+		"mfovX": 4996367,
+		"mfovY": 2701842,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 376,
+		"mfovX": 4897767,
+		"mfovY": 2727803,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 377,
+		"mfovX": 4798367,
+		"mfovY": 2691442,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 378,
+		"mfovX": 4699767,
+		"mfovY": 2717403,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 379,
+		"mfovX": 4600367,
+		"mfovY": 2681042,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 380,
+		"mfovX": 4498367,
+		"mfovY": 2733042,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 381,
+		"mfovX": 4402367,
+		"mfovY": 2670642,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 382,
+		"mfovX": 4300367,
+		"mfovY": 2722642,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 383,
+		"mfovX": 4201767,
+		"mfovY": 2748603,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 384,
+		"mfovX": 4102367,
+		"mfovY": 2712242,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 385,
+		"mfovX": 4003767,
+		"mfovY": 2738203,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 386,
+		"mfovX": 4099767,
+		"mfovY": 2800603,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 387,
+		"mfovX": 4297767,
+		"mfovY": 2811003,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 388,
+		"mfovX": 4399767,
+		"mfovY": 2759003,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 389,
+		"mfovX": 4495767,
+		"mfovY": 2821403,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 390,
+		"mfovX": 4597767,
+		"mfovY": 2769403,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 391,
+		"mfovX": 4795767,
+		"mfovY": 2779803,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 392,
+		"mfovX": 4993767,
+		"mfovY": 2790203,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 393,
+		"mfovX": 5191767,
+		"mfovY": 2800603,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 394,
+		"mfovX": 5389767,
+		"mfovY": 2811003,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 395,
+		"mfovX": 5491767,
+		"mfovY": 2759003,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 396,
+		"mfovX": 5587767,
+		"mfovY": 2821403,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 397,
+		"mfovX": 5689767,
+		"mfovY": 2769403,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 398,
+		"mfovX": 5887767,
+		"mfovY": 2779803,
+		"areaNo": 1,
+		"defectNum": null
+	},
+	{
+		"mfovNo": 399,
+		"mfovX": 6085767,
+		"mfovY": 2790203,
+		"areaNo": 1,
+		"defectNum": null
+	}
+]

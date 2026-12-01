@@ -1,0 +1,28 @@
+#!/home/hitachi/mb/.venv/bin/python3
+
+
+def main(tool_data):
+    from json import dump
+    from pathlib import Path
+    from sys import stdout
+
+    from mbmmi._recipe import load_host_recipe
+
+    idp = next(Path(tool_data).glob("recexec/**/*.idp"))
+    idw = idp.parent
+    class_ = idp.parents[2]
+
+    dump(
+        load_host_recipe(tool_data, class_.name, idw.name, idp.stem).to_full_idw_dict(),
+        stdout,
+    )
+    print()
+
+
+if __name__ == "__main__":
+    from os.path import dirname, realpath
+    from sys import argv, path
+
+    path[0] = dirname(dirname(realpath(__file__)))
+
+    main(argv[1])

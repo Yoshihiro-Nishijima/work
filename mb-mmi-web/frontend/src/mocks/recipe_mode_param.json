@@ -1,0 +1,520 @@
+{
+	"params": [
+		{
+			"fileID": "MB-MMI-Mode",
+			"version": 1,
+			"revision": 1,
+			"comment": "is Matching",
+			"matching": {
+				"layerType": "All",
+				"searchArea": 96,
+				"matchingArea": "Original",
+				"matchingMethod": "Unique Plane"
+			},
+			"inspection": {
+				"detection": {
+					"model": "",
+					"threshold": 3,
+					"toleranceDistance": 1,
+					"positiveGain": 50,
+					"negativeGain": 120,
+					"searchArea": 0,
+					"matchingDownscaleFactor": 4,
+					"algolithmVersion": 1
+				},
+				"defectGroup": {
+					"grouping": true,
+					"distance": 10
+				},
+				"defectFeatureExtraction": {
+					"featureAngles": [
+						1.5,
+						44.3,
+						95.6,
+						165.0
+					]
+				},
+				"defectFilters": [
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							3,
+							5
+						],
+						"layerEnabled": true,
+						"layerCoverage": 10,
+						"layerOverlap": 150
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					},
+					{
+						"abnormality": 30,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": []
+					}
+				],
+				"clipping": {
+					"fov": 1.024
+				}
+			},
+			"correction": {
+				"correctionMagX": 1,
+				"correctionMagY": 1,
+				"correctionRotation": 0,
+				"digitalABCC": {
+					"enabled": false,
+					"method": "Deep Curve Estimation",
+					"percentileThreshold": 0,
+					"downscalingFactor": 8,
+					"contrastGain": 1.5,
+					"brightnessBias": 0,
+					"shadows": 0,
+					"midtones": 128,
+					"highlights": 255
+				}
+			}
+		},
+		{
+			"fileID": "MB-MMI-Mode",
+			"version": 1,
+			"revision": 1,
+			"comment": "is D2DB",
+			"matching": {
+				"layerType": "All",
+				"searchArea": 96,
+				"matchingArea": "Original",
+				"matchingMethod": "Imitation",
+				"erosionMitigation": "Off",
+				"alignmentMode": "Auto",
+				"reductionRatio": "1/2"
+			},
+			"inspection": {
+				"detection": {
+					"model": "",
+					"threshold": 3,
+					"toleranceDistance": 1
+				},
+				"defectGroup": {
+					"grouping": false
+				},
+				"defectFilters": [
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					},
+					{
+						"abnormality": 0,
+						"width": {
+							"min": 0,
+							"max": 12000
+						},
+						"height": {
+							"min": 0,
+							"max": 12000
+						},
+						"grayscale": {
+							"min": 0,
+							"max": 255
+						},
+						"grayscaleDiff": {
+							"min": -255,
+							"max": 255
+						},
+						"layer": [
+							1,
+							2
+						]
+					}
+				],
+				"clipping": {
+					"fov": 1.024
+				}
+			},
+			"correction": {
+				"correctionMagX": 1,
+				"correctionMagY": 1,
+				"correctionRotation": 0,
+				"digitalABCC": {
+					"enabled": false,
+					"method": "Deep Curve Estimation",
+					"percentileThreshold": 0,
+					"downscalingFactor": 8,
+					"contrastGain": 1.5,
+					"brightnessBias": 0,
+					"shadows": 0,
+					"midtones": 128,
+					"highlights": 255
+				}
+			}
+		},
+		{
+			"fileID": "MB-MMI-Mode",
+			"version": 1,
+			"revision": 1,
+			"comment": "is D2D",
+			"matching": {
+				"layerType": "All",
+				"searchArea": 96,
+				"matchingArea": "Original",
+				"matchingMethod": "Unique Plane"
+			},
+			"inspection": {
+				"detection": {
+					"model": "d2d_model",
+					"threshold": 3,
+					"toleranceDistance": 1
+				},
+				"defectGroup": {
+					"grouping": true,
+					"distance": 10
+				},
+				"defectFilter": {
+					"abnormality": 0,
+					"width": {
+						"min": 0,
+						"max": 12000
+					},
+					"height": {
+						"min": 0,
+						"max": 12000
+					},
+					"grayscale": {
+						"min": 0,
+						"max": 255
+					},
+					"grayscaleDiff": {
+						"min": -255,
+						"max": 255
+					},
+					"layer": []
+				},
+				"clipping": {
+					"fov": 1.024
+				}
+			},
+			"correction": {
+				"correctionMagX": 1,
+				"correctionMagY": 1,
+				"correctionRotation": 0,
+				"digitalABCC": {
+					"enabled": false,
+					"method": "Deep Curve Estimation",
+					"percentileThreshold": 0,
+					"downscalingFactor": 8,
+					"contrastGain": 1.5,
+					"brightnessBias": 0,
+					"shadows": 0,
+					"midtones": 128,
+					"highlights": 255
+				}
+			}
+		}
+	]
+}

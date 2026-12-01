@@ -1,0 +1,62 @@
+[
+	{
+		"mfovNo": 1,
+		"areaNo": 1,
+		"mfovX": 3140214,
+		"mfovY": 7698036,
+		"defectNum": 256347,
+		"pixelCoordinate": {
+			"x": 100,
+			"y": 100
+		},
+		"pixelSize": {
+			"x": 100,
+			"y": 100
+		}
+	},
+	{
+		"mfovNo": 2,
+		"areaNo": 1,
+		"mfovX": 3242214,
+		"mfovY": 7646036,
+		"defectNum": 512330,
+		"pixelCoordinate": {
+			"x": 100,
+			"y": 100
+		},
+		"pixelSize": {
+			"x": 100,
+			"y": 100
+		}
+	},
+	{
+		"mfovNo": 3,
+		"areaNo": 1,
+		"mfovX": 3140214,
+		"mfovY": 8698036,
+		"defectNum": 256347,
+		"pixelCoordinate": {
+			"x": 100,
+			"y": 100
+		},
+		"pixelSize": {
+			"x": 100,
+			"y": 100
+		}
+	},
+	{
+		"mfovNo": 4,
+		"areaNo": 1,
+		"mfovX": 3242214,
+		"mfovY": 8646036,
+		"defectNum": 512330,
+		"pixelCoordinate": {
+			"x": 100,
+			"y": 100
+		},
+		"pixelSize": {
+			"x": 100,
+			"y": 100
+		}
+	}
+]

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>MB-MMI - ADC Annotation</title>
+<link rel="stylesheet" href="{{ url_for('dist', path='/assets/adc/style.css') }}">
+<script src="{{ url_for('dist', path='/assets/adc/jquery-3.7.1.slim.min.js') }}"></script>
+<script src="{{ url_for('dist', path='/assets/adc/teaching/script.js') }}"></script>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <p class="logo">Annotation</p>
+            <ul class="navi">
+                <li><button id="backup" type="button" onclick="backup()" class="{{ "updated" if annotation_updated }}">BACKUP</button></li>
+                <li><button id="run" type="button" onclick="run()">RUN</button></li>
+                <li><button id="save" type="button" onclick="openSaveDialog()" class="{{ "updated" if model_updated }}">SAVE</button></li>
+            </ul>
+        </div>
+    </header>
+    <aside class="sidebar">
+        <details open style="display: none">
+            <summary><span class="summary_inner">Show:<span class="icon"></span></span></summary>
+            <div class="content">
+                <div><label><input type="radio" name="disp_mode" value="0">Test & Ref.</label></div>
+                <div><label><input type="radio" name="disp_mode" value="1" checked>Test</label></div>
+                <div><label><input type="radio" name="disp_mode" value="2">Reference</label></div>
+            </div>
+        </details>
+        <details open>
+            <summary><span class="summary_inner">Sort:<span class="icon"></span></span></summary>
+            <div class="content">
+                <form>
+                    {%- if page.no > 0 %}
+                    <input type="hidden" name="page" value="{{ page.no }}">
+                    {%- endif %}
+                    <select name="sort_key" style="width: 100px">
+                        <option value="none">--None--</option>
+                        <option value="abnormality" {{ "selected" if query.sort_key == "abnormality" }}>Abnormality</option>
+                        <option value="category" {{ "selected" if query.sort_key == "category" }}>Category</option>
+                        <option value="ave_se" {{ "selected" if query.sort_key == "ave_se" }}>Brightness</option>
+                        <option value="ave_subse" {{ "selected" if query.sort_key == "ave_subse" }}>Sub</option>
+                        <option value="tst_edge" {{ "selected" if query.sort_key == "tst_edge" }}>Edge(Tst)</option>
+                        <option value="ref_edge" {{ "selected" if query.sort_key == "ref_edge" }}>Edge(Ref)</option>
+                        <option value="tst_edge_bias" {{ "selected" if query.sort_key == "tst_edge_bias" }}>EdgeBias(Tst)</option>
+                        <option value="ref_edge_bias" {{ "selected" if query.sort_key == "ref_edge_bias" }}>EdgeBias(Ref)</option>
+                        <option value="peri_length" {{ "selected" if query.sort_key == "peri_length" }}>Peri.Length</option>
+                        <option value="rect_aratio" {{ "selected" if query.sort_key == "rect_aratio" }}>AspectRatio</option>
+                        <option value="pattern_area_doi" {{ "selected" if query.sort_key == "pattern_area_doi" }}>DOI PatternArea</option>
+                        <option value="pattern_area_ave_tst" {{ "selected" if query.sort_key == "pattern_area_ave_tst" }}>Tst.PatternArea</option>
+                        <option value="pattern_area_ave_ref" {{ "selected" if query.sort_key == "pattern_area_ave_ref" }}>Ref.PatternArea</option>
+                        <option value="pattern_se_doi" {{ "selected" if query.sort_key == "pattern_se_doi" }}>DOI PatternBrightness</option>
+                        <option value="pattern_se_ave_tst" {{ "selected" if query.sort_key == "pattern_se_ave_tst" }}>Tst.PatternBrightness</option>
+                        <option value="pattern_se_ave_ref" {{ "selected" if query.sort_key == "pattern_se_ave_ref" }}>Ref.PatternBrightness</option>
+                    </select>
+                    <div><label><input type="checkbox" name="sort_ascending" {{ "checked" if query.sort_ascending == "on" }}>ascending</label></div>
+                    {%- if query.user_annotation and query.user_annotation != "none" %}
+                    <input type="hidden" name="xlabel" value="{{ query.user_annotation }}">
+                    {%- endif %}
+                    {%- if query.auto_classification and query.auto_classification != "none" %}
+                    <input type="hidden" name="ylabel" value="{{ query.auto_classification }}">
+                    {%- endif %}
+                    {%- if query.categories %}{%- for category in query.categories %}
+                    <input type="hidden" name="category" value="{{ category }}">
+                    {%- endfor %}{%- endif %}
+                    <button type="submit" formmethod="get">Sort</button>
+                </form>
+            </div>
+        </details>
+        <details open>
+            <summary><span class="summary_inner">Category Filter:<span class="icon"></span></span></summary>
+            <div class="content">
+                <form>
+                    {%- if page.no > 0 %}
+                    <input type="hidden" name="page" value="{{ page.no }}">
+                    {%- endif %}
+                    {%- if query.sort_key and query.sort_key != "none" %}
+                    <input type="hidden" name="sort_key" value="{{ query.sort_key }}">
+                    {%- endif %}
+                    {%- if query.sort_ascending %}
+                    <input type="hidden" name="sort_ascending" value="{{ query.sort_ascending }}">
+                    {%- endif %}
+                    {%- if query.user_annotation and query.user_annotation != "none" %}
+                    <input type="hidden" name="xlabel" value="{{ query.user_annotation }}">
+                    {%- endif %}
+                    {%- if query.auto_classification and query.auto_classification != "none" %}
+                    <input type="hidden" name="ylabel" value="{{ query.auto_classification }}">
+                    {%- endif %}
+                    {%- for i in range(1, 11) %}
+                    <div><label><input type="checkbox" name="category" value="{{ i }}" {{ "checked" if query.categories and i in query.categories }}>CAT{{ i }}<span name="bs{{ i }}">&#9632;</span></label></div>
+                    {%- endfor %}
+                    <button type="submit">Apply</button>
+                </form>
+            </div>
+        </details>
+        <details open>
+            <summary><span class="summary_inner">ADC-Result Filter:<span class="icon"></span></span></summary>
+            <div class="content">
+                <form>
+                    {%- if page.no > 0 %}
+                    <input type="hidden" name="page" value="{{ page.no }}">
+                    {%- endif %}
+                    {%- if query.sort_key and query.sort_key != "none" %}
+                    <input type="hidden" name="sort_key" value="{{ query.sort_key }}">
+                    {%- endif %}
+                    {%- if query.sort_ascending %}
+                    <input type="hidden" name="sort_ascending" value="{{ query.sort_ascending }}">
+                    {%- endif %}
+                    <select name="xlabel" style="width: 100px">
+                        <option value="none">--</option>
+                        {%- for i in page.user_annotations %}
+                        <option value="{{ i }}" {{ "selected" if query.user_annotation == i|string }}>{{ "undefined" if i == 0 else i }}</option>
+                        {%- endfor %}
+                        <option value="any" {{ "selected" if query.user_annotation == "any" }}>any</option>
+                    </select>
+                    <select name="ylabel" style="width: 100px">
+                        <option value="none">--</option>
+                        {%- for i in page.auto_classifications %}
+                        <option value="{{ i }}" {{ "selected" if query.auto_classification == i|string }}>{{ "unknown" if i == -1 else i }}</option>
+                        {%- endfor %}
+                    </select>
+                    {%- if query.categories %}{%- for category in query.categories %}
+                    <input type="hidden" name="category" value="{{ category }}">
+                    {%- endfor %}{% endif %}
+                    <button type="submit" formmethod="get">Filter</button>
+                </form>
+            </div>
+        </details>
+    </aside>
+    <main>
+        <ul>
+        {%- for defect in page.iter_defects() %}
+        <li class="thumb" data-index="{{ defect.index }}" data-category="{{ defect.category }}"><div class="roi"><img loading='lazy' class="img_tst" width=128 height=128 src="{{ defect.image(result_name) }}"><img loading='lazy' class="img_ref" width=128 height=128 src=""><p>{{ defect.index }},{{ defect.cog_x }},{{ defect.cog_y }}</p></div></li>
+        {%- endfor %}
+        </ul>
+        {%- if last_page > 0 %}
+        <div style="display: flex; justify-content: center; align-items: center; height: 6em">
+            <div style="text-align: center; font-size: 18px">
+                page:&nbsp;
+                {%- if page.links.start > 0 -%}
+                <a href="{{ query.page_link(0) }}">00</a> {% if page.links.start != 1 -%}... {% endif -%}
+                {%- endif -%}
+                {%- for p in page.links -%}
+                {%- if p == page.no -%}
+                {{ "%02d"|format(p) }}&nbsp;
+                {%- else -%}
+                <a href="{{ query.page_link(p) }}">{{ "%02d"|format(p) }}</a>&nbsp;
+                {%- endif -%}
+                {%- endfor -%}
+                {%- if page.links.stop <= last_page -%}
+                {%- if page.links.stop != last_page -%}... {% endif -%}<a href="{{ query.page_link(last_page) }}">{{ "%02d"|format(last_page) }}</a>
+                {%- endif %}
+            </div>
+        </div>
+        {%- endif %}
+    </main>
+    <div id="body-mask">
+        <span class="loading-circle"></span>
+        <span class="loading-text"></span>
+    </div>
+    <dialog id="saveDialog">
+        <header>Save Model</header>
+        <form id="saveForm">
+            <label>
+                Name :
+                <input id="saveInput" minlength="1" maxlength="40" size="50" pattern="[\-_a-zA-Z0-9]*" required>
+            </label>
+        </form>
+        <footer class="save-footer">
+            <span id="inputErrorMessage" class="input-error-message"></span>
+            <div>
+                <button onclick="saveOk()">OK</button>
+                <button onclick="closeSaveDialog()">Cancel</button>
+            </div>
+        </footer>
+    </dialog>
+    <dialog id="errorDialog" class="error-dialog">
+        <header>Error</header>
+        <span id="dialogErrorMessage" ></span>
+        <footer>
+            <button onclick="closeErrorDialog()">OK</button>
+        </footer>
+    </dialog>
+</body>
+</html>

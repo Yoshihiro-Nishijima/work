@@ -1,0 +1,10 @@
+{
+    "toolData": {
+        "available": "100TB",
+        "use": "20%"
+    },
+    "result": {
+        "available": "200TB",
+        "use": "40%"
+    }
+}

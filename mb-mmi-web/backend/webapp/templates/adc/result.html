@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MB-MMI - ADC Result</title>
+<script src="/assets/adc/jquery-3.7.1.slim.min.js"></script>
+<style>
+    body {
+        margin          : 0;
+        padding         : 0;
+        font-size       : 14px;
+    }
+    p {
+        color: #26b72b;
+    }
+    code {
+        font-weight: bold;
+    }
+    aside {
+        position        : fixed;
+        z-index         : 999;
+        top             : 0;
+        left            : 0;
+        width           : 250px;
+        height          : 100%;
+        overflow        : auto;
+        padding         : 2px;
+        background      : #eee;
+        box-sizing      : border-box;
+    }
+    aside * {
+        margin          : 2px 2px;
+    }
+    main {
+        box-sizing      : border-box;
+        margin-top      : 0;
+        margin-left     : 250px;
+        padding         : 10px 10px;
+    }
+    label {
+        display         : inline-block;
+        width           : 100px;
+        vertical-align  : top;
+    }
+    summary {
+        /* display: list-item;以外を指定してデフォルトの三角形アイコンを消します */
+        display         : block;
+    }
+    summary::-webkit-details-marker {
+        /* Safariで表示されるデフォルトの三角形アイコンを消します */
+        display         : none;
+    }
+    .summary_inner {
+        cursor          : pointer;
+        display         : flex;
+        flex-direction  : row;
+        justify-content : space-between;
+        align-items     : center;
+        padding         : 5px 5px;
+        border          : 1px solid #2c2c2c;
+        font-weight     : bold;
+        color           : #000000;
+    }
+    :root {
+        --icon-width    : 2px;
+        --icon-color    : black;
+    }
+    .icon {
+        display         : inline-block;
+        box-sizing      : border-box;
+        width           : 10px;
+        height          : 10px;
+        border-style    : solid;
+        border-width    : var(--icon-width) var(--icon-width) 0 0;
+        border-color    : var(--icon-color);
+        transform       : rotate(135deg);
+    }
+    /* アコーディオンが開いた時のスタイル */
+    details[open] .icon {
+        transform       : rotate(-45deg);
+    }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <details open>
+        <summary><span class="summary_inner">Filtering:<span class="icon"></span></span></summary>
+        {%- if not options.chip_xs.is_empty() %}
+        <div>
+            <label for="chip_x">Chip X</label>
+            <input type="number" id="chip_x" list="chip-xs" min="{{ options.chip_xs[0] }}" max="{{ options.chip_xs[-1] }}" style="width: 100px">
+            <datalist id="chip-xs">
+            {%- for x in options.chip_xs %}
+                <option value="{{ x }}">
+            {%- endfor %}
+            </datalist>
+        </div>
+        {%- endif %}
+        {%- if not options.chip_ys.is_empty() %}
+        <div>
+            <label for="chip_y">Chip Y</label>
+            <input type="number" id="chip_y" list="chip-ys" min="{{ options.chip_ys[0] }}" max="{{ options.chip_ys[-1] }}" style="width: 100px">
+            <datalist id="chip-ys">
+            {%- for y in options.chip_ys %}
+                <option value="{{ y }}">
+            {%- endfor %}
+            </datalist>
+        </div>
+        {%- endif %}
+        {%- if not options.area_nos.is_empty() %}
+        <div>
+            <label for="area_no">Area No.</label>
+            <input type="number" id="area_no" list="area-nos" min="{{ options.area_nos[0] }}" max="{{ options.area_nos[-1] }}" style="width: 100px">
+            <datalist id="area-nos">
+            {%- for no in options.area_nos %}
+                <option value="{{ no }}">
+            {%- endfor %}
+            </datalist>
+        </div>
+        {%- endif %}
+        {%- if not options.mfov_nos.is_empty() %}
+        <div>
+            <label for="mfov_no">mFOV No.</label>
+            <input type="number" id="mfov_no" list="mfov-nos" min="{{ options.mfov_nos[0] }}" max="{{ options.mfov_nos[-1] }}" style="width: 100px">
+            <datalist id="mfov-nos">
+            {%- for no in options.mfov_nos %}
+                <option value="{{ no }}">
+            {%- endfor %}
+            </datalist>
+        </div>
+        {%- endif %}
+        <div>
+            <label for="abnormality">Abnormality</label>
+            <input type="number" id="abnormality" min="0" max="30" placeholder="e.g. 30.000" style="width: 100px">
+        </div>
+        <div>
+            <label for="grouping_dist">Grouping Dist.[µm]</label>
+            <input type="number" id="grouping_dist" min="0" max="144" placeholder="e.g. 144.000" style="width: 100px">
+        </div>
+        <hr>
+        <div>
+            <div><label><input type="checkbox" class="category" value="-1" checked>Unknown</label></div>
+            <div><label><input type="checkbox" class="category" value="1" checked>CAT1</label></div>
+            <div><label><input type="checkbox" class="category" value="2" checked>CAT2</label></div>
+            <div><label><input type="checkbox" class="category" value="3" checked>CAT3</label></div>
+            <div><label><input type="checkbox" class="category" value="4" checked>CAT4</label></div>
+            <div><label><input type="checkbox" class="category" value="5" checked>CAT5</label></div>
+            <div><label><input type="checkbox" class="category" value="6" checked>CAT6</label></div>
+            <div><label><input type="checkbox" class="category" value="7" checked>CAT7</label></div>
+            <div><label><input type="checkbox" class="category" value="8" checked>CAT8</label></div>
+            <div><label><input type="checkbox" class="category" value="9" checked>CAT9</label></div>
+            <div><label><input type="checkbox" class="category" value="10" checked>CAT10</label></div>
+        </div>
+    </details>
+    <details open>
+        <summary><span class="summary_inner">Plot:<span class="icon"></span></span></summary>
+        <div>
+            <input type="checkbox" id="fit_to_chip" />
+            <label for="fit_to_chip">Fit to chip</label>
+        </div>
+        <div>
+            <label for="scope">Scope</label>
+            <select id="scope" style="width: 100px">
+                <option value="0">Auto.</option>
+                <option value="1">Wafer</option>
+                <option value="2">Chip</option>
+            </select>
+        </div>
+        <div>
+            <label for="counting_level">Counting level</label>
+            <select id="counting_level" style="width: 100px">
+                <option value="0">Point</option>
+                <option value="1">sFOV</option>
+                <option value="2">mFOV</option>
+                <option value="3">Area</option>
+                <option value="4">Chip</option>
+            </select>
+        </div>
+    </details>
+    <details open>
+        <summary><span class="summary_inner">Value:<span class="icon"></span></span></summary>
+        <div>
+            <label for="criteria">Criteria</label>
+            <select id="criteria" style="width: 100px">
+                <option value="0">Abnormality</option>
+                <option></option>
+            </select>
+        </div>
+    </details>
+    <button id="show">SHOW</button>
+</aside>
+<main>
+    <div><img id='image' width="auto" height="600px"></div>
+</main>
+
+<script>
+'use strict'
+
+async function plot () {
+  const method = 'POST'
+  const headers = { 'Content-Type': 'application/json' }
+
+  const fitToChip = $('#fit_to_chip').is(':checked')
+  const scope = parseInt($('#scope').val())
+  const countingLevel = parseInt($('#counting_level').val())
+  const criteria = parseInt($('#criteria').val())
+
+  const chipX = parseInt($('#chip_x').val())
+  const chipY = parseInt($('#chip_y').val())
+  const areaNo = parseInt($('#area_no').val())
+  const mfovNo = parseInt($('#mfov_no').val())
+  const abnormality = parseFloat($('#abnormality').val()) || 0.0
+  const groupingDistance = parseFloat($('#grouping_dist').val()) || 0.0
+
+  let defectClasses = []
+  $('.category').each(function (index, element) {
+    if ($(element).is(':checked')) {
+      defectClasses.push(parseInt($(element).val()))
+    }
+  })
+
+  if (defectClasses.length < 1 || defectClasses.length === 11) {
+    defectClasses = null
+  }
+
+  // パラメータ設定
+  const body = JSON.stringify({
+    fitToChip,
+    scope,
+    countingLevel,
+    criteria,
+    chipX,
+    chipY,
+    areaNo,
+    mfovNo,
+    abnormality,
+    groupingDistance,
+    defectClasses
+  })
+
+  // API呼び出し
+  const res = await fetch(location.pathname + '/plot', { method, headers, body })
+
+  if (!res.ok) {
+    console.error(`HTTP error: ${res.status}`)
+    return
+  }
+
+  const blob = await res.blob()
+  const img = $('#image')
+  const src = img.attr('src')
+
+  if (src) URL.revokeObjectURL(src)
+  img.attr('src', URL.createObjectURL(blob))
+}
+
+function setLastCriteriaOption(dom, countingLevel) {
+  const value = countingLevel === '0' ? '2' : '1'
+
+  if (dom.value !== value) {
+    dom.value = value
+    dom.text = value === '2' ? 'Defect Class' : 'Count'
+  }
+}
+
+$(function () {
+  document.title = `${document.title} ${location.pathname.slice(location.pathname.lastIndexOf('/') + 1)}`
+  document.getElementById('show').addEventListener('click', plot)
+
+  const countingLevel = document.getElementById('counting_level')
+
+  countingLevel.addEventListener(
+    'change',
+    (() => {
+      const dom = document.querySelector('#criteria option:last-child')
+      setLastCriteriaOption(dom, countingLevel.value)
+      return (e) => { setLastCriteriaOption(dom, e.target.value) }
+    })()
+  )
+})
+</script>
+</body>
+</html>

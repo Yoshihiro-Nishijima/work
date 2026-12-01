@@ -1,0 +1,189 @@
+{
+	"params": [
+		{
+			"fileID": "MB-MMI-Common",
+			"version": 1,
+			"revision": 1,
+			"comment": "isMatching",
+			"jobType": "Matching",
+			"numDefects": 66,
+			"design": {
+				"designType": "Imported",
+				"designData": "dd",
+				"cellName": "cell",
+				"offsetX": 10,
+				"offsetY": 20,
+				"designLayer": [
+					{
+						"layerID": 1,
+						"type": "Target",
+						"tone": "Clear",
+						"process": "Normal",
+						"layers": [
+							{
+								"layerNo": 1,
+								"dataType": 1,
+								"filterDilationX": 1,
+								"filterDilationY": 1
+							},
+							{
+								"layerNo": 2,
+								"dataType": 2,
+								"filterDilationX": 2,
+								"filterDilationY": 2
+							}
+						]
+					},
+					{
+						"layerID": 2,
+						"type": "Target",
+						"tone": "Dark",
+						"process": "Normal",
+						"layers": [
+							{
+								"layerNo": 1,
+								"dataType": 1,
+								"filterDilationX": 1,
+								"filterDilationY": 1
+							}
+						]
+					}
+				]
+			},
+			"outputDesignBasedDefectCoords": false,
+			"upload": [
+				{
+					"enabled": true,
+					"server": "C-MockServer3",
+					"defectImages": true,
+					"umMarker": true
+				}
+			]
+		},
+		{
+			"fileID": "MB-MMI-Common",
+			"version": 1,
+			"revision": 1,
+			"comment": "isD2DB",
+			"jobType": "Trainable D2DB",
+			"numDefects": 100,
+			"design": {
+				"enabled": false,
+				"designType": "Custom",
+				"manualLayout": {
+					"category": "V-Line",
+					"tone": "Clear",
+					"sizeX": 100,
+					"pitchX": 300,
+					"shiftX": 0,
+					"sizeY": 0,
+					"pitchY": 0,
+					"shiftY": 0
+				},
+				"designData": "",
+				"cellName": "",
+				"offsetX": 0,
+				"offsetY": 0,
+				"designLayer": []
+			},
+			"outputDesignBasedDefectCoords": false,
+			"upload": [
+				{
+					"enabled": true,
+					"server": "B-MockServer2",
+					"defectImages": false,
+					"umMarker": false
+				}
+			]
+		},
+		{
+			"fileID": "MB-MMI-Common",
+			"version": 1,
+			"revision": 1,
+			"comment": "isD2D",
+			"jobType": "Trainable D2D"
+		},
+		{
+			"fileID": "MB-MMI-Common",
+			"version": 1,
+			"revision": 1,
+			"comment": "isCamera",
+			"jobType": "Camera"
+		},
+		{
+			"fileID": "MB-MMI-Common",
+			"version": 1,
+			"revision": 1,
+			"comment": "",
+			"jobType": "Trainable D2DB",
+			"design": {
+				"designType": "Custom",
+				"manualLayout": {
+					"category": "V-Line",
+					"tone": "Clear",
+					"sizeX": 100,
+					"pitchX": 300,
+					"shiftX": 0,
+					"sizeY": 0,
+					"pitchY": 0,
+					"shiftY": 0
+				},
+				"designData": "",
+				"cellName": "",
+				"offsetX": 0,
+				"offsetY": 0,
+				"designLayer": []
+			},
+			"upload": [
+				{
+					"enabled": true,
+					"server": "A-MockServer1",
+					"defectImages": false
+				},
+				{
+					"enabled": false,
+					"server": "B-MockServer2",
+					"defectImages": false
+				}
+			]
+		},
+		{
+			"fileID": "MB-MMI-Common",
+			"version": 1,
+			"revision": 1,
+			"comment": "isD2D",
+			"jobType": "D2D",
+			"design": {
+				"enabled": true,
+				"designType": "Custom",
+				"manualLayout": {
+					"category": "V-Line",
+					"tone": "Clear",
+					"sizeX": 100,
+					"pitchX": 300,
+					"shiftX": 0,
+					"sizeY": 0,
+					"pitchY": 0,
+					"shiftY": 0
+				},
+				"designData": "",
+				"cellName": "",
+				"offsetX": 0,
+				"offsetY": 0,
+				"designLayer": []
+			},
+			"upload": [
+				{
+					"enabled": true,
+					"server": "A-MockServer1",
+					"defectImages": false
+				},
+				{
+					"enabled": false,
+					"server": "B-MockServer2",
+					"defectImages": false
+				}
+			]
+		}
+	]
+}

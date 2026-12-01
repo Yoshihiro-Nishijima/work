@@ -1,0 +1,44 @@
+[
+	{
+		"imageNo": 3,
+		"mfovNo": 1,
+		"sfovNo": 3,
+		"areaNo": 1,
+		"chipX": 4,
+		"chipY": 0,
+		"sfovX": 10000000,
+		"sfovY": 30000000,
+		"seqNo": 3,
+		"pixelSize": 3,
+		"scanMode": "TVx16",
+		"frame": 1
+	},
+	{
+		"imageNo": 4,
+		"mfovNo": 1,
+		"sfovNo": 4,
+		"areaNo": 1,
+		"chipX": 4,
+		"chipY": 0,
+		"sfovX": 20000000,
+		"sfovY": 15000000,
+		"seqNo": 3,
+		"pixelSize": 3,
+		"scanMode": "TVx16",
+		"frame": 1
+	},
+	{
+		"imageNo": 5,
+		"mfovNo": 2,
+		"sfovNo": 3,
+		"areaNo": 1,
+		"chipX": 4,
+		"chipY": 0,
+		"sfovX": 34500000,
+		"sfovY": 20000000,
+		"seqNo": 3,
+		"pixelSize": 3,
+		"scanMode": "TVx16",
+		"frame": 1
+	}
+]

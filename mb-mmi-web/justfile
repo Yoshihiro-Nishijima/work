@@ -1,0 +1,30 @@
+import 'backend/justfile'
+
+build-all: build-backend build-frontend
+
+build-frontend:
+    cd frontend && pnpm vite build && rm --force dist/mockServiceWorker.js dist/vite.svg
+
+clean-all: clean-backend clean-frontend
+
+clean-frontend:
+    rm -rf {{ quote(source_directory()) }}/frontend/dist
+
+archive-webapp dest *options:
+    #!/bin/bash
+    set -euxo pipefail
+    git ls-tree -r --name-only --full-tree HEAD backend/{bin,mbmmi,webapp} paramgui/bin |
+    grep --invert-match ^backend/mbmmi/_recipe |
+    tar cvfa {{ quote(dest) }} {{ options }} --transform='s|^|web/|' --files-from=- \
+        frontend/dist backend/mbmmi/_recipe.cpython-*-x86_64-linux-gnu.so
+
+archive-ddsapp dest *options: build-backend
+    #!/bin/bash
+    set -euxo pipefail
+    git ls-tree -r --name-only --full-tree HEAD backend/{ddsapp,mbmmi} |
+    grep --invert-match --regex='\.\(cpp\|pyi\)$' --regex='^backend/ddsapp/rsyncd\.conf$' |
+    tar cvfJ {{ quote(dest) }} {{ options }} --transform='s/^backend/web/' --files-from=- \
+        backend/ddsapp/_watch.cpython-*-x86_64-linux-gnu.so
+
+dev-frontend:
+    cd frontend && pnpm dev

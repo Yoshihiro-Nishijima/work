@@ -1,0 +1,297 @@
+body {
+    margin          : 0;
+    padding         : 0;
+    font-size       : 14px;
+}
+  
+header {
+    position        : fixed;
+    z-index         : 999;
+    top             : 0;
+    left            : 0;
+    width           : 100%;
+    height          : 70px;
+    padding         : 10px 20px;
+    background      : #5f6368;
+    box-sizing      : border-box;
+}
+
+header .inner {
+    position        : relative;
+    display         : flex;
+    align-items     : center;
+    height          : 100%;
+}
+
+header .logo {
+    position        : relative;
+    margin          : 0;
+    padding         : 0;
+    width           : 100px;
+    color           : #fff;
+    font-weight     : bold;
+}
+
+header .navi {
+    margin          : 0 0 0 auto;
+    padding         : 0;
+    font-size       : 14px;
+    font-weight     : bold;
+    display         : flex;
+    list-style      : none;
+}
+
+header .navi li {
+    margin          : 5px 0 5px 40px;
+}
+
+header .navi li:first-child {
+    margin-left     : 0;
+}
+
+header button {
+    color           : #fff;
+    background      : #5876a3;
+    padding         : 10px 30px;
+    border-radius   : 5px;
+    border          : none;
+    cursor          : pointer;
+}
+
+aside {
+    position        : fixed;
+    z-index         : 999;
+    top             : 70px;
+    left            : 0;
+    width           : 200px;
+    height          : 100%;
+    overflow        : auto;
+    padding         : 2px;
+    background      : #eee;
+    box-sizing      : border-box;
+}
+
+aside * {
+    margin          : 2px 2px;
+}
+
+aside fieldset {
+    margin          : 0 0 18px 0;
+}
+
+input[name="category"] + span[name="bs1"] { color: #1f77b4; }
+input[name="category"] + span[name="bs2"] { color: #ff7f0e; }
+input[name="category"] + span[name="bs3"] { color: #2ca02c; }
+input[name="category"] + span[name="bs4"] { color: #d62728; }
+input[name="category"] + span[name="bs5"] { color: #9467bd; }
+input[name="category"] + span[name="bs6"] { color: #c49c94; }
+input[name="category"] + span[name="bs7"] { color: #f7b6d2; }
+input[name="category"] + span[name="bs8"] { color: #c7c7c7; }
+input[name="category"] + span[name="bs9"] { color: #dbdb8d; }
+input[name="category"] + span[name="bs10"] { color: #9edae5; }
+
+main {
+    box-sizing      : border-box;
+    margin-top      : 70px;
+    margin-left     : 200px;
+    padding         : 10px 10px;
+}
+
+main ul {
+    margin          : 0;
+    padding         : 0;
+    list-style-type : none;
+    font-size       : 0;
+}
+
+dialog {
+    background-color: #f0f0f0;
+    border          : 1px solid #ccc;
+    contain         : strict;
+    height          : 110px;
+    padding         : 0;
+    position        : fixed;
+    width           : 600px;
+    z-index         : 10;
+}
+
+.error-dialog {
+    height          : 90px;
+}
+
+dialog div {
+    text-align      : center;
+}
+
+dialog header {
+    position        : sticky;
+    width           : 100%;
+    height          : 36px;
+    padding         : 10px 20px;
+    text-align      : left;
+    color           : #fff;
+    background      : #5f6368;
+    box-sizing      : border-box;
+    font-weight     : bold;
+}
+
+dialog form {
+    margin          : 8px;
+}
+
+.save-footer {
+    display         : flex;
+    justify-content : space-between;
+    align-items     : center;
+}
+
+.input-error-message {
+    color           : #f00;
+    margin          : 0 0 0 30px;
+}
+
+dialog button {
+    background      : #5876a3;
+    border-radius   : 5px;
+    border          : none;
+    color           : #fff;
+    cursor          : pointer;
+    padding         : 4px 12px;
+    margin          : 3px;
+    order           : 2;
+}
+
+.thumb {
+    display         : inline-block;
+    text-align      : center;
+    margin          : 1px;
+    padding         : 0;
+    font-size       : 14px;
+    border-width    : 4px;
+    border-style    : solid;
+    border-color    : transparent;
+}
+
+.thumb[data-category="1"] { background: #1f77b4; }
+.thumb[data-category="2"] { background: #ff7f0e; }
+.thumb[data-category="3"] { background: #2ca02c; }
+.thumb[data-category="4"] { background: #d62728; }
+.thumb[data-category="5"] { background: #9467bd; }
+.thumb[data-category="6"] { background: #c49c94; }
+.thumb[data-category="7"] { background: #f7b6d2; }
+.thumb[data-category="8"] { background: #c7c7c7; }
+.thumb[data-category="9"] { background: #dbdb8d; }
+.thumb[data-category="10"] { background: #9edae5; }
+
+.thumb .roi {
+    padding         : 3px;
+}
+
+p {
+    margin          : 1px 1px 1px 1px;
+}
+
+img {
+    padding         : 1px 1px 1px 1px;
+}
+
+button.updated {
+    background: #ff3939;
+}
+
+.selected {
+    padding         : 0;
+    border-color    : #000000;
+    background-clip : border-box;
+}
+
+summary {
+    /* display: list-item;以外を指定してデフォルトの三角形アイコンを消します */
+    display         : block;
+}
+
+summary::-webkit-details-marker {
+    /* Safariで表示されるデフォルトの三角形アイコンを消します */
+    display         : none;
+}
+
+.summary_inner {
+    cursor          : pointer;
+    display         : flex;
+    flex-direction  : row;
+    justify-content : space-between;
+    align-items     : center;
+    padding         : 5px 5px;
+    border          : 1px solid #2c2c2c;
+    font-weight     : bold;
+    color           : #000000;
+}
+
+details .content {
+    padding         : 5px 5px;
+    display         : flex;
+    flex-direction  : column;
+    gap             : 1px;
+}
+
+
+:root {
+	--icon-width    : 2px;
+	--icon-color    : black;
+}
+
+.icon {
+	display         : inline-block;
+	box-sizing      : border-box;
+	width           : 10px;
+	height          : 10px;
+	border-style    : solid;
+	border-width    : var(--icon-width) var(--icon-width) 0 0;
+	border-color    : var(--icon-color);
+    transform       : rotate(135deg);
+}
+
+/* アコーディオンが開いた時のスタイル */
+details[open] .icon {
+    transform       : rotate(-45deg);
+}
+
+#body-mask {
+    position: fixed;
+    background: black;
+    opacity: 0.8;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+}
+
+#body-mask.mask {
+    display: flex;
+}
+
+.loading-circle {
+    display: inline;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 10px solid rgba(255, 255, 255, 0.5);
+    border-top-color: rgba(255, 255, 255, 1);
+    animation: rotate 1s linear infinite;
+}
+
+.loading-text {
+    position: absolute;
+    color: white;
+    font-size: 16pt;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}

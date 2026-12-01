@@ -1,0 +1,22 @@
+{
+	"nodes": [
+		{
+			"name": "comp01",
+			"state": "offline",
+			"cpus": 40,
+			"memoryGiB": 251.1
+		},
+		{
+			"name": "comp09",
+			"state": "free",
+			"cpus": 20,
+			"memoryGiB": 251.1
+		},
+		{
+			"name": "comp03",
+			"state": "free",
+			"cpus": 30,
+			"memoryGiB": 281.1
+		}
+	]
+}

@@ -1,0 +1,38 @@
+{
+	"total": 3,
+	"results": [
+		{
+			"id": 1,
+			"status": "Queued",
+			"processState": "",
+			"jobType": "Create Model",
+			"modelName": "TestHDL",
+			"progress": 20,
+			"submitDate": 1655275168,
+			"executionDate": 1669275168,
+			"finishProspectDate": 1669279999
+		},
+		{
+			"id": 2,
+			"status": "Running",
+			"processState": "Learning",
+			"jobType": "Create Model",
+			"modelName": "TestHDL",
+			"progress": 50,
+			"submitDate": 1665275168,
+			"executionDate": 1669445168,
+			"finishProspectDate": 1669559999
+		},
+		{
+			"id": 3,
+			"status": "Running",
+			"processState": "Create Learning Data",
+			"jobType": "Create Model",
+			"modelName": "TestHDL",
+			"progress": 70,
+			"submitDate": 1675275168,
+			"executionDate": 1679445168,
+			"finishProspectDate": 1679559999
+		}
+	]
+}

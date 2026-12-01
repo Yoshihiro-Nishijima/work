@@ -1,0 +1,20 @@
+{
+	"version": "1.8",
+	"servers": [
+		{
+			"name": "A-MockServer1",
+			"address": "1.2.3.4",
+			"dir": "/path/to/upload/"
+		},
+		{
+			"name": "B-MockServer2",
+			"address": "127.0.0.1",
+			"dir": "C:\\MBMMI"
+		},
+		{
+			"name": "C-MockServer3",
+			"address": "12.34.56.78",
+			"dir": "/mnt/storage"
+		}
+	]
+}

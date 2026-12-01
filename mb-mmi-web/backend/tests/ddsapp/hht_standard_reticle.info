@@ -1,0 +1,73 @@
+lvmkc start.
+TargetFile : /design_data/data/hht_standard_reticle.gds
+File open start.
+File open done.
+Save cache file start.
+Save cache file done.
+
+===== TopCellList START =====
+BP
+BPCELL1
+BPCELL2
+cdsem_standard
+COMPMAIN
+COPY
+EB$2
+EB5XNAK$0
+EBALL$0
+FPATEST
+M5XNAK1MAIN
+MAIN3
+MAIN_041105
+MOJI06
+MOJI07
+MOJI08
+MOJI09
+MOJI10
+MOJI12
+MOJI14
+MOJI16
+MOJI18
+MOJI20
+MOJI25
+MOJI30
+PLOT
+PLOTRT
+QN055
+QN09
+ROMAE
+TEST
+total_1_5th_050818
+===== TopCellList END =====
+
+===== FileInfo Start =====
+File Path      : /design_data/data/hht_standard_reticle.gds
+File Name      : hht_standard_reticle.gds
+File Type      : GDS
+Version        : 3
+LibName        : total_1_5th_050819.str
+Unit           : 1e-09
+User Unit      : 0.001
+File Size      : 17760256
+Cell           : 298
+Undefined Cell : 0
+Empty Cell     : 0
+Single Inst    : 1269
+Array Inst     : 27
+Total Inst     : 6843
+Total Layer    : 10
+    Layer   Polygon      Path      Text      Node       Box     Total
+      0/1        27         4        24         0         0        55
+      1/1    208933         0         3         0         0    208936
+      2/1     37153         0         1         0         0     37154
+      4/1       113         0         0         0         0       113
+      5/1         0        17         0         0         0        17
+     10/1         0        51         0         0         0        51
+     50/1         2        47         0         0         0        49
+     60/1       133         0         0         0         0       133
+     63/1        79         4         0         0         0        83
+    255/1        17         0         0         0         0        17
+    Total    246457       123        28         0         0    246608
+===== FileInfo End =====
+
+lvmkc normally end.

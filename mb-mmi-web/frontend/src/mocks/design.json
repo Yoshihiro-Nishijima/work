@@ -1,0 +1,23 @@
+{
+	"total": 2,
+	"designs": [
+		{
+			"name": "sample_designData01",
+			"status": "sample_Status",
+			"importDate": 1668580200,
+			"fileType": "sample_FileType",
+			"cellNum": 99,
+			"layerNum": 99,
+			"layerDatatypeCsv": "sample_LaterDataType"
+		},
+		{
+			"name": "sample_designData02",
+			"status": "sample_Status",
+			"importDate": 1668580200,
+			"fileType": "sample_FileType",
+			"cellNum": 0,
+			"layerNum": 0,
+			"layerDatatypeCsv": "sample_LaterDataType"
+		}
+	]
+}

@@ -1,0 +1,157 @@
+#!/home/hitachi/mb/.venv/bin/python3
+
+import os
+from pathlib import Path
+
+import click
+import polars as pl
+
+
+@click.group()
+def cli():
+    pass
+
+
+@cli.command("create-files")
+@click.argument("result_directory", type=click.Path(exists=True, path_type=Path))
+def create_files(result_directory: Path):
+    adc_dataset_directory = result_directory / "forADCDataset"
+    dataset_path = adc_dataset_directory / "dataset.arrow"
+    predicted_path = adc_dataset_directory / "predicted.arrow"
+    dataset_exists = dataset_path.exists(follow_symlinks=False)
+    predicted_exists = predicted_path.exists(follow_symlinks=False)
+
+    if dataset_exists and predicted_exists:
+        return
+
+    defects = read_database(result_directory)
+    predicted = defects.drop_in_place("predicted")
+
+    adc_dataset_directory.mkdir(exist_ok=True)
+
+    if not predicted_exists:
+        pl.DataFrame((predicted,)).write_ipc(predicted_path)
+
+    if not dataset_exists:
+        defects.hstack(
+            read_defect_features_csv_files(result_directory, defects),
+            in_place=True,
+        ).with_columns(pl.col("layers").str.json_decode(pl.List(pl.UInt32))).write_ipc(
+            dataset_path
+        )
+
+
+def read_database(result_directory: Path) -> pl.DataFrame:
+    sql = """SELECT
+  defectId AS defect_id,
+  chipX AS chip_x,
+  chipY AS chip_y,
+  coordX AS coord_x,
+  coordY AS coord_y,
+  designX AS design_x,
+  designY AS design_y,
+  abnormality,
+  gray,
+  grayDiff AS gray_diff,
+  sizeX AS width,
+  sizeY AS height,
+  layers,
+  caughtBy AS caught_by,
+  mfovNo AS id,
+  sfovNo AS iid,
+  defectClass AS predicted
+FROM
+  defects
+"""
+    schema = {
+        "defect_id": pl.UInt32,
+        "chip_x": pl.Int16,
+        "chip_y": pl.Int16,
+        "coord_x": pl.Float32,
+        "coord_y": pl.Float32,
+        "design_x": pl.Float32,
+        "design_y": pl.Float32,
+        "abnormality": pl.Float32,
+        "width": pl.Float32,
+        "height": pl.Float32,
+        "gray": pl.UInt8,
+        "gray_diff": pl.Int16,
+        "layers": pl.String,
+        "caught_by": pl.UInt8,
+        "id": pl.UInt32,
+        "iid": pl.UInt8,
+        "predicted": pl.Int8,
+    }
+    db_path = result_directory / "images.db"
+    uri = f"sqlite:///file:{db_path}?immutable=true"
+
+    return pl.read_database_uri(sql, uri, engine="adbc", schema_overrides=schema)
+
+
+def read_defect_features_csv_files(
+    result_directory: Path, defects: pl.DataFrame
+) -> pl.DataFrame:
+    source = (
+        defects.lazy()
+        .unique(("id", "iid"), maintain_order=True)
+        .select_seq(
+            pl.format(
+                "{}/{}/{}_features.csv",
+                pl.lit(os.fspath(result_directory)),
+                pl.col("id").cast(pl.Utf8).str.zfill(7),
+                pl.col("iid").cast(pl.Utf8).str.zfill(3),
+            )
+        )
+        .collect()
+        .to_series()
+        .to_list()
+    )
+    schema = {
+        "idx": pl.UInt16,
+        "area": pl.Float64,
+        "rect_left": pl.Int16,
+        "rect_top": pl.Int16,
+        "rect_right": pl.Int16,
+        "rect_bottom": pl.Int16,
+        "cog_x": pl.Float64,
+        "cog_y": pl.Float64,
+        "sub": pl.Float64,
+        "hog_sub": pl.Float64,
+        "mm_sad": pl.Float64,
+        "sub_crct": pl.Float64,
+        "hog_sub_crct": pl.Float64,
+        "doi_degree": pl.Float64,
+        "sub_wnd_crct": pl.Float64,
+        "dod_wnd_crct": pl.Float64,
+        "cluster_idx": pl.Float64,
+        "ave_se": pl.Float64,
+        "stdev_se": pl.Float64,
+        "ave_subse": pl.Float64,
+        "stdev_subse": pl.Float64,
+        "ref_edge": pl.Float64,
+        "tst_edge": pl.Float64,
+        "ref_edge_bias": pl.Float64,
+        "tst_edge_bias": pl.Float64,
+        "peri_length": pl.Float64,
+        "circularity": pl.Float64,
+        "rect_aratio": pl.Float64,
+        "rect_h2vratio": pl.Float64,
+        "pattern_area_doi": pl.Float64,
+        "pattern_area_ave_tst": pl.Float64,
+        "pattern_area_ave_ref": pl.Float64,
+        "pattern_se_doi": pl.Float64,
+        "pattern_se_ave_tst": pl.Float64,
+        "pattern_se_ave_ref": pl.Float64,
+    }
+
+    return pl.scan_csv(
+        source,
+        has_header=False,
+        schema=schema,
+        cache=False,
+        glob=False,
+    ).collect()
+
+
+if __name__ == "__main__":
+    cli()

@@ -1,0 +1,178 @@
+#!/bin/bash
+# -------------------------------------------------------------
+# データファイル操作用スクリプト
+# ~/mb/bin 以下に配置すること(env.settings.mmi_data_command)
+#
+#   mb-mmi-data move $1 $2
+#       $1: Tool/Resultデータディレクトリフルパス
+#       $2: tool-data/result-data
+#     $1のディレクトリを Trashディレクトリに移動. 移動処理中は排他ロック.
+#
+#   mb-mmi-data restore $1 $2
+#       $1: Tool/Result Trashディレクトリフルパス
+#       $2: tool-data/result-data
+#     $1のディレクトリをデータディレクトリに移動. 移動処理中は排他ロック.
+#
+#   mb-mmi-data delete $1
+#       $1: ディレクトリフルパス
+#     $1のディレクトリを削除
+#
+#  コマンドの返り値
+#     正常終了: 0
+#     エラーで異常終了:1、標準エラーにエラーメッセージを出力する
+#     ディレクトリの排他ロック失敗：3、標準エラーにエラーメッセージを出力する
+#
+
+set -euo pipefail
+
+# エラーメッセージを標準エラーに出力
+error_exit() {
+    echo "$1" >&2
+    exit "${2:-1}"
+}
+
+# move コマンド: データディレクトリをTrashに移動
+do_move() {
+    local source_dir="$1"
+    local data_type="$2"
+    
+    # 入力チェック
+    if [[ ! -d "$source_dir" ]]; then
+        error_exit "Error: Source directory does not exist: $source_dir" 1
+    fi
+    
+    # データディレクトリのルートを取得
+    # e.g. /home/user1/mmi/data/Result/xxxxxxxx -> /home/user1/mmi/data/Result
+    local data_root
+    data_root="$(dirname "$source_dir")"
+    
+    # Trashディレクトリのパスを構築
+    local trash_root="${data_root}/trash"
+    local dir_name
+    dir_name="$(basename "$source_dir")"
+    local trash_dir="${trash_root}/${dir_name}"
+    
+    # Trashディレクトリが存在しない場合は作成
+    mkdir -p "$trash_root"
+    
+    # ロックファイルのパス
+    local lock_file="${source_dir}.lock"
+    
+    # 排他ロックを取得して移動処理を実行
+    {
+        if ! flock -n 200; then
+            error_exit "Error: Failed to acquire lock for $source_dir" 3
+        fi
+        
+        # 移動先が既に存在する場合はエラー
+        if [[ -e "$trash_dir" ]]; then
+            error_exit "Error: Destination already exists: $trash_dir" 1
+        fi
+        
+        # ディレクトリを移動
+        if ! mv "$source_dir" "$trash_dir"; then
+            error_exit "Error: Failed to move $source_dir to $trash_dir" 1
+        fi
+        
+    } 200>"$lock_file"
+    
+    # ロックファイルを削除
+    rm -f "$lock_file"
+}
+
+# restore コマンド: TrashディレクトリからデータディレクトリにОに移動
+do_restore() {
+    local trash_dir="$1"
+    local data_type="$2"
+    
+    # 入力チェック
+    if [[ ! -d "$trash_dir" ]]; then
+        error_exit "Error: Trash directory does not exist: $trash_dir" 1
+    fi
+    
+    # Trashディレクトリの親ディレクトリ (trash/) を取得
+    local trash_root
+    trash_root="$(dirname "$trash_dir")"
+    
+    # データディレクトリのルートを取得
+    # e.g. /home/user1/mmi/data/Result/trash -> /home/user1/mmi/data/Result
+    local data_root
+    data_root="$(dirname "$trash_root")"
+    
+    # 復元先のパスを構築
+    local dir_name
+    dir_name="$(basename "$trash_dir")"
+    local dest_dir="${data_root}/${dir_name}"
+    
+    # ロックファイルのパス
+    local lock_file="${trash_dir}.lock"
+    
+    # 排他ロックを取得して移動処理を実行
+    {
+        if ! flock -n 200; then
+            error_exit "Error: Failed to acquire lock for $trash_dir" 3
+        fi
+        
+        # 復元先が既に存在する場合はエラー
+        if [[ -e "$dest_dir" ]]; then
+            error_exit "Error: Destination already exists: $dest_dir" 1
+        fi
+        
+        # ディレクトリを移動
+        if ! mv "$trash_dir" "$dest_dir"; then
+            error_exit "Error: Failed to move $trash_dir to $dest_dir" 1
+        fi
+        
+    } 200>"$lock_file"
+    
+    # ロックファイルを削除
+    rm -f "$lock_file"
+}
+
+# delete コマンド: ディレクトリを削除
+do_delete() {
+    local target_dir="$1"
+    
+    # 入力チェック
+    if [[ ! -d "$target_dir" ]]; then
+        error_exit "Error: Directory does not exist: $target_dir" 1
+    fi
+    
+    # ディレクトリを削除
+    if ! rm -rf "$target_dir"; then
+        error_exit "Error: Failed to delete $target_dir" 1
+    fi
+}
+
+# メイン処理
+main() {
+    local command="${1:-}"
+    
+    case "$command" in
+        move)
+            if [[ $# -ne 3 ]]; then
+                error_exit "Usage: $0 move <source_dir> <data_type>" 1
+            fi
+            do_move "$2" "$3"
+            ;;
+        restore)
+            if [[ $# -ne 3 ]]; then
+                error_exit "Usage: $0 restore <trash_dir> <data_type>" 1
+            fi
+            do_restore "$2" "$3"
+            ;;
+        delete)
+            if [[ $# -ne 2 ]]; then
+                error_exit "Usage: $0 delete <target_dir>" 1
+            fi
+            do_delete "$2"
+            ;;
+        *)
+            error_exit "Usage: $0 {move|restore|delete} ..." 1
+            ;;
+    esac
+    
+    exit 0
+}
+
+main "$@"

@@ -1068,7 +1068,7 @@ Backendは設定済みResultルートからResult DBのパスを解決し、パ�
 
 ```text
 既存Snapshotあり
-  → snapshotIdを返す
+  → SnapshotReference（snapshotSetId + snapshotId）を返す
 
 作成中のJobあり
   → 既存jobIdを返す
@@ -1077,10 +1077,9 @@ Backendは設定済みResultルートからResult DBのパスを解決し、パ�
   → 新しいJobを作成し、jobIdを返す
 ```
 
-この取得要求でFrontendが受け取る識別子は、処理状態に応じて一方だけとする。
-作成中は`jobId`を使用し、Jobが`completed`になった後に`snapshotId`を取得する。
-Frontendは共有検索キーを直接保持せず、Backendから返された`jobId`または
-`snapshotId`を使用する。
+準備APIの`ready` Responseは`SnapshotReference`を返す。`creating` Responseは
+`jobId`を返す。Frontendは共有検索キーを保持せず、`ready`の場合は返された
+`SnapshotReference`を、`creating`の場合は`jobId`を後続処理に使用する。
 
 明示的な再読み込みは、通常のFeature Snapshot準備APIへ
 `forceRefresh: true`を指定して要求する。再読み込み専用APIは設けず、
@@ -1120,12 +1119,16 @@ Feature種別は機能単位のEndpointで表し、Requestへ`featureType`を重
 Backendで行い、解決済みパスとFingerprintは内部管理に限定する。
 
 `forceRefresh`の省略時は`false`として扱う。Responseは正常系を判別可能な
-Union形式とし、Snapshot利用可能時は`snapshotId`、作成中は`jobId`だけを返す。
+Union形式とする。Snapshot利用可能時はQueryに必要な両IDを含む`SnapshotReference`を返し、
+作成中は`jobId`を返す。
 
 ```json
 {
   "kind": "ready",
-  "snapshotId": "opaque-snapshot-id"
+  "snapshot": {
+    "snapshotSetId": "opaque-snapshot-set-id",
+    "snapshotId": "opaque-snapshot-id"
+  }
 }
 ```
 
@@ -1143,23 +1146,23 @@ Frontendは`jobId`を指定して進捗を取得し、Jobの状態に応じて�
 作成待ち・作成中
   ├─ Jobの状態
   ├─ progress
-  └─ snapshotIdなし
+  └─ SnapshotReferenceなし
 
 完了
   ├─ Jobの状態
   ├─ progress
-  └─ snapshotIdなし（Snapshot取得APIで取得）
+  └─ SnapshotReferenceなし（Snapshot取得APIで取得）
 
 失敗・キャンセル
   ├─ Jobの状態
   ├─ error（失敗時）
-  └─ snapshotIdなし
+  └─ SnapshotReferenceなし
 ```
 
 `jobId`は進捗APIのPathで指定するため、Responseへ重複して返すか、
 既存Dataset Jobと同じ形式で返すかは、既存DTOに合わせる。
-失敗・キャンセル時の`snapshotId`は、既存DTOの表現に合わせて省略または
-空として扱い、利用可能なSnapshot IDとしては扱わない。
+失敗・キャンセル時のSnapshotReferenceは、既存DTOの表現に合わせて省略または
+空として扱い、利用可能なSnapshotReferenceとしては扱わない。
 
 Slider変更、項目変更、行削除、並べ替えではSnapshot APIを再実行せず、
 同じ`histogramSnapshotId`を使用してHistogram APIを呼び出す。
@@ -1168,30 +1171,40 @@ Snapshot作成APIは、既存Dataset JobのAPI粒度を踏襲する。
 
 ```text
 POST /histogram-snapshots
-  → jobId、status
+  → ready: SnapshotReference / creating: jobId
 
 GET /histogram-snapshots/{jobId}/progress
   → status、stage、progress、error
 
 GET /histogram-snapshots/jobs/{jobId}/snapshot
-  → snapshotId
+  → SnapshotReference（snapshotSetId + snapshotId）、Job完了時のみ
 
 POST /histogram-snapshots/{jobId}/cancel
   → 作成キャンセル
 ```
 
-Job進捗APIは既存Dataset Jobと同様にJobの状態・工程・進捗・エラーだけを返し、
-`snapshotId`は返さない。Frontendは`COMPLETED`を確認した後、
-Snapshot取得APIを呼び出して`snapshotId`を取得する。
-Snapshot取得APIはSnapshotManagerが保持する`jobId`と`snapshotId`の対応を
-解決する。Job Registryから完了Jobが削除された後でも、SnapshotがTTL内で
-利用可能なら`snapshotId`を取得できる。
+Snapshot取得APIのResponseは次のとおりとする。
 
-Snapshot ID取得APIは、次の異常系を区別する。
+```json
+{
+  "snapshot": {
+    "snapshotSetId": "opaque-snapshot-set-id",
+    "snapshotId": "opaque-snapshot-id"
+  }
+}
+```
+
+Job進捗APIは既存Dataset Jobと同様にJobの状態・工程・進捗・エラーだけを返し、
+`snapshotId`は返さない。Frontendは`COMPLETED`を確認した後、Snapshot取得APIを呼び出して
+`SnapshotReference`を取得する。Snapshot取得APIはSnapshotManagerが保持する`jobId`と
+`SnapshotReference`の対応を解決する。Job Registryから完了Jobが削除された後でも、
+SnapshotがTTL内で利用可能なら`SnapshotReference`を取得できる。
+
+Snapshot取得APIは、次の異常系を区別する。
 
 ```text
 COMPLETEDかつSnapshot実体あり
-  → 200、snapshotId
+  → 200、SnapshotReference（snapshotSetId + snapshotId）
 
 PROCESSING
   → 409、未完了
@@ -1214,11 +1227,11 @@ FAILED／CANCELEDまたは404ではError状態として処理する。
 同一のSnapshot共有検索キーに`PROCESSING`のJobが存在する場合、
 新しいJobを作成せず、その既存`jobId`を返して進捗確認へ接続する。
 作成完了後は、Job進捗の`COMPLETED`を確認し、Snapshot取得APIで
-対応する`snapshotId`を取得してSnapshotを再利用する。
+対応する`SnapshotReference`を取得してSnapshotを再利用する。
 
 同一共有キーの作成要求は重複抑制する。後続のViewerやFeatureは新しいJobを
 キューへ追加せず、既存`jobId`の進捗をポーリングして完了を待つ。
-Jobが`COMPLETED`になった後、Snapshot取得APIで取得した`snapshotId`を使用して
+Jobが`COMPLETED`になった後、Snapshot取得APIで取得した`SnapshotReference`を使用して
 同じSnapshotを共有する。Jobが`FAILED`または`CANCELED`になった場合のみ、
 新しい作成Jobを開始できる。
 

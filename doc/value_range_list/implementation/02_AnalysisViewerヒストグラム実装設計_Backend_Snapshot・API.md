@@ -56,6 +56,25 @@ ResultPathと`images.db`を解決する。Result名が設定済みResultルー�
 
 準備Responseは`ready`または`creating`の判別Unionとする。Job状態は
 `PROCESSING`、`COMPLETED`、`FAILED`、`CANCELED`を使用する。
+準備APIは`ready`の場合、Queryに必要な`SnapshotReference`（`snapshotSetId`と
+`snapshotId`）を返す。`creating`の場合は`jobId`を返す。Job完了後のSnapshot取得APIも
+同じ`SnapshotReference`を返し、Job進捗APIはSnapshotReferenceを含めない。
+
+```ts
+type PrepareHistogramSnapshotResponse =
+  | {
+      kind: "ready";
+      snapshot: SnapshotReference;
+    }
+  | {
+      kind: "creating";
+      jobId: string;
+    };
+
+type GetHistogramSnapshotResponse = {
+  snapshot: SnapshotReference;
+};
+```
 
 Histogram QueryはSnapshot ID、field、`filterConditions`、
 `categoryConditions`、先行Slider条件を受け取る。HTTP DTOと内部Queryは分離する。

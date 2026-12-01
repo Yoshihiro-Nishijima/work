@@ -18,6 +18,7 @@ from mbmmi.dataset.create_job import get_job_registry
 from mbmmi.dataset.table import init_dataset_db
 from mbmmi.design.table import init_design_db
 from mbmmi.env import get_settings
+from mbmmi.analysis_viewer_histogram.snapshot import get_histogram_snapshot_manager
 from mbmmi.model import ModelList
 from mbmmi.model.table import init_model_db
 from mbmmi.result.table import init_data_db
@@ -64,6 +65,15 @@ async def _signal_handler(cancel: Callable[[], Any]):
             return
 
 
+async def _cleanup_histogram_snapshots():
+    manager = get_histogram_snapshot_manager()
+    while True:
+        await anyio.sleep(
+            get_settings().analysis_viewer_snapshot_cleanup_interval_sec
+        )
+        await anyio.to_thread.run_sync(manager.cleanup)
+
+
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     """APIサーバ動作時に起動する関数
@@ -82,9 +92,13 @@ async def _lifespan(_app: FastAPI):
         tg.start_soon(anyio.to_thread.run_sync, init_dataset_db, get_settings())
         tg.start_soon(anyio.to_thread.run_sync, init_model_db, get_settings())
 
+    snapshot_manager = get_histogram_snapshot_manager()
+    await anyio.to_thread.run_sync(snapshot_manager.startup_cleanup)
+
     async with anyio.create_task_group() as tg:
         tg.start_soon(_signal_handler, tg.cancel_scope.cancel)
         tg.start_soon(cleanup_tmp_datasets, get_job_registry())
+        tg.start_soon(_cleanup_histogram_snapshots)
         tg.start_soon(watch_delete_job)
         tg.start_soon(watch_dataset_job_timeout, get_job_registry())
 

@@ -29,24 +29,21 @@ Histogramが利用する接続契約と、Backend／Frontendから独立したDo
 ```ts
 type DefectHistogramConditionInput = {
   filterConditions: DefectFilterCondition[];
-  categoryConditions: DefectCategoryCondition[];
+  categoryConditions: DefectCategoryCondition[] | null;
   sliderConditions: SliderCondition[];
   conditionVersion: number;
 };
 ```
 
 Categories／Filtersの条件論理や`defectClass`変換は本単位では扱わない。
-初期Histogramでは`filterConditions`と`categoryConditions`は空配列で受け取る。
+初期Histogramでは`filterConditions`を空配列、未適用の`categoryConditions`を`null`で受け取る。
+共通条件設計書に従い、`categoryConditions: null`はカテゴリ条件なし、
+`categoryConditions: []`は該当カテゴリなし（0件）を表す。Histogramは両者を区別したまま
+Queryへ渡し、空配列を全件取得へフォールバックさせない。
 
 ## 4. Domain型
 
 ```ts
-type ResultIdentity = {
-  device: string;
-  name: string;
-  path: string;
-};
-
 type SnapshotReference = {
   snapshotSetId: string;
   snapshotId: string;
@@ -72,7 +69,8 @@ type ValueRangeFilterItemStatus =
 ```
 
 Item／List Model、`DefectHistogramQuery`、`DefectHistogramResult`は正式設計書の
-定義に従う。
+定義に従う。List ModelとSnapshot準備境界では既存画面から得られる`resultName: string`
+を使用する。ResultPathの解決とSnapshot共有キーの生成はBackendの責務とする。
 
 ## 5. 条件連鎖
 

@@ -11,6 +11,7 @@ export {
 	type DefectHistogramField,
 	isDefectHistogramField,
 };
+export * from "./analysisViewerHistogram";
 
 export type DefectHistogramRequest = {
 	field: DefectHistogramField;

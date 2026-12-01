@@ -69,6 +69,9 @@ class Settings(BaseSettings):
 
     training_api_origin: str = Field(default="http://127.0.0.1:8090")
 
+    analysis_viewer_snapshot_idle_ttl_sec: int = Field(default=21600, ge=1)
+    analysis_viewer_snapshot_cleanup_interval_sec: int = Field(default=900, ge=1)
+
     valkey_config: dict[str, str | int] = Field(default_factory=_load_valkey_config)
 
     @classmethod

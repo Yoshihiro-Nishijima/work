@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from . import (
     adc,
+    analysis_viewer_histogram,
     ai_models,
     auth,
     config,
@@ -22,6 +23,11 @@ from . import (
 
 router = APIRouter()
 
+router.include_router(
+    analysis_viewer_histogram.router,
+    prefix="/analysis-viewer",
+    tags=["analysis-viewer-histogram"],
+)
 router.include_router(adc.router, prefix="/adc", tags=["adc"])
 router.include_router(ai_models.router, prefix="/ai-model", tags=["ai-model"])
 router.include_router(auth.router, prefix="/auth", tags=["auth"])

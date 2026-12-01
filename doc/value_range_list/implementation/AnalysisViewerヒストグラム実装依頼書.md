@@ -96,7 +96,7 @@ Defect Listとの実連携は今回の対象外とする。
 ### 実装範囲
 
 - Histogramの共通条件接続契約
-- `ResultIdentity`
+- `resultName`を使用するResult参照
 - `SnapshotReference`
 - `NumericRange`
 - `SliderCondition`
@@ -155,6 +155,7 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 ### 実装時確認事項
 
 - 実DBのスキーマ、代表データ、NULL／NaN／Infinityの発生状況
+- `resultName`の既存取得元、BackendのResultPath解決、Resultルート配下確認
 - 既存ORM、ResultPath、DB接続、共通Filter処理との接続可否
 - 既存Dataset Jobの状態・進捗・Cancel規約との整合
 - Snapshotの物理保存・Index・Cleanupが既存構成と矛盾しないか
@@ -218,7 +219,8 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - Allotment vertical、`height`／`min-height`／`overflow`の成立性
 - Chart初期基準値（幅320px、高さ280px、切替幅640px）の可読性・操作性
 - 既存IntegratedViewer機能への非影響
-- 初期Filter／Category条件を空配列で渡す接続可否
+- 初期`filterConditions: []`と`categoryConditions: null`の接続可否
+- `categoryConditions: []`が該当カテゴリなし（0件）として維持されること
 
 ### 完了条件
 

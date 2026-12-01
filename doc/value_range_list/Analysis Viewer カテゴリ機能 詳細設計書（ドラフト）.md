@@ -116,8 +116,7 @@ APIスコープ：resultKey
 ```
 
 `resultKey`は画面表示およびAPI取得・保存の対象を示す。
-カテゴリ定義の永続化スコープをResult単位とするか、複数Resultで共有するかは、
-本書では未確定とする。
+カテゴリ定義の永続化スコープはResult単位とする。別Resultとは共有しない。
 
 同じ`categoryNo`であっても、Areaが異なれば別のカテゴリ定義として扱う。
 したがって、Areaごとに次の表示属性を変更できる。
@@ -153,6 +152,12 @@ Area一覧に欠番がある場合は番号を詰めず、取得できたAreaの
 Map<AreaKey, Set<CategorySelectionKey>>
 ```
 
+```ts
+type CategorySelectionKey =
+  | { kind: "categoryNo"; value: CategoryNo }
+  | { kind: "undefined" };
+```
+
 `CategorySelectionKey`は通常カテゴリ番号または論理カテゴリ`undefined`を表す。
 `undefined`の選択は、内部の`-1`、`0`、欠損、範囲外、判定不能に対応する。
 表示されている`undefined`も通常カテゴリと同じくチェックボックスで選択できる。
@@ -170,7 +175,8 @@ Categories初回表示時は、対象カテゴリを全て選択済みとする�
 たとえばArea 2のカテゴリ1〜10を選択した場合は、Area 2に属するカテゴリ1〜10を
 対象とする。Area 1のカテゴリを追加選択した場合は、Area 1の選択カテゴリも対象に含める。
 
-全選択・全解除の専用操作の有無や配置は、カテゴリ一覧の表示単位・レイアウト確定後に決定する。
+全選択・全解除の専用操作や選択状態のResetボタンは設けない。
+必要な変更は各チェックボックスの操作で行う。
 
 ### 6.3 選択状態と表示定義の分離
 
@@ -307,33 +313,27 @@ Apply成功時は、Backendが確定した完全な定義を返し、Frontendの
 アイコン・基本色・色パターンは、候補から選択した値そのものを保存する。
 `categoryNo`から保存値を再生成する方式にはしない。
 
-### 7.7 CategoryName／Commentの入力制約（暫定）
+### 7.7 CategoryName／Commentの入力制約
 
-CategoryNameおよびCommentの入力制約は、ユーザビリティに関わるため、
-要件担当または顧客への確認結果をもって確定する。
-
-確認前の暫定仕様は、既存の入力項目に合わせ、次の制約を適用する。
+既存入力項目の流儀を踏襲し、CategoryNameおよびCommentには次の制約を適用する。
 
 - 最大40文字
 - 英数字、`_`、`-`のみ許可
 - 改行は許可しない
-- CategoryNameは空欄時に既定名称へ補完する
-- Commentは空文字を許可する
 
 文字数はUTF-8のバイト数ではなく、Unicode文字数を基準とする。
 アプリケーション上はUnicode文字列として扱い、通信・保存時のエンコーディングは
 既存システムの標準に従う。既存標準がUTF-8の場合はUTF-8を使用し、EUC等への変換が
 必要な場合は外部入出力境界で実施する。
 
-要件確認後、最大文字数、使用可能文字、改行の可否、Unicode文字の許容範囲を
-確認結果に合わせて更新する。FrontendとBackendの両方で同一の制約を検証する。
+FrontendとBackendの両方で同一の制約を検証する。
 
 ## 8. API・永続化の設計方針
 
 ### 8.1 取得
 
 取得APIは、`resultKey`を対象スコープとして全Areaのカテゴリ定義一式を返す。
-Endpoint候補は次のとおりとする。
+Endpointは次のとおりとする。
 
 ```text
 GET /results/{resultKey}/category-definitions
@@ -346,23 +346,23 @@ ResponseはArea単位でグループ化し、各Areaに次の項目を持たせ�
 - `updatedAt`
 - `categories`
 
-`categories`にはカテゴリ0〜10の完全な定義を格納する。各カテゴリ定義は、
+`categories`にはカテゴリ1〜10の完全な定義を格納する。各カテゴリ定義は、
 `categoryNo`、`categoryName`、`comment`、`icon`、`color`、`colorPattern`を持つ。
 `resultKey`はAPIパスまたはResponse全体のスコープとして扱い、各カテゴリ定義へ重複して保持しない。
 
 ### 8.2 保存
 
-保存APIは、`resultKey`と対象`areaKey`を指定する。Endpoint候補は次のとおりとする。
+保存APIは、`resultKey`と対象`areaKey`を指定する。Endpointは次のとおりとする。
 
 ```text
 PUT /results/{resultKey}/areas/{areaKey}/category-definitions
 ```
 
-ApplyのRequestは、カテゴリ0〜10の全定義と、取得時点の対象Areaの`updatedAt`を送信する
+ApplyのRequestは、カテゴリ1〜10の全定義と、取得時点の対象Areaの`updatedAt`を送信する
 完全置換形式とする。
 
 保存はArea内のカテゴリ群を単位とする原子更新とする。
-成功時は、対象Areaのカテゴリ0〜10のBackend確定済み完全定義と、新しい`updatedAt`を
+成功時は、対象Areaのカテゴリ1〜10のBackend確定済み完全定義と、新しい`updatedAt`を
 Area単位で返す。FrontendはResponseを確定済み共有状態とCategory Settingの現在値へ反映する。
 
 ### 8.3 競合
@@ -392,6 +392,38 @@ API上は既存規約に合わせた文字列で表現する。
 Frontendは未設定カテゴリの既定値を表示上補完するが、保存時は空欄を含む完全定義を送信する。
 Backendは保存時に再検証・既定値補完・正規化を行う。
 
+実装上のDTOは次の責務に分ける。
+
+```ts
+type CategoryDefinitionDto = {
+  categoryNo: CategoryNo; // 1..10
+  categoryName: string;
+  comment: string;
+  icon: CategoryIcon;
+  color: string;
+  colorPattern: ColorPattern;
+};
+
+type AreaCategoryDefinitionsDto = {
+  areaKey: AreaKey; // Result内のareaNo
+  createdAt: string;
+  updatedAt: string;
+  categories: CategoryDefinitionDto[];
+};
+
+type GetCategoryDefinitionsResponse = {
+  areas: AreaCategoryDefinitionsDto[];
+};
+
+type ReplaceAreaCategoryDefinitionsRequest = {
+  updatedAt: string | null;
+  categories: CategoryDefinitionDto[]; // 1..10を全件
+};
+```
+
+Frontendの`CategoryDefinition`はDTOを検証・正規化した後のドメイン型とし、
+API DTOをComponentへ直接公開しない。
+
 ## 9. 件数表示
 
 カテゴリ件数はCategoriesが独自集計せず、親Featureまたは後続連携から受け取る。
@@ -402,6 +434,13 @@ Backendは保存時に再検証・既定値補完・正規化を行う。
 
 カテゴリ定義の取得状態と件数の取得状態は分離する。
 カテゴリ定義を取得できていれば、件数が未取得・失敗でも一覧表示を継続する。
+件数再取得中は前回のカテゴリ行を維持し、件数を`—`とする。
+再取得成功後は、件数が1件以上のカテゴリだけを一覧に残す。
+件数取得失敗時は前回のカテゴリ行とチェック状態を維持し、件数を`—`として
+既存のエラー通知を表示する。初回取得失敗時は前回結果がないためカテゴリ行を表示しない。
+件数取得Requestは、対象Result、Snapshot、Filter／Sliderの確定条件を入力とし、
+Categoriesのチェック状態を入力に含めない。件数ResponseはAreaと表示カテゴリの組を
+識別できる形で返し、通常カテゴリ1〜10以外の値は`undefined`集計へ寄せる。
 
 ## 10. Appendixとの対応
 
@@ -466,7 +505,7 @@ Thin Component／Fat Hook方式とする。
 Hook内部では、次の状態を別Atomとして管理する。
 
 - `categoryDefinitions`：確定済み表示定義
-- `categorySelectionByArea`：`Map<AreaKey, Set<CategoryNo>>`の選択状態
+- `categorySelectionByArea`：`Map<AreaKey, Set<CategorySelectionKey>>`の選択状態
 - `draftCategoryDefinitions`：Category Settingの下書き
 - `definitionFetchState`：定義取得状態
 - `definitionSaveState`：定義保存状態
@@ -503,7 +542,8 @@ useCategories()
 
 ComponentはHookが公開する値・操作だけを利用し、AtomやAPIを直接参照しない。
 `resetCategorySelection`は選択状態を初期状態へ戻す操作であり、Category Settingに
-Resetボタンを追加するものではない。
+Resetボタンを追加するものではない。画面上のReset操作は設けず、Result変更時などの
+ライフサイクル処理からのみ呼び出す。
 
 ### 11.2 Result変更・取得失敗・Category Settingのライフサイクル
 
@@ -511,7 +551,8 @@ Result変更時は、旧Resultの定義、選択状態、下書き、取得・�
 新しい`resultKey`で全Area取得を開始する。取得成功後に次の順で初期化する。
 
 1. Backendの確定済み定義を`categoryDefinitions`へ反映
-2. Categories一覧で取得できた対象カテゴリを全選択状態として`categorySelectionByArea`を生成
+2. 件数取得結果に存在する通常カテゴリと`undefined`を全選択状態として
+   `categorySelectionByArea`を生成
 3. 確定済み定義から`draftCategoryDefinitions`を生成
 
 新Resultの取得に失敗した場合は、定義・選択状態を未初期化のまま保持し、
@@ -523,6 +564,80 @@ Apply成功時はBackend Responseを確定済み定義と現在値へ反映す�
 
 全Area定義の取得中は一覧・Area切替・編集・Applyを無効化する。
 保存中は保存対象Areaの編集・Applyを無効化し、Closeと他Areaの参照は許可する。
+Apply成功後もCategory Settingは自動Closeせず、確定済みの現在値を表示する。
+未保存変更がある状態でCloseした場合は確認Dialogを表示せず、下書きを破棄して閉じる。
+
+### 11.3 状態遷移と操作契約
+
+Categoriesの状態は、カテゴリ定義、一覧表示対象、選択状態、件数状態を分離して保持する。
+チェック操作は表示中の行に対して即時に選択状態を更新し、同時に`categoryConditions`を
+更新する。Category SettingのApplyは表示定義の保存だけを行い、チェック状態を保存しない。
+
+```text
+定義取得成功
+  → 全Area定義を確定済み状態へ反映
+  → 件数取得開始
+  → 件数に存在するカテゴリを全選択
+
+チェック変更
+  → categorySelectionByArea更新
+  → categoryConditions更新
+
+Apply成功
+  → Backend正規化済み定義で確定済み状態を更新
+  → 下書きを確定値から再生成
+  → Category Settingは開いたまま
+
+Close
+  → 未保存下書きを破棄
+  → 確定済み定義を変更せず閉じる
+```
+
+`categorySelectionByArea`は、一覧から一時的に消えたカテゴリの選択状態も保持する。
+Filter／Slider変更後にカテゴリが再び表示対象となった場合は、保持したチェック状態を復元する。
+Result変更時は旧Resultの選択状態を破棄し、新Resultの取得結果から再生成する。
+
+### 11.4 表示モデルと内部モデル
+
+一覧行は次の情報を持つ表示モデルとして生成する。
+
+```ts
+type CategoryListItem =
+  | {
+      areaKey: AreaKey;
+      kind: "category";
+      categoryNo: CategoryNo; // 1..10
+      count: number | null;   // null は未取得・失敗（表示は —）
+      checked: boolean;
+    }
+  | {
+      areaKey: AreaKey;
+      kind: "undefined";
+      count: number | null;
+      checked: boolean;
+    };
+```
+
+カテゴリ定義は通常カテゴリ1〜10だけを保持する。
+`undefined`は一覧上の論理カテゴリであり、表示名・選択キーとして扱うが、
+Category Settingの保存定義には含めない。
+
+一覧の生成順はArea `areaNo`昇順、通常カテゴリ番号昇順、`undefined`を最後とする。
+カテゴリ件数が0の行は正常取得後の一覧から除外する。取得中または失敗時は前回行を維持する。
+
+### 11.5 実装時の検証観点
+
+- Result変更で旧Resultの定義・下書き・選択・件数状態が混在しないこと
+- Areaの欠番を詰めず、取得できたAreaだけを`areaNo`昇順で表示すること
+- 同一カテゴリ番号をAreaごとに別行として扱うこと
+- `undefined`が通常カテゴリと同じく選択・解除できること
+- 全選択は通常カテゴリと`undefined`を含むこと
+- 全未選択は空集合となり、0件条件として公開されること
+- `categoryConditions: null`（条件なし）と空配列（0件）を区別すること
+- Filter／Slider再取得中は行とチェック状態を維持し、件数を`—`表示すること
+- 件数取得失敗時は前回行を維持し、初回失敗時は行を表示しないこと
+- Apply失敗時に下書きを保持し、409では再編集・再試行できること
+- Close時に未保存下書きだけを破棄し、確定済み定義を変更しないこと
 
 ## 12. 未確定事項
 
@@ -546,21 +661,7 @@ Categories一覧はCategory SettingのArea選択とは独立して、Resultか�
 Areaごとにグループ化して表示する。Area選択は表示定義の編集対象を切り替えるために
 使用し、Categories一覧の絞り込み条件には反映しない。
 
-#### 2. Areaごとの色パターン
-
-#### 3. CategoryName／Commentの入力制約
-
-- 最大文字数
-- 日本語・空白・記号の許可範囲
-- 改行の可否
-- Unicode文字の許容範囲
-
-確認前の暫定値は、既存実装を踏襲し、最大40文字・英数字／`_`／`-`のみ・
-改行不可とする。
-
 ### 12.2 実装・後続設計で確定する事項
 
-- Area一覧の取得APIとCategories画面への接続方法
-- Resultの永続化スコープと保存先の正式な契約
 - 第4弾でのHistogram・Defect List・Wafer Mapとの実連携
 

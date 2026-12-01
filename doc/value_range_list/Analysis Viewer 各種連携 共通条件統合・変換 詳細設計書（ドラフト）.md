@@ -4,7 +4,7 @@
 
 本書は、Analysis Viewerの絞り込み条件エリアにおける第4弾「各種連携」のうち、
 Categories、Filters、Histogramが保持する条件を統合し、各Featureの取得処理へ渡す
-共通条件モデルと変換境界を整理するドラフトである。
+共通条件モデルと変換境界を定義する詳細設計書である。
 
 本書は、各条件機能の個別詳細設計書から共通部分を分離して管理する。
 
@@ -13,8 +13,8 @@ Categories、Filters、Histogramが保持する条件を統合し、各Feature�
 - Filtersの条件入力・演算子・入力検証はFilters詳細設計書で扱う
 - 各Featureへの条件反映、Query変換、同期は本書で扱う
 
-本書は第4弾の実装前に、責務境界と共通モデルを確定するためのたたき台であり、
-具体的なBackend EndpointやFeatureごとのQuery実装は後続設計で詳細化する。
+共通条件解決層の具体的な配置、Backend Queryの対応表、Feature別Adapterの実装は、
+第4弾の実装設計でこの責務境界に従って具体化する。
 
 ## 2. 親機能の役割
 
@@ -60,7 +60,8 @@ type DefectFilterConditionSet = {
 ```
 
 `categoryConditions`は、`null`をカテゴリ条件なし、空配列をカテゴリ該当なし
-（0件）として扱う。このモデルは条件を表現・保持する共通定義であり、
+（0件）として扱う。Categoriesの全未選択は空配列として公開し、
+`null`は親機能側の明示的な条件なし状態でのみ使用する。このモデルは条件を表現・保持する共通定義であり、
 Backend Queryへの変換処理を内包しない。
 
 ### 3.2 Categoriesの公開条件
@@ -71,12 +72,9 @@ Categoriesは、カテゴリ固有の選択状態と、共通条件として正�
 ```ts
 type DefectCategoryCondition = {
   areaKey: AreaKey;
-  category: {
-    kind: "categoryNo";
-    value: CategoryNo;
-  } | {
-    kind: "undefined";
-  };
+  category:
+    | { kind: "categoryNo"; value: CategoryNo }
+    | { kind: "undefined" };
 };
 ```
 
@@ -156,6 +154,15 @@ Backend向けの意味条件
 各Featureは、共通条件解決層が作成した条件を、自FeatureのAPIまたはQuery形式へ
 変換する。各Featureが個別に`categoryNo`から`defectClass`へ変換する方式は採用しない。
 
+`undefined`の表示上の論理カテゴリは、共通条件解決層で次の内部分類をまとめて解決する。
+
+- `Unknown`（`-1`）
+- `Unclassified`（`0`）
+- 欠損、範囲外、判定不能
+
+具体的なBackend表現が複数値のOR条件か専用の未分類条件かはBackend契約に従うが、
+CategoriesおよびFeature別Adapterへ変換規則を分散させない。
+
 ### 5.2 カテゴリ条件の空集合と条件なし
 
 Categoriesの全未選択は、カテゴリ条件の空集合として扱う。これは「カテゴリ条件なし」
@@ -182,6 +189,44 @@ Categoriesの全未選択は、カテゴリ条件の空集合として扱う。�
 
 Snapshot自体を更新するかどうかは、条件の種類と既存Histogram設計に従う。
 Filter、Category、Slider条件の変更だけではSnapshotを再作成しない方針を基本とする。
+
+### 5.4 共通条件解決層の実装契約
+
+共通条件解決層は、子機能のUI状態を直接参照せず、親機能が公開する
+`DefectFilterConditionSet`だけを入力とする。解決処理は副作用を持たず、
+同じ入力に対して同じ意味条件を返す純粋な変換として実装する。
+
+```ts
+type ResolvedCategoryCondition =
+  | {
+      areaKey: AreaKey;
+      kind: "defectClass";
+      values: number[];
+    }
+  | {
+      areaKey: AreaKey;
+      kind: "undefined";
+    };
+
+type ResolvedDefectFilterCondition = {
+  filterConditions: ResolvedFilterCondition[];
+  categoryConditions: ResolvedCategoryCondition[] | null;
+  sliderConditions: ResolvedSliderCondition[];
+};
+```
+
+`categoryConditions`が空配列の場合、解決結果は空集合として保持し、Feature Adapterは
+全件取得へフォールバックしてはならない。`null`の場合だけ、カテゴリ条件をQueryへ追加しない。
+Area内・Area間のカテゴリ条件はOR、カテゴリ条件グループとFilter／Slider条件はANDとする。
+
+### 5.5 共通条件のテスト観点
+
+- 通常カテゴリ1件の選択が対応するArea・Backend値へ変換されること
+- 複数Area・複数カテゴリがORで合成されること
+- `undefined`が`-1`、`0`、欠損、範囲外、判定不能の条件へ正しく展開されること
+- 空配列が0件条件となり、`null`が条件なしとなること
+- Filter／Slider条件とはANDで合成されること
+- 古い`conditionVersion`のResponseが状態へ反映されないこと
 
 ## 6. 状態と責務の所有
 
@@ -241,9 +286,7 @@ React Context Providerは導入しない。
 
 ### 9.1 要件・業務仕様に依存する事項
 
-- `AreaKey`の正式な共通業務概念としての契約
 - `undefined`に対応する内部分類値をBackend Queryへ変換する具体的な規則
-- カテゴリ条件なし（`null`）を設定する親機能側のUI操作
 
 ### 9.2 第4弾の実装設計で確定する事項
 

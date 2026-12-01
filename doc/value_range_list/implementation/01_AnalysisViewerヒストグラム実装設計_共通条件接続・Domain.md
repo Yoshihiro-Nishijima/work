@@ -44,12 +44,6 @@ Queryへ渡し、空配列を全件取得へフォールバックさせない。
 ## 4. Domain型
 
 ```ts
-type ResultIdentity = {
-  device: string;
-  name: string;
-  path: string;
-};
-
 type SnapshotReference = {
   snapshotSetId: string;
   snapshotId: string;
@@ -75,7 +69,8 @@ type ValueRangeFilterItemStatus =
 ```
 
 Item／List Model、`DefectHistogramQuery`、`DefectHistogramResult`は正式設計書の
-定義に従う。
+定義に従う。List ModelとSnapshot準備境界では既存画面から得られる`resultName: string`
+を使用する。ResultPathの解決とSnapshot共有キーの生成はBackendの責務とする。
 
 ## 5. 条件連鎖
 

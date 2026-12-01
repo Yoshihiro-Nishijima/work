@@ -34,6 +34,26 @@ POST /api/analysis-viewer/histogram-snapshots/{jobId}/cancel
 POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 ```
 
+Snapshot準備API Requestは次のJSONを受け取る。
+
+```json
+{
+  "resultName": "result-name",
+  "forceRefresh": false
+}
+```
+
+`forceRefresh`は省略可能で、省略時は`false`とする。
+`device`／`path`はFrontendから受け取らない。Backendは既存の設定済みResultルートから
+ResultPathを解決し、正規化パスがルート配下にあることを検証する。Histogram Query APIは
+`resultName`を再送せず、Opaqueな`snapshotId`からBackendが対象Resultを解決する。
+
+Frontendの既存Result参照元はURL上の`resultName`であり、`ResultsRecord`に
+`device`／`path`は含まれない。Backendは`Settings.result_path(name)`に相当する既存経路で
+ResultPathと`images.db`を解決する。Result名が設定済みResultルート内で一意に解決できる
+ことを前提とする。既存のResult名検証・ルート配下確認の実装有無は着手前に調査し、
+不足があれば既存規約に沿った対応案を報告する。
+
 準備Responseは`ready`または`creating`の判別Unionとする。Job状態は
 `PROCESSING`、`COMPLETED`、`FAILED`、`CANCELED`を使用する。
 
@@ -45,7 +65,11 @@ Histogram QueryはSnapshot ID、field、`filterConditions`、
 
 ## 4. Snapshot
 
-- Result識別は`device`、`name`、`path`
+- API入力のResult識別は`resultName`のみ
+- Backendは既存の設定済みResultルートを使ってResultPathを解決し、
+  正規化パスがルート配下であることを検証する
+- クライアントからファイルシステムパスを受け取らない
+- Snapshot共有キーにはBackend解決済みの正規化パスと`sourceFingerprint`を使う
 - Snapshot IDはOpaque ID
 - 同一Result・同一データ世代の完成Snapshotは共有する
 - Snapshotは作成後に変更しない
@@ -62,7 +86,7 @@ Histogram QueryはSnapshot ID、field、`filterConditions`、
 - 集計失敗：5xx
 - Abortや古いResponseは通常エラーとして記録しない
 
-ログにはResult識別、jobId、snapshotId、field、エラー分類を記録し、
+ログには`resultName`、jobId、snapshotId、field、エラー分類を記録し、
 生の条件値や欠陥データを不要に出力しない。
 
 ## 6. 配置とテスト

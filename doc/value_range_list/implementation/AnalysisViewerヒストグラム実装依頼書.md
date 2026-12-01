@@ -96,7 +96,7 @@ Defect Listとの実連携は今回の対象外とする。
 ### 実装範囲
 
 - Histogramの共通条件接続契約
-- `ResultIdentity`
+- `resultName`を使用するResult参照
 - `SnapshotReference`
 - `NumericRange`
 - `SliderCondition`
@@ -155,6 +155,7 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 ### 実装時確認事項
 
 - 実DBのスキーマ、代表データ、NULL／NaN／Infinityの発生状況
+- `resultName`の既存取得元、BackendのResultPath解決、Resultルート配下確認
 - 既存ORM、ResultPath、DB接続、共通Filter処理との接続可否
 - 既存Dataset Jobの状態・進捗・Cancel規約との整合
 - Snapshotの物理保存・Index・Cleanupが既存構成と矛盾しないか

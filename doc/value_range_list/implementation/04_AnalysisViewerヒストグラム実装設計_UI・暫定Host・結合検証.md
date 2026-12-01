@@ -54,7 +54,9 @@ Filter Operator連携は変更しない。初期Histogramでは`filterConditions
 `categoryConditions`を`null`で渡す。`categoryConditions: []`は該当カテゴリなし
 （0件）を表し、初期の条件なし状態には使用しない。
 
-HostはResultIdentityとSnapshot準備状態をFeatureへ渡し、Featureが公開するListを描画する。
+Hostは既存画面から取得した`resultName`とSnapshot準備状態をFeatureへ渡し、
+Featureが公開するListを描画する。`device`／`path`をHostやFrontendで合成しない。
+`resultName`は既存画面のURL／Result状態から取得し、Snapshot準備APIへ渡す。
 
 ## 5. 結合検証
 

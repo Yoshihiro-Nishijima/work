@@ -271,7 +271,7 @@ RangeSliderを無効化する。
 ValueRangeFilterListModel
 ├─ rows
 ├─ rowOrder
-├─ resultIdentity
+├─ resultName
 ├─ snapshotIdentity
 ├─ snapshotStatus
 └─ conditionVersion
@@ -390,7 +390,7 @@ Atom管理が実際に過度に複雑化し、更新規則の可読性・テス�
 Rangeを専用Storeで管理し、親FeatureはそこからValueRange条件を取得して統合する。
 `DefectFilterConditionSet`は条件の統合モデルであり、同じ条件を別Atomへ二重保持しない。
 
-AtomへFeature外へ公開する状態は、ResultIdentity、Snapshot参照、および将来他Feature
+AtomへFeature外へ公開する状態は、`resultName`、Snapshot参照、および将来他Feature
 が利用する確定済みRange条件など、Feature間で共有する必要があるものに限定する。
 
 ## 8. 共通条件との接続とHistogram Query
@@ -466,7 +466,7 @@ SnapshotはFeature単位で管理する。初期Histogram実装では
 各Featureの実装時に必要性を判断する。
 
 ```text
-ResultIdentity
+resultNameで特定されるResult
 ├─ HistogramSnapshot
 ├─ DefectListSnapshot（後続）
 └─ WaferMapSnapshot（後続）
@@ -483,7 +483,7 @@ Snapshotの生成単位とデータ世代は共通化する。FeatureごとのSn
 
 ```text
 AnalysisViewerSnapshotSet
-├─ resultIdentity
+├─ resolvedResult（Backend内部のResultName・解決済みパス）
 ├─ sourceFingerprint
 ├─ sourceGeneration
 ├─ HistogramSnapshot
@@ -502,7 +502,8 @@ SnapshotSetとFeature別Snapshotでは、識別子の用途を分ける。
 |---|---|---|
 | `snapshotSetId` | Analysis Viewer全体で共有するResultデータ世代の識別 | Backend |
 | `snapshotId` | Histogramなど個別FeatureのSnapshot実体の識別 | Backend |
-| `resultIdentity` | 元Resultの論理識別 | Frontendから指定、Backendで検証 |
+| `resultName` | 元Resultの指定 | Frontendから指定、Backendで検証・設定済みルート配下へ解決 |
+| `resolvedResult` | Backendが解決したResultName・正規化パス | Backend内部 |
 | `sourceFingerprint` | Result DBのデータ世代の一致判定 | Backendで算出 |
 
 既存Snapshotの再利用判定に使用する論理キー（共有検索キー）は、
@@ -510,7 +511,7 @@ SnapshotSetとFeature別Snapshotでは、識別子の用途を分ける。
 
 ```text
 SnapshotSet共有キー
-  = resultIdentity + sourceFingerprint
+  = resolvedResult.canonicalPath + sourceFingerprint
 
 Feature Snapshot共有キー
   = snapshotSetId + featureType + snapshotSchemaVersion
@@ -524,7 +525,7 @@ Feature形式の既存Snapshotを検索・再利用する。Frontendは通常、
 直接管理せず、返却されたIDをHistogram Queryなどの後続APIへ渡す。
 
 `snapshotSetId`と`snapshotId`は外部から内容を推測できないOpaque IDとする。
-`resultIdentity`や`sourceFingerprint`をIDへ直接埋め込まない。
+Backend内部のResult情報や`sourceFingerprint`をIDへ直接埋め込まない。
 `featureType`は`histogram`、`defect-list`、`wafer-map`などの機能識別子、
 `snapshotSchemaVersion`は保持列やSnapshot形式が変わった際の再利用防止に使用する。
 これはデータの更新世代ではなく、Snapshot実装の形式を表すBackend管理の
@@ -550,9 +551,23 @@ sourceFingerprintの入力候補
   └─ Result DB mtime_ns
 ```
 
-`device`、`name`、`path`はResultIdentityとして別に保持し、
-Fingerprintへ重複して含めない。将来、Result管理側に明示的な世代番号が
-導入された場合は、それをFingerprintの基準へ置き換えられる境界を残す。
+Frontendは`resultName`だけを指定する。Backendは設定済みResultルートを基準に
+ResultPathを解決し、正規化したResult DBパスとファイル情報から
+`sourceFingerprint`を算出する。クライアントから`device`やファイルパスを受け取らず、
+Snapshot共有検索キーにもそれらを入力させない。将来、Result管理側に明示的な
+世代番号が導入された場合は、それをFingerprintの基準へ置き換えられる境界を残す。
+
+この契約は既存実装に合わせる。IntegratedViewerはURLから`resultName`を取得し、
+Frontendの`ResultsRecord`にも`device`／`path`はない。BackendはResult名を受け取り、
+`Settings.result_path(name)`で設定済みResultルート配下のResultPathを解決し、
+`images.db`を開く。したがって、暫定Hostは既存画面の`resultName`を渡し、
+`device`／`path`を推測・合成しない。Result名は現在の設定済みResultルート内で
+対象Resultを一意に解決できることを前提とする。
+
+BackendではResult名を検証し、解決後の正規化パスが設定済みResultルート配下に
+あることを確認する。クライアント指定のファイルシステムパスを開いてはならない。
+既存コードにこの検証が備わっているかは実装前調査で確認し、不足する場合は
+既存のResult解決規約に沿って安全な検証方法を報告する。
 
 Feature Snapshotは遅延作成とする。Analysis Viewer全体でSnapshotSetを解決した後、
 各Featureが初めて利用される時点で、対象FeatureのSnapshotを作成または取得する。
@@ -566,7 +581,8 @@ Defect ListやWafer MapのSnapshotは各Featureの利用開始時に作成する
 ```text
 AnalysisViewerSnapshotSetRecord
 ├─ snapshotSetId
-├─ resultIdentity
+├─ resultName
+├─ resolvedResultPath（Backend内部）
 ├─ sourceFingerprint
 ├─ sourceGeneration
 └─ createdAt
@@ -574,7 +590,8 @@ AnalysisViewerSnapshotSetRecord
 
 SnapshotSetはFeature Snapshotの親として扱うが、Feature Snapshotのデータ本体を
 一括して保持するものではない。Frontendまたは複数Viewerから同じ
-`resultIdentity`のSnapshotSet取得要求があった場合、Backendは共有検索キーで
+`resultName`のSnapshotSet取得要求があった場合、Backendは設定済みResultルートから
+Result DBの正規化パスを解決し、そのパスを含む共有検索キーで
 既存SnapshotSetを解決し、同じ`snapshotSetId`を返す。
 
 ```text
@@ -612,14 +629,16 @@ Pythonメモリ方式は、Worker間共有・メモリ使用量・再起動時�
 Resultを識別する情報と、Snapshotの世代を分離する。
 
 ```text
-ResultIdentity
-├─ device
-├─ name
-└─ path
+Result参照（Frontend／API）
+└─ resultName
+
+ResolvedResult（Backend内部）
+├─ resultName
+└─ canonicalPath
 
 HistogramSnapshotIdentity
 ├─ snapshotId（Backend発行）
-├─ resultIdentity
+├─ resolvedResult
 ├─ sourceFingerprint
 └─ createdAt
 ```
@@ -633,7 +652,7 @@ HistogramSnapshotIdentity
 - Resultの更新検知または明示的再読み込みで新しい世代を作成する
 - `sourceFingerprint`にはDB更新時刻・サイズなどを候補とする
 
-`snapshotId`はBackendが発行する。FrontendはResultIdentityを指定して
+`snapshotId`はBackendが発行する。Frontendは`resultName`を指定して
 Snapshotを要求し、返されたSnapshotIdentityを以後のHistogram Queryに使用する。
 
 ### 9.4 Snapshotライフサイクル
@@ -806,7 +825,7 @@ type SnapshotSetReference = {
 };
 ```
 
-`resultIdentity`はSnapshotSetの解決要求に使用する入力であり、
+`resultName`はSnapshotSetの解決要求に使用する入力であり、
 `SnapshotSetReference`の公開戻り値へ重複して保持しない。
 
 `prepare_feature_snapshot`は、既存Feature Snapshotが利用可能なら`snapshotId`を
@@ -994,13 +1013,15 @@ TTLはSnapshotの保持期間、Cleanup間隔は期限切れを検知・削除�
 
 ```text
 DefectHistogramQuery
-├─ resultIdentity
+├─ resultName（Frontend内部のQuery識別・ログ用）
 ├─ histogramSnapshotIdentity
 ├─ field
 └─ conditions: DefectFilterConditionSet
 ```
 
 `conditions`は、共通設計書に定義された`DefectFilterConditionSet`を参照する。
+`resultName`はFrontend内部でのRequest識別やログ文脈に用いる。Histogram Query APIには
+送信せず、BackendはOpaqueなSnapshot IDから対象Resultを解決する。
 Histogram側は、共通条件の統合・論理解決・`defectClass`への変換を担当しない。
 ValueRangeFilterListは、対象行より前のValueRangeFilterItemに設定された有効な
 スライダー条件を画面上の上から順に抽出し、全範囲のSliderを除外したうえで、
@@ -1035,14 +1056,16 @@ Snapshot作成とHistogram集計は別のAPI責務とする。
 
 ```text
 Snapshot API
-  └─ ResultIdentityからSnapshotJobを取得または作成
+  └─ resultNameからSnapshotJobを取得または作成
 
 Histogram API
   └─ DefectHistogramQueryで集計
 ```
 
-Snapshotの取得要求は、Frontendが`resultIdentity`を指定して行う。
-BackendはSnapshot共有検索キーを解決し、次のいずれかを返す。
+Snapshotの取得要求は、FrontendがResult名を`resultName`として指定して行う。
+Backendは設定済みResultルートからResult DBのパスを解決し、パスがそのルート配下に
+あることを検証する。その後、Backend内部でSnapshot共有検索キーを解決し、
+次のいずれかを返す。
 
 ```text
 既存Snapshotあり
@@ -1087,14 +1110,15 @@ Feature種別は機能単位のEndpointで表し、Requestへ`featureType`を重
 
 ```json
 {
-  "resultIdentity": {
-    "device": "device-01",
-    "name": "result-name",
-    "path": "/path/to/result"
-  },
+  "resultName": "result-name",
   "forceRefresh": false
 }
 ```
+
+`resultName`は既存Result APIで用いるResult名と同じ識別子とする。Backendは
+`Settings.result_path(resultName)`相当の既存解決経路を使い、クライアント指定の
+ファイルシステムパスを受け取らない。Result名の検証と解決後パスのルート配下確認を
+Backendで行い、解決済みパスとFingerprintは内部管理に限定する。
 
 `forceRefresh`の省略時は`false`として扱う。Responseは正常系を判別可能な
 Union形式とし、Snapshot利用可能時は`snapshotId`、作成中は`jobId`だけを返す。
@@ -1264,7 +1288,7 @@ DefectHistogramProvider
 
 エラー発生時は、既存実装のロギング方式を踏襲して記録する。
 
-- Snapshot準備Error：Backendで`resultIdentity`、`jobId`、処理stage、エラー分類を記録する
+- Snapshot準備Error：Backendで`resultName`、`jobId`、処理stage、エラー分類を記録する
 - 行Histogram取得Error：Backendで`snapshotId`、対象field、エラー分類を記録する
 - FrontendはAbort以外の取得失敗を、operation、rowId、jobIdまたはsnapshotId、
   request generationなどの追跡情報とともに補助的に記録する
@@ -1404,12 +1428,6 @@ Histogramの設計判断を変更しない実装詳細である。
 Analysis Viewer版ではValueRangeFilterList固有のModel型として定義する。
 
 ```ts
-type ResultIdentity = {
-  device: string;
-  name: string;
-  path: string;
-};
-
 type SnapshotReference = {
   snapshotSetId: string;
   snapshotId: string;
@@ -1450,7 +1468,7 @@ type ValueRangeFilterItemModel = {
 
 type ValueRangeFilterListModel = {
   rows: ValueRangeFilterItemModel[];
-  resultIdentity: ResultIdentity;
+  resultName: string;
   snapshot: SnapshotReference | null;
   snapshotStatus: SnapshotPreparationStatus;
   conditionVersion: number;
@@ -1481,7 +1499,7 @@ Analysis Viewer用API DTOへ変換する境界で、この既存方針を適用�
 
 ```ts
 type DefectHistogramQuery = {
-  resultIdentity: ResultIdentity;
+  resultName: string;
   snapshot: SnapshotReference;
   field: DefectHistogramField;
   conditions: DefectFilterConditionSet;
@@ -1678,7 +1696,7 @@ function getPriorSliderConditions(
 
 function buildDefectHistogramQuery(
   context: {
-    resultIdentity: ResultIdentity;
+    resultName: string;
     snapshot: SnapshotReference;
     filterConditions: DefectFilterCondition[];
     categoryConditions: DefectCategoryCondition[] | null;
@@ -1730,7 +1748,7 @@ ProviderとList専用StoreはFeature内部のContext／Hook境界で解決する
 
 ```ts
 type ValueRangeFilterListProps = {
-  resultIdentity: ResultIdentity;
+  resultName: string;
   snapshot: SnapshotReference | null;
   snapshotStatus: SnapshotPreparationStatus;
   snapshotError: string | null;
@@ -1783,14 +1801,15 @@ Providerの実装はHostから直接Componentへ渡さず、Feature用Contextへ
 
 ### 15.10 Snapshot／Histogram API DTO
 
-FrontendのModelとHTTP DTOは分離する。Frontend内部の`ResultIdentity`はSnapshot準備時に
-使用し、Histogram QueryではBackendが発行したOpaqueなSnapshot識別子を使用する。
+FrontendのModelとHTTP DTOは分離する。Frontend内部では既存画面から得られる
+`resultName`をSnapshot準備時に使用し、Histogram QueryではBackendが発行した
+OpaqueなSnapshot識別子を使用する。
 
 Snapshot準備Request／Response：
 
 ```ts
 type PrepareHistogramSnapshotRequest = {
-  resultIdentity: ResultIdentity;
+  resultName: string;
   forceRefresh?: boolean;
 };
 
@@ -1804,6 +1823,11 @@ type PrepareHistogramSnapshotResponse =
       jobId: string;
     };
 ```
+
+`resultName`は既存Result APIで用いるResult名と同じ識別子とする。Backendは
+`Settings.result_path(resultName)`相当の既存解決経路を使い、クライアント指定の
+ファイルシステムパスを受け取らない。Result名の検証と解決後パスのルート配下確認を
+Backendで行い、解決済みパスとFingerprintは内部管理に限定する。
 
 Job進捗Responseは既存Dataset Jobの契約を踏襲する。
 
@@ -1831,7 +1855,7 @@ type GetHistogramSnapshotResponse = {
 ```
 
 Histogram QueryのHTTP Requestは、`DefectHistogramQuery`からAPI DTOへ変換する。
-`resultIdentity`は送信せず、Snapshot IDと完成済み条件だけを送信する。
+`resultName`はHistogram Queryでは送信せず、Snapshot IDと完成済み条件だけを送信する。
 
 ```ts
 type DefectHistogramApiRequest = {
@@ -1930,7 +1954,7 @@ Snapshot準備の再試行回数とQueryの再試行回数は別に記録する�
 
 ### 16.1 Frontendの型・純粋関数
 
-1. `ResultIdentity`、`SnapshotReference`、`SnapshotPreparationStatus`、
+1. `resultName`、`SnapshotReference`、`SnapshotPreparationStatus`、
    `ValueRangeFilterItemModel`、`ValueRangeFilterListModel`を定義する。
 2. `DefectHistogramQuery`、`DefectHistogramResult`、API DTOを定義し、
    Domain Modelとの変換関数を実装する。
@@ -2041,7 +2065,7 @@ POST /results/{name}/defect-histogram-range
 
 既存Requestは単一の`GridFilterItem`相当の条件を受け取り、
 Frontend Providerは`resultName`を引数として渡す。Analysis Viewerの
-Snapshot ID、ResultIdentity、複数条件、先行Slider条件を扱う契約とは一致しない。
+Snapshot ID、ResultName、複数条件、先行Slider条件を扱う契約とは一致しない。
 
 したがって、既存APIは後方互換性のため変更せず、Analysis Viewerは設計書の
 Snapshot-aware APIを新設する。新APIは既存API Router配下へ

@@ -1,0 +1,73 @@
+# Analysis Viewer ヒストグラム実装設計 04
+## UI・暫定Host・結合検証
+
+## 1. 目的
+
+第1〜3単位の契約をUIへ接続し、IntegratedViewer上でHistogram単体を確認できる
+暫定Hostを実装する。
+
+## 2. Component
+
+### ValueRangeFilterList
+
+- 行一覧の表示
+- 初期6行
+- 追加・削除・全削除
+- 並べ替え
+- Hookの状態と操作を子へ渡す
+
+### ValueRangeFilterItem
+
+- 項目選択
+- 行削除
+- HistogramとSliderの配置
+- 行状態表示
+
+### DefectHistogramItem
+
+- 棒グラフ
+- 凡例
+- Tooltip
+- Loading／Empty／Error表示
+
+### RangeSlider
+
+- `dataRange`と`selectedRange`の表示
+- 下限・上限入力
+- 入力イベント通知
+
+ComponentはAtom、Provider、APIを直接参照しない。
+
+## 3. 状態表示
+
+- `unconfigured`：項目選択UIのみ
+- `loading`：直前Histogramを表示せずLoading
+- `ready`：HistogramとSliderを表示
+- `empty`：No data相当、Slider無効
+- `error`：Error表示、Slider無効
+- Snapshot準備Error：List全体Error
+
+## 4. 暫定Host
+
+IntegratedViewerへ専用Featureを接続する。既存IntegratedViewer Histogramの
+Filter Operator連携は変更しない。初期HistogramではFilter／Category条件を空配列で渡す。
+
+HostはResultIdentityとSnapshot準備状態をFeatureへ渡し、Featureが公開するListを描画する。
+
+## 5. 結合検証
+
+- 初期6行の表示
+- 未設定行への項目追加
+- Slider変更による後続行の再集計
+- 項目変更、削除、並べ替え、全削除
+- Snapshot準備中／失敗
+- Empty／Error
+- Result変更による初期化
+- 既存IntegratedViewerの既存機能への非影響
+
+## 6. 完了条件
+
+- IntegratedViewer上で手動確認できる
+- Componentテストと結合確認が通過する
+- Loading／Empty／Errorが設計どおり表示される
+- 次工程へ画面確認結果、既知の制約、変更ファイルを引き継ぐ

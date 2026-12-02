@@ -145,4 +145,38 @@ describe("useValueRangeFilterList", () => {
 			Array.from({ length: 6 }, () => ({ lower: 1, upper: 10 })),
 		);
 	});
+
+	it("keeps a constant histogram range exact and does not add a slider condition", async () => {
+		const provider = createProvider();
+		vi.mocked(provider.getHistogram).mockResolvedValue({
+			...histogram,
+			dataMin: 5,
+			dataMax: 5,
+		});
+		const { result } = renderListHook(provider);
+
+		await waitFor(() => {
+			expect(provider.getHistogram).toHaveBeenCalledTimes(6);
+			expect(
+				result.current.model.rows.every((row) => row.status === "ready"),
+			).toBe(true);
+		});
+
+		expect(result.current.model.rows[0]?.dataRange).toEqual({
+			lower: 5,
+			upper: 5,
+		});
+		expect(result.current.model.rows[0]?.selectedRange).toEqual({
+			lower: 5,
+			upper: 5,
+		});
+		expect(result.current.model.rows[0]?.sliderCondition).toBeNull();
+		expect(
+			vi
+				.mocked(provider.getHistogram)
+				.mock.calls.every(
+					([query]) => query.conditions.sliderConditions.length === 0,
+				),
+		).toBe(true);
+	});
 });

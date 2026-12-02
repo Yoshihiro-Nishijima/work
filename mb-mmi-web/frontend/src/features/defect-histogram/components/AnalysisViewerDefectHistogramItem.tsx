@@ -5,22 +5,75 @@ import type { AxisConfig } from "@mui/x-charts/models";
 
 import { useDefectHistogramCategories } from "../hooks/useDefectHistogramCategories";
 import type {
-	DefectHistogramField,
 	DefectHistogramResult,
 	ValueRangeFilterItemStatus,
 } from "../types";
 import { mapDefectHistogramChartData } from "../utils/mapDefectHistogram";
-import { formatHistogramValue, getHistogramStep } from "../utils/rangeValues";
+import {
+	formatHistogramValue,
+	getHistogramStep,
+	histogramPercent,
+} from "../utils/rangeValues";
+
+type TooltipContentProps = {
+	result: DefectHistogramResult;
+	categories: DefectHistogramResult["categories"];
+	getCategoryLabel: (categoryNo: number) => string;
+	index: number;
+	step: number;
+};
+
+export const AnalysisViewerHistogramTooltipContent = ({
+	result,
+	categories,
+	getCategoryLabel,
+	index,
+	step,
+}: TooltipContentProps): JSX.Element | null => {
+	const lower = result.edges[index];
+	const upper = result.edges[index + 1];
+	const total = result.counts[index];
+	if (lower == null || upper == null || total == null) return null;
+	const categoryCounts = categories.flatMap((category) => {
+		const count = category.counts[index] ?? 0;
+		return count > 0 ? [{ category, count }] : [];
+	});
+
+	return (
+		<Box sx={{ p: 1 }}>
+			<Typography variant="caption" display="block">
+				{formatHistogramValue(lower, step)} ～{" "}
+				{formatHistogramValue(upper, step)}
+			</Typography>
+			<Typography variant="caption" display="block" fontWeight="bold">
+				Total: {total.toLocaleString()}
+			</Typography>
+			{categoryCounts.map(({ category, count }) => {
+				const percentage = histogramPercent(count, total);
+				const formattedPercentage =
+					percentage < 0.1 ? "<0.1%" : `${percentage.toFixed(1)}%`;
+				return (
+					<Typography
+						key={category.categoryNo}
+						variant="caption"
+						display="block"
+					>
+						{getCategoryLabel(category.categoryNo)}: {count.toLocaleString()} (
+						{formattedPercentage})
+					</Typography>
+				);
+			})}
+		</Box>
+	);
+};
 
 type Props = {
-	field: DefectHistogramField;
 	result: DefectHistogramResult | null;
 	status: ValueRangeFilterItemStatus;
 	error: string | null;
 };
 
 export const AnalysisViewerDefectHistogramItem = ({
-	field,
 	result,
 	status,
 	error,
@@ -44,7 +97,6 @@ export const AnalysisViewerDefectHistogramItem = ({
 			dataKey: "bin",
 			scaleType: "band",
 			categoryGapRatio: 0,
-			tickLabelInterval: () => false,
 		},
 	];
 
@@ -54,30 +106,14 @@ export const AnalysisViewerDefectHistogramItem = ({
 		if (result == null) return null;
 		const index = itemData.dataIndex;
 		if (index == null || index < 0) return null;
-		const lower = result.edges[index];
-		const upper = result.edges[index + 1];
-		const total = result.counts[index];
-		if (lower == null || upper == null || total == null) return null;
 		return (
-			<Box sx={{ p: 1 }}>
-				<Typography variant="caption" display="block">
-					{formatHistogramValue(lower, step)} ～{" "}
-					{formatHistogramValue(upper, step)}
-				</Typography>
-				{categories.map((category) => (
-					<Typography
-						key={category.categoryNo}
-						variant="caption"
-						display="block"
-					>
-						{getCategory(category.categoryNo).label}:{" "}
-						{(category.counts[index] ?? 0).toLocaleString()}
-					</Typography>
-				))}
-				<Typography variant="caption" display="block" fontWeight="bold">
-					Total: {total.toLocaleString()}
-				</Typography>
-			</Box>
+			<AnalysisViewerHistogramTooltipContent
+				result={result}
+				categories={categories}
+				getCategoryLabel={(categoryNo) => getCategory(categoryNo).label}
+				index={index}
+				step={step}
+			/>
 		);
 	};
 
@@ -93,7 +129,7 @@ export const AnalysisViewerDefectHistogramItem = ({
 		);
 	}
 	if (status === "empty") {
-		return <Typography sx={{ py: 3 }}>No data</Typography>;
+		return <Typography sx={{ py: 3 }}>No matching values.</Typography>;
 	}
 	if (status === "error") {
 		return (
@@ -106,7 +142,9 @@ export const AnalysisViewerDefectHistogramItem = ({
 
 	return (
 		<Box>
-			<Typography variant="subtitle2">{field}</Typography>
+			<Typography variant="body2" sx={{ pb: 0.5 }}>
+				{result.numericValueCount.toLocaleString()} value(s).
+			</Typography>
 			<BarChart
 				dataset={chartData}
 				xAxis={histogramXAxis}
@@ -127,6 +165,7 @@ export const AnalysisViewerDefectHistogramItem = ({
 				}
 				tooltip={{ trigger: "item" }}
 				slots={{ itemContent: HistogramTooltip }}
+				slotProps={{ legend: { hidden: true } }}
 				height={250}
 				sx={{ minWidth: 280, width: "100%" }}
 			/>
@@ -164,10 +203,6 @@ export const AnalysisViewerDefectHistogramItem = ({
 					))
 				)}
 			</Box>
-			<Typography variant="body2">
-				Matched: {result.matchedCount.toLocaleString()} / Numeric:{" "}
-				{result.numericValueCount.toLocaleString()}
-			</Typography>
 		</Box>
 	);
 };

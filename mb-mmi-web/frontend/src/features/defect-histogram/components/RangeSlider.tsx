@@ -38,13 +38,16 @@ export const RangeSlider = ({
 	}
 
 	const minimum = dataRange.lower;
-	const maximum =
+	const sliderMaximum =
 		dataRange.lower === dataRange.upper ? dataRange.upper + 1 : dataRange.upper;
-	const step = getHistogramStep(minimum, maximum);
+	const step = getHistogramStep(minimum, sliderMaximum);
 	const isFixedRange = dataRange.lower === dataRange.upper;
 	const isDisabled = disabled || isFixedRange;
-	const lower = Math.max(minimum, Math.min(selectedRange.lower, maximum));
-	const upper = Math.max(lower, Math.min(selectedRange.upper, maximum));
+	const lower = Math.max(
+		minimum,
+		Math.min(selectedRange.lower, dataRange.upper),
+	);
+	const upper = Math.max(lower, Math.min(selectedRange.upper, dataRange.upper));
 	const value: [number, number] = [lower, upper];
 
 	const commitEndpoint = (endpoint: "lower" | "upper"): void => {
@@ -81,7 +84,7 @@ export const RangeSlider = ({
 				}
 				disabled={isDisabled}
 				min={minimum}
-				max={maximum}
+				max={sliderMaximum}
 				step={step}
 				value={value}
 				valueLabelDisplay="auto"

@@ -1,7 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { RangeSlider } from "~/features/defect-histogram/components/RangeSlider";
+
+afterEach(cleanup);
 
 describe("RangeSlider", () => {
 	it("emits a finite lower endpoint without crossing the upper endpoint", () => {
@@ -39,5 +41,32 @@ describe("RangeSlider", () => {
 		);
 
 		expect(screen.getByText("Range unavailable")).toBeTruthy();
+	});
+
+	it("keeps a synthetic slider maximum out of the selected range and inputs", () => {
+		const onChange = vi.fn();
+		render(
+			<RangeSlider
+				dataRange={{ lower: 5, upper: 5 }}
+				selectedRange={{ lower: 5, upper: 5 }}
+				disabled={false}
+				onChange={onChange}
+			/>,
+		);
+
+		const slider = screen.getByRole("slider", {
+			name: "Maximum histogram value",
+		});
+		expect(slider.getAttribute("aria-valuemax")).toBe("6");
+		expect(
+			(screen.getByRole("spinbutton", { name: "Lower" }) as HTMLInputElement)
+				.value,
+		).toBe("5");
+		expect(
+			(screen.getByRole("spinbutton", { name: "Upper" }) as HTMLInputElement)
+				.value,
+		).toBe("5");
+		expect(slider.getAttribute("aria-valuenow")).toBe("5");
+		expect(onChange).not.toHaveBeenCalled();
 	});
 });

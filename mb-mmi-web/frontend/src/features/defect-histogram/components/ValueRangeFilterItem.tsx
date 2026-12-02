@@ -122,10 +122,15 @@ export const ValueRangeFilterItem = ({
 					<CircularProgress size={16} />
 					<Typography variant="body2">Loading snapshot...</Typography>
 				</Box>
+			) : model.field != null && model.status === "empty" ? (
+				<AnalysisViewerDefectHistogramItem
+					result={model.result}
+					status={model.status}
+					error={model.error}
+				/>
 			) : model.field != null ? (
 				<>
 					<AnalysisViewerDefectHistogramItem
-						field={model.field}
 						result={model.result}
 						status={status}
 						error={model.error}

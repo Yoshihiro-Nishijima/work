@@ -105,10 +105,18 @@ class HistogramSnapshotJob:
 
 
 @dataclass(frozen=True)
-class SnapshotPreparation:
-    kind: Literal["ready", "creating"]
-    snapshot_id: str | None = None
-    job_id: str | None = None
+class SnapshotReadyPreparation:
+    snapshot_id: str
+    kind: Literal["ready"] = "ready"
+
+
+@dataclass(frozen=True)
+class SnapshotCreatingPreparation:
+    job_id: str
+    kind: Literal["creating"] = "creating"
+
+
+SnapshotPreparation = SnapshotReadyPreparation | SnapshotCreatingPreparation
 
 
 @dataclass(frozen=True)
@@ -202,7 +210,7 @@ class HistogramSnapshotManager:
                 pending_job = self._jobs.get(pending_job_id)
                 if pending_job is not None and pending_job.status == "PROCESSING":
                     return (
-                        SnapshotPreparation("creating", job_id=pending_job_id),
+                        SnapshotCreatingPreparation(job_id=pending_job_id),
                         snapshot_set_id,
                     )
                 self._pending_jobs.pop(pending_key, None)
@@ -229,8 +237,8 @@ class HistogramSnapshotManager:
                     ):
                         snapshot.last_accessed_at = now
                         return (
-                            SnapshotPreparation(
-                                "ready", snapshot_id=snapshot.snapshot_id
+                            SnapshotReadyPreparation(
+                                snapshot_id=snapshot.snapshot_id
                             ),
                             snapshot_set_id,
                         )
@@ -239,7 +247,7 @@ class HistogramSnapshotManager:
             job = HistogramSnapshotJob(job_id, snapshot_set_id, source)
             self._jobs[job_id] = job
             self._pending_jobs[pending_key] = job_id
-            return SnapshotPreparation("creating", job_id=job_id), snapshot_set_id
+            return SnapshotCreatingPreparation(job_id=job_id), snapshot_set_id
 
     async def run_job(self, job_id: str) -> None:
         await anyio.to_thread.run_sync(self._run_job_sync, job_id)

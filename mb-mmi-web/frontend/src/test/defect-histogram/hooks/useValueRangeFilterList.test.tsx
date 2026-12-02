@@ -2,7 +2,10 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { useValueRangeFilterList } from "~/features/defect-histogram/hooks/useValueRangeFilterList";
+import {
+	type UseValueRangeFilterListOptions,
+	useValueRangeFilterList,
+} from "~/features/defect-histogram/hooks/useValueRangeFilterList";
 import { AnalysisViewerHistogramFeatureProvider } from "~/features/defect-histogram/providers/AnalysisViewerHistogramFeatureProvider";
 import type { AnalysisViewerHistogramProvider } from "~/features/defect-histogram/providers/AnalysisViewerHistogramProvider";
 import type {
@@ -32,7 +35,7 @@ const createProvider = (): AnalysisViewerHistogramProvider => ({
 	cancelSnapshot: vi.fn(),
 });
 
-const options = {
+const options: UseValueRangeFilterListOptions = {
 	resultName: "result",
 	snapshot,
 	snapshotStatus: "ready" as const,
@@ -42,8 +45,12 @@ const options = {
 	conditionVersion: 0,
 };
 
-const renderListHook = (provider: AnalysisViewerHistogramProvider) =>
-	renderHook(() => useValueRangeFilterList(options), {
+const renderListHook = (
+	provider: AnalysisViewerHistogramProvider,
+	initialOptions = options,
+) =>
+	renderHook((hookOptions) => useValueRangeFilterList(hookOptions), {
+		initialProps: initialOptions,
 		wrapper: ({ children }: { children: ReactNode }) => (
 			<AnalysisViewerHistogramFeatureProvider provider={provider}>
 				{children}
@@ -52,11 +59,19 @@ const renderListHook = (provider: AnalysisViewerHistogramProvider) =>
 	});
 
 describe("useValueRangeFilterList", () => {
-	it("creates six initial rows and keeps separate list stores isolated", () => {
+	it("creates the six selected initial fields and keeps list stores isolated", () => {
 		const first = renderListHook(createProvider());
 		const second = renderListHook(createProvider());
 
 		expect(first.result.current.model.rows).toHaveLength(6);
+		expect(first.result.current.model.rows.map((row) => row.field)).toEqual([
+			"abnormality",
+			"width",
+			"height",
+			"gray",
+			"grayDiff",
+			"area",
+		]);
 		expect(second.result.current.model.rows).toHaveLength(6);
 		act(() => first.result.current.actions.clearRows());
 
@@ -64,20 +79,70 @@ describe("useValueRangeFilterList", () => {
 		expect(second.result.current.model.rows).toHaveLength(6);
 	});
 
-	it("loads the selected field and initializes its range from the histogram", async () => {
+	it("waits for snapshot readiness, then queries initial fields in order without full-range conditions", async () => {
 		const provider = createProvider();
-		const { result } = renderListHook(provider);
-		const row = result.current.model.rows[0];
-		if (row == null) throw new Error("Initial histogram row is missing.");
-
-		act(() => result.current.actions.selectField(row.rowId, "width"));
-
-		await waitFor(() => {
-			const row = result.current.model.rows[0];
-			expect(row?.status).toBe("ready");
-			expect(row?.dataRange).toEqual({ lower: 1, upper: 10 });
-			expect(row?.selectedRange).toEqual({ lower: 1, upper: 10 });
+		const { result, rerender } = renderListHook(provider, {
+			...options,
+			snapshot: null,
+			snapshotStatus: "preparing",
 		});
-		expect(provider.getHistogram).toHaveBeenCalledOnce();
+		expect(result.current.model.rows.map((row) => row.status)).toEqual(
+			Array(6).fill("loading"),
+		);
+		expect(provider.getHistogram).not.toHaveBeenCalled();
+
+		rerender(options);
+		await waitFor(() => {
+			expect(provider.getHistogram).toHaveBeenCalledTimes(6);
+			expect(
+				result.current.model.rows.every((row) => row.status === "ready"),
+			).toBe(true);
+		});
+		expect(
+			vi.mocked(provider.getHistogram).mock.calls.map(([query]) => query.field),
+		).toEqual(["abnormality", "width", "height", "gray", "grayDiff", "area"]);
+		expect(
+			vi
+				.mocked(provider.getHistogram)
+				.mock.calls.map(([query]) => query.conditions.sliderConditions),
+		).toEqual(Array.from({ length: 6 }, () => []));
+		expect(result.current.model.rows.map((row) => row.selectedRange)).toEqual(
+			Array.from({ length: 6 }, () => ({ lower: 1, upper: 10 })),
+		);
+		expect(result.current.model.rows.map((row) => row.sliderCondition)).toEqual(
+			Array(6).fill(null),
+		);
+
+		const firstRow = result.current.model.rows[0];
+		if (firstRow == null) throw new Error("Initial histogram row is missing.");
+		act(() =>
+			result.current.actions.setSelectedRange(firstRow.rowId, {
+				lower: 3,
+				upper: 8,
+			}),
+		);
+		expect(result.current.model.rows[0]?.selectedRange).toEqual({
+			lower: 3,
+			upper: 8,
+		});
+
+		rerender({
+			...options,
+			snapshot: { snapshotSetId: "set-2", snapshotId: "snapshot-2" },
+		});
+		await waitFor(() => {
+			expect(provider.getHistogram).toHaveBeenCalledTimes(12);
+		});
+		expect(result.current.model.rows.map((row) => row.field)).toEqual([
+			"abnormality",
+			"width",
+			"height",
+			"gray",
+			"grayDiff",
+			"area",
+		]);
+		expect(result.current.model.rows.map((row) => row.selectedRange)).toEqual(
+			Array.from({ length: 6 }, () => ({ lower: 1, upper: 10 })),
+		);
 	});
 });

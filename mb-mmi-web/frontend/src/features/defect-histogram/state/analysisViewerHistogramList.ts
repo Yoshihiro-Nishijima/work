@@ -4,8 +4,17 @@ import type {
 	ValueRangeFilterItemModel,
 	ValueRangeFilterListModel,
 } from "../types/analysisViewerHistogram";
+import type { DefectHistogramField } from "../types/registry";
 
 let nextRowId = 0;
+const INITIAL_HISTOGRAM_FIELDS: readonly DefectHistogramField[] = [
+	"abnormality",
+	"width",
+	"height",
+	"gray",
+	"grayDiff",
+	"area",
+];
 
 export const createUnconfiguredHistogramRow =
 	(): ValueRangeFilterItemModel => ({
@@ -21,7 +30,11 @@ export const createUnconfiguredHistogramRow =
 	});
 
 export const createInitialHistogramRows = (): ValueRangeFilterItemModel[] =>
-	Array.from({ length: 6 }, createUnconfiguredHistogramRow);
+	INITIAL_HISTOGRAM_FIELDS.map((field) => ({
+		...createUnconfiguredHistogramRow(),
+		field,
+		status: "loading",
+	}));
 
 export const createAnalysisViewerHistogramListAtom = () =>
 	atom<ValueRangeFilterListModel>({

@@ -55,10 +55,6 @@ async def prepare_histogram_snapshot(
         ) from exc
 
     if preparation.kind == "ready":
-        if preparation.snapshot_id is None:
-            raise RuntimeError(
-                "Ready snapshot preparation did not return a snapshotId."
-            )
         return HistogramSnapshotReadyResponse(
             kind="ready",
             snapshot=HistogramSnapshotReference(
@@ -66,8 +62,6 @@ async def prepare_histogram_snapshot(
                 snapshotId=preparation.snapshot_id,
             ),
         )
-    if preparation.job_id is None:
-        raise RuntimeError("Creating snapshot preparation did not return a jobId.")
     background_tasks.add_task(manager.run_job, preparation.job_id)
     return HistogramSnapshotCreatingResponse(
         kind="creating", jobId=preparation.job_id

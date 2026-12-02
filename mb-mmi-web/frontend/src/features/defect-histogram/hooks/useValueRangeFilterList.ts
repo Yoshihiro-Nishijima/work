@@ -75,6 +75,15 @@ const updateRow = (
 	rows: model.rows.map((row) => (row.rowId === rowId ? update(row) : row)),
 });
 
+const createSliderCondition = (
+	field: DefectHistogramField,
+	range: NumericRange,
+	dataRange: NumericRange,
+): SliderCondition | null =>
+	range.lower === dataRange.lower && range.upper === dataRange.upper
+		? null
+		: { field, ...range };
+
 export const useValueRangeFilterList = ({
 	resultName,
 	snapshot,
@@ -202,9 +211,13 @@ export const useValueRangeFilterList = ({
 									dataRange,
 									selectedRange,
 									sliderCondition:
-										selectedRange == null
+										selectedRange == null || dataRange == null
 											? null
-											: { field: rowField, ...selectedRange },
+											: createSliderCondition(
+													rowField,
+													selectedRange,
+													dataRange,
+												),
 									error: null,
 								};
 							}),
@@ -375,7 +388,10 @@ export const useValueRangeFilterList = ({
 					updateRow(modelValue, rowId, (currentRow) => ({
 						...currentRow,
 						selectedRange: range,
-						sliderCondition: { field, ...range },
+						sliderCondition:
+							currentRow.dataRange == null
+								? null
+								: createSliderCondition(field, range, currentRow.dataRange),
 					})),
 				);
 				if (startIndex != null) {
@@ -449,10 +465,7 @@ export const useValueRangeFilterList = ({
 							: {
 									...row,
 									selectedRange: row.dataRange,
-									sliderCondition: {
-										field: row.field,
-										...row.dataRange,
-									},
+									sliderCondition: null,
 								},
 					),
 				}));

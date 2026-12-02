@@ -30,14 +30,20 @@ def test_snapshot_prepare_progress_reference_and_histogram_query(
         )
         assert prepared.status_code == 200
         creating = prepared.json()
+        assert set(creating) == {"kind", "jobId"}
         assert creating["kind"] == "creating"
-        assert "jobId" in creating
 
         progress = client.get(
             f"/api/analysis-viewer/histogram-snapshots/{creating['jobId']}/progress"
         )
         assert progress.status_code == 200
-        assert progress.json()["status"] == "COMPLETED"
+        assert progress.json() == {
+            "jobId": creating["jobId"],
+            "status": "COMPLETED",
+            "stage": "FINALIZING",
+            "progress": 100,
+            "error": None,
+        }
 
         snapshot_job_api = (
             "/api/analysis-viewer/histogram-snapshots/jobs/"
@@ -57,7 +63,13 @@ def test_snapshot_prepare_progress_reference_and_histogram_query(
             json={"resultName": "result-a"},
         )
         assert ready.status_code == 200
-        assert ready.json() == {"kind": "ready", "snapshot": snapshot}
+        assert ready.json() == {
+            "kind": "ready",
+            "snapshot": {
+                "snapshotSetId": snapshot["snapshotSetId"],
+                "snapshotId": snapshot["snapshotId"],
+            },
+        }
 
         histogram = client.post(
             snapshot_api,
@@ -163,3 +175,59 @@ def test_snapshot_api_returns_conflict_until_job_completes_and_supports_cancel(
     assert canceled.status_code == 200
     assert progress is not None
     assert progress["status"] == "CANCELED"
+    with _client(manager, monkeypatch) as client:
+        canceled_progress = client.get(
+            "/api/analysis-viewer/histogram-snapshots/"
+            f"{preparation.job_id}/progress"
+        )
+    assert canceled_progress.json() == {
+        "jobId": preparation.job_id,
+        "status": "CANCELED",
+        "stage": None,
+        "progress": None,
+        "error": None,
+    }
+
+
+def test_snapshot_progress_contract_for_processing_and_failed_jobs(
+    snapshot_settings, histogram_result_factory, monkeypatch
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
+    manager = HistogramSnapshotManager(lambda: settings)
+    preparation, _ = manager.prepare("result-a")
+    assert preparation.kind == "creating"
+
+    with _client(manager, monkeypatch) as client:
+        processing = client.get(
+            "/api/analysis-viewer/histogram-snapshots/"
+            f"{preparation.job_id}/progress"
+        )
+    assert processing.json() == {
+        "jobId": preparation.job_id,
+        "status": "PROCESSING",
+        "stage": "VALIDATION",
+        "progress": 0,
+        "error": None,
+    }
+
+    def fail_copy(_job, _destination_path):
+        raise OSError("private failure detail")
+
+    monkeypatch.setattr(manager, "_copy_source_database", fail_copy)
+    manager._run_job_sync(preparation.job_id)
+    with _client(manager, monkeypatch) as client:
+        failed = client.get(
+            "/api/analysis-viewer/histogram-snapshots/"
+            f"{preparation.job_id}/progress"
+        )
+    assert failed.json() == {
+        "jobId": preparation.job_id,
+        "status": "FAILED",
+        "stage": None,
+        "progress": None,
+        "error": {
+            "code": "SNAPSHOT_CREATION_FAILED",
+            "message": "Histogram snapshot creation failed.",
+        },
+    }

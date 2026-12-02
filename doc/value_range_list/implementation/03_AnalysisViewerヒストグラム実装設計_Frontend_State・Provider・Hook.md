@@ -23,6 +23,24 @@ Provider、Query Service、Feature Hookを実装する。
 Atomは`ValueRangeFilterListModel`の唯一の状態所有者とする。Hook内で同じ状態を
 別Stateとして複製しない。
 
+Snapshot準備完了時は、次の6項目をこの順序で選択済みの行として初期化し、6行の
+Histogram取得を上から順に開始する。各行は全データ範囲で初期化し、初期状態では
+Slider条件を生成しない。Snapshot準備中・失敗時も初期6項目を保持する。
+準備中はList全体をLoading表示し、行のfieldは設定済みでstatusは`loading`とするが、
+Snapshot準備完了まではHistogram Queryを実行しない。準備失敗時は選択済みの行を保持して
+List全体Errorを表示し、Snapshot切替時は行・Range・Histogram結果を初期状態へ戻す。
+
+| 表示項目 | `DefectHistogramField` |
+|---|---|
+| Abnormality | `abnormality` |
+| Size X | `width` |
+| Size Y | `height` |
+| Gray | `gray` |
+| Gray Diff | `grayDiff` |
+| Area | `area` |
+
+`unconfigured`は追加した項目未選択行にのみ使い、初期6行には使用しない。
+
 公開操作：
 
 ```ts
@@ -68,7 +86,8 @@ reload()
 - `error`：取得失敗
 
 Snapshot準備状態は`idle`／`preparing`／`ready`／`error`で管理し、行状態と分離する。
-取得開始時は直前Histogramをクリアする。
+取得開始時は直前Histogramをクリアする。Snapshotが切り替わる場合は、既存行とRangeを
+破棄して上記の初期6項目へ戻す。
 
 ## 6. 条件変更
 
@@ -79,7 +98,7 @@ Snapshot準備状態は`idle`／`preparing`／`ready`／`error`で管理し、�
 
 ## 7. テスト
 
-- 初期6行・追加未設定行
+- 初期6項目の選択済み行・追加未設定行
 - 項目変更時のRange初期化
 - 行削除・並べ替え・全削除
 - Slider変更による後続行再集計

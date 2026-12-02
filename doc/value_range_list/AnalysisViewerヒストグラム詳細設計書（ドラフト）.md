@@ -39,7 +39,7 @@ Analysis Viewer版で必要な行順・先行Range条件・Snapshot識別は新�
 - `ValueRangeFilterItem`
 - `DefectHistogramItem`
 - `RangeSlider`
-- 初期6行
+- 初期6項目の選択済み行
 - 行追加・削除・全削除・並べ替え
 - 項目変更
 - RangeSliderによる条件設定
@@ -79,7 +79,7 @@ Analysis Viewer
 責務：
 
 - 順序付き行一覧の保持・表示
-- 初期6行の生成
+- 初期6項目の選択済み行を生成
 - 行追加・削除・全削除
 - 行並べ替え
 - 行順に基づく条件連鎖の管理
@@ -201,12 +201,36 @@ field >= lower AND field <= upper
 
 行追加時は未設定状態とし、項目選択前のHistogram集計は実行しない。
 
+### 6.1 初期6行の項目と初期化
+
+Analysis Viewerの初期化時およびSnapshot切替時は、次の6項目をこの順序で選択済みの
+行として生成する。これらは空の行枠ではなく、Histogramを表示する初期項目である。
+
+| 行 | 表示項目 | `DefectHistogramField` |
+|---:|---|---|
+| 1 | Abnormality | `abnormality` |
+| 2 | Size X | `width` |
+| 3 | Size Y | `height` |
+| 4 | Gray | `gray` |
+| 5 | Gray Diff | `grayDiff` |
+| 6 | Area | `area` |
+
+Snapshot準備中もこの6行と項目選択を保持する。List全体はSnapshot準備中として
+Loading表示し、各行はfield選択済み・Histogram結果未確定の`loading`状態とするが、
+Histogram Queryは実行しない。準備完了後に上から順に各Histogramの取得を開始する。
+各行のRangeは取得したデータ範囲全体で初期化するため、
+初期表示時にはSlider条件を生成しない。したがって、6項目はそれぞれ基準母集団全体を
+対象に集計される。Histogram取得後は各行のSliderを操作できる。
+
+`unconfigured`は初期6行には使用せず、追加行など項目未選択の行だけに使用する。
+初期6項目の順序はSnapshot列数を意味せず、ValueRangeFilterListの初期行設定である。
+
 UI状態の補足：
 
-- Analysis Viewer初期化時は、初期6項目の行枠を表示する
+- Analysis Viewer初期化時は、上記の初期6項目を選択済みで表示する
 - Snapshot準備中は各行をLoading表示とし、項目変更・Slider・行追加・削除・並べ替えを無効化する
 - Snapshot準備失敗時は初期行を残したList全体のErrorを表示し、明示的な再読み込みまで操作を無効化する
-- 未設定行はHistogramを取得せず、項目選択UIだけを有効にする
+- 追加した未設定行はHistogramを取得せず、項目選択UIだけを有効にする
 - 項目選択後は該当行をLoading表示してHistogramを取得し、完了後にRangeSliderを有効化する
 - 行HistogramのLoading中も、項目選択・削除・並べ替えなどの行操作は許可する。
   Loading中に項目が変更された場合は、進行中の取得をAbortし、新しい項目の取得へ
@@ -219,7 +243,7 @@ UI状態の補足：
 - Error行に最後に確定された有効なRange条件がある場合は、後続行の先行条件として維持する
 - Result変更、明示的再読み込み、Snapshot消失・期限切れからの再作成、
   Backend再起動後の再作成などでSnapshotが切り替わる場合は、現在の行順・項目・
-  Range条件を破棄し、初期6行へ戻して新Snapshotの初期表示を開始する
+  Range条件を破棄し、初期6項目を選択済みの6行へ戻して新Snapshotの初期表示を開始する
 
 行操作の表示・再集計挙動はモック版に合わせる。
 
@@ -258,7 +282,8 @@ empty
 error
 ```
 
-`unconfigured`は項目未選択、`loading`は項目選択済みでHistogram取得中、
+`unconfigured`は項目未選択、`loading`は項目選択済みでHistogram結果が未確定
+（Snapshot準備待ちまたはHistogram取得中）、
 `ready`は取得成功かつ表示対象データあり、`empty`は取得成功だが対象データなし、
 `error`は取得失敗を表す。`ready`ではHistogram、凡例、Tooltip、RangeSliderを
 利用可能とし、`empty`と`error`ではHistogramの代わりに状態表示を行い、
@@ -314,21 +339,23 @@ Rangeの再初期化時に明示的に更新し、取得Errorだけでは削除�
 
 ```text
 初期化
-  └─ snapshot準備中
+  ├─ 初期6項目を選択済みの6行として生成（各行loading）
+  └─ snapshot準備中（List全体Loading）
        ↓
     snapshot準備完了
-       └─ 初期6行を生成
-            ├─ 未設定行 ─→ unconfigured
-            └─ 初期項目 ─→ 各Itemをloading
+       └─ 6行それぞれのHistogram取得を上から順に開始
 
 snapshot準備失敗
-  └─ List全体Error（初期行は保持、操作無効）
+  └─ List全体Error（初期6項目と行を保持、操作無効）
 
 snapshot変更
-  └─ 取得中のRequestを停止
+  └─ 取得中のRequestを停止し、既存行・Range・Histogram結果を破棄
        ↓
-    初期6行へリセット
+    初期6項目を選択済みの6行へリセットしてSnapshot準備中
 ```
+
+この遷移で`unconfigured`行は生成しない。`unconfigured`はユーザーが追加した
+項目未選択行に適用する状態である。
 
 フィルター条件・カテゴリ条件の変更ではSnapshotを変更せず、
 `conditionVersion`を更新して全行を上から再集計する。旧VersionのResponseは、
@@ -793,7 +820,7 @@ SnapshotManager
 初期実装の内部インターフェースは、次の命名とする。
 
 ```text
-resolve_snapshot_set(result_identity)
+resolve_snapshot_set(result_name)
   → SnapshotSetReference
 
 prepare_feature_snapshot(snapshot_set_id, feature_type)
@@ -806,6 +833,8 @@ end_snapshot_use(snapshot_use_handle)
   → None
 ```
 
+`result_name`には既存Result APIで用いるResult名を渡す。クライアントからResultPathを
+受け取らず、Backendが設定済みResultルートから解決する。
 `resolve_snapshot_set`はResultのデータ世代を解決し、SnapshotSetを取得または
 作成する。Feature Snapshotの実データは、この処理では作成しない。
 
@@ -861,6 +890,11 @@ Backend
   └─ Pythonの判別可能な内部型
 ```
 
+Backend内部の`FeatureSnapshotPreparation`の`ready`は`SnapshotId`を返す。
+HTTP準備APIの`ready` ResponseはQueryに必要な`SnapshotReference`を返すため、
+API層は準備時に解決済みの`SnapshotSetId`と内部結果の`SnapshotId`を組み合わせて
+Response DTOへ変換する。この変換でResult名や共有検索キーをResponseへ追加しない。
+
 `begin_snapshot_use`はSnapshotの使用開始を登録し、存在・期限を確認した上で
 `lastAccessedAt`を更新し、使用中管理を開始する。Snapshot本体の取得を意味しない。
 Feature Serviceは実処理終了後に`end_snapshot_use`を呼び出す。
@@ -914,13 +948,14 @@ Snapshot SQLiteをCleanup対象として破棄する。これにより、Backend
 SnapshotIdentity
   └─ snapshotId、Result識別、生成時刻
 
-SnapshotStore
-  └─ 作成・取得・破棄・期限切れ cleanup
+SnapshotManager
+  └─ SnapshotIdentity相当の管理情報、作成・取得・破棄・期限切れcleanup
 ```
 
 同一Result・同一データ世代に対するSnapshot作成の重複を抑制する。
 Snapshotの具体的な保存先、TTL、参照中Snapshotの削除条件、
-起動時cleanupは実装前に確定する。
+起動時cleanupは実装前に確定する。初期実装ではSnapshot管理を`SnapshotManager`へ
+集約し、`SnapshotStore`を独立した下位コンポーネントとして設けない。
 
 ### 9.6 TTL
 
@@ -1042,7 +1077,7 @@ React側の行管理・条件生成・表示Componentは、集計方式へ直接
 Router
   ↓
 DefectHistogramService
-  ├─ SnapshotService / SnapshotStore
+  ├─ SnapshotManager（内部呼び出し）
   ├─ applyPriorRangeConditions
   └─ calculateHistogram
 ```
@@ -1159,10 +1194,10 @@ Frontendは`jobId`を指定して進捗を取得し、Jobの状態に応じて�
   └─ SnapshotReferenceなし
 ```
 
-`jobId`は進捗APIのPathで指定するため、Responseへ重複して返すか、
-既存Dataset Jobと同じ形式で返すかは、既存DTOに合わせる。
-失敗・キャンセル時のSnapshotReferenceは、既存DTOの表現に合わせて省略または
-空として扱い、利用可能なSnapshotReferenceとしては扱わない。
+Job進捗Responseは`jobId`を必須で返し、`status`、`stage`、`progress`、`error`を含む。
+進捗APIのPathに同じ`jobId`を含むが、Response DTOでもJobを自己識別可能にするため
+重複して返す。Job進捗ResponseはSnapshotReferenceを返さず、完了後はSnapshot取得APIで
+取得する。失敗・キャンセル時もSnapshotReferenceは含めない。
 
 Slider変更、項目変更、行削除、並べ替えではSnapshot APIを再実行せず、
 同じ`histogramSnapshotId`を使用してHistogram APIを呼び出す。
@@ -1340,7 +1375,7 @@ IntegratedViewer版のDataGrid Filter Operator仕様は変更しない。
 
 確認対象：
 
-- 初期6行
+- 初期6項目の選択済み表示
 - 未設定行
 - 行操作
 - 項目変更
@@ -1354,7 +1389,8 @@ IntegratedViewer版のDataGrid Filter Operator仕様は変更しない。
 ### 14.1 確定
 
 - Analysis Viewerは独立Feature／Layout
-- 初期6行を表示
+- 初期6項目を選択済みで表示
+- Snapshot準備前に初期6行を生成し、準備完了後に上から順にHistogram Queryを開始する
 - 追加行は未設定
 - 同一項目の重複を許可
 - 行順を条件適用順とする
@@ -2036,7 +2072,8 @@ Backend APIを先行して単独検証できるようにし、FrontendはProvide
 
 ### 17.2 状態・非同期処理
 
-- 初期6行と追加未設定行が正しく生成される
+- 初期6項目が選択済みで所定順に生成され、Snapshot準備中はHistogram Queryを実行せず、
+  準備完了後に上から取得する。追加行だけが未設定で生成される
 - 項目変更時にRangeが初期化される
 - Loading開始時に前回Histogramがクリアされる
 - Abort後にError状態へ遷移しない

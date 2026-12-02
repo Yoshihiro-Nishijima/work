@@ -11,7 +11,7 @@
 ### ValueRangeFilterList
 
 - 行一覧の表示
-- 初期6行
+- 初期6項目を所定順で選択済みにして表示（Abnormality、Size X、Size Y、Gray、Gray Diff、Area）
 - 追加・削除・全削除
 - 並べ替え
 - Hookの状態と操作を子へ渡す
@@ -40,7 +40,9 @@ ComponentはAtom、Provider、APIを直接参照しない。
 
 ## 3. 状態表示
 
-- `unconfigured`：項目選択UIのみ
+- 初期6行：Snapshot準備中は選択済み項目を保持し、List全体と各行をLoading表示する。
+  Snapshot準備完了後にのみ、各Histogramを上から順に取得
+- `unconfigured`：追加した項目未選択行に限り、項目選択UIのみ
 - `loading`：直前Histogramを表示せずLoading
 - `ready`：HistogramとSliderを表示
 - `empty`：No data相当、Slider無効
@@ -61,6 +63,7 @@ Featureが公開するListを描画する。`device`／`path`をHostやFrontend�
 ## 5. 結合検証
 
 - 初期6行の表示
+- 初期6項目が正しい順序で選択済みで表示され、Snapshot準備完了後にHistogramを取得する
 - 未設定行への項目追加
 - Slider変更による後続行の再集計
 - 項目変更、削除、並べ替え、全削除

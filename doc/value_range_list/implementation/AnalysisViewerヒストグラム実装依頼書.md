@@ -192,7 +192,9 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 
 ### 完了条件
 
-- 初期6行と追加未設定行が正しく生成される
+- 初期6行がAbnormality、Size X、Size Y、Gray、Gray Diff、Areaの順で選択済みとなり、
+  Snapshot準備完了後に各Histogramが取得される
+- 追加行だけが項目未選択の`unconfigured`状態で生成され、項目選択前にQueryされない
 - 項目変更、削除、並べ替え、全削除、Rangeリセットが動作する
 - Slider変更で後続行だけが再集計される
 - 複数Itemが独立して動作する
@@ -225,7 +227,8 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 ### 完了条件
 
 - IntegratedViewer上で手動確認できる
-- 初期6行、未設定行、追加・削除・全削除、並べ替えを確認できる
+- 初期6項目の選択済み表示とHistogram取得、追加未設定行、追加・削除・全削除、
+  並べ替えを確認できる
 - Slider連鎖を確認できる
 - Snapshot準備中／失敗、Empty、行Errorを確認できる
 - 既存IntegratedViewerの既存機能が維持される

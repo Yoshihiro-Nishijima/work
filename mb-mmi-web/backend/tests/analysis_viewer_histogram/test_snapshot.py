@@ -1,5 +1,9 @@
+import sqlite3
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
-from sqlalchemy import create_engine, insert, select
+from sqlalchemy import create_engine, select
 
 from mbmmi.analysis_viewer_histogram.models import (
     AnalysisViewerHistogramRequest,
@@ -12,87 +16,15 @@ from mbmmi.analysis_viewer_histogram.snapshot import (
     InvalidResultNameError,
 )
 from mbmmi.result.image import Defect
-from mbmmi.result.path import ResultPath
 
 pytestmark = pytest.mark.anyio
 
 
-class TestSettings:
-    def __init__(self, data_dir, tmp_dir):
-        self.result_dir = data_dir / "Result"
-        self.tmp_path = str(tmp_dir)
-        self.analysis_viewer_snapshot_idle_ttl_sec = 21_600
-        self.result_dir.mkdir(parents=True, exist_ok=True)
-        tmp_dir.mkdir(parents=True, exist_ok=True)
-
-    def result_path(self, name):
-        return ResultPath(self.result_dir / name)
-
-
-def _create_result(settings, name="result-a"):
-    result_dir = settings.result_dir / name
-    result_dir.mkdir(parents=True, exist_ok=True)
-    engine = create_engine(f"sqlite:///{result_dir / 'images.db'}")
-    Defect.__table__.create(engine)
-    with engine.begin() as connection:
-        connection.execute(
-            insert(Defect.__table__),
-            [
-                {
-                    "defectId": 1,
-                    "chipX": 0,
-                    "chipY": 0,
-                    "coordX": 1.0,
-                    "coordY": 2.0,
-                    "abnormality": 1.0,
-                    "defectClass": 1,
-                    "mFOVno": 1,
-                    "sFOVno": 1,
-                    "defectNo": 1,
-                    "sizeX": 10,
-                    "sizeY": 20,
-                    "area": 200,
-                    "caughtBy": 0,
-                    "topLeftX": 0,
-                    "topLeftY": 0,
-                    "bottomRightX": 10,
-                    "bottomRightY": 20,
-                    "gray": 30,
-                    "grayDiff": 2,
-                    "layers": [],
-                },
-                {
-                    "defectId": 2,
-                    "chipX": 0,
-                    "chipY": 0,
-                    "coordX": 3.0,
-                    "coordY": 4.0,
-                    "abnormality": 2.0,
-                    "defectClass": 2,
-                    "mFOVno": 1,
-                    "sFOVno": 1,
-                    "defectNo": 2,
-                    "sizeX": 40,
-                    "sizeY": 50,
-                    "area": 2_000,
-                    "caughtBy": 0,
-                    "topLeftX": 0,
-                    "topLeftY": 0,
-                    "bottomRightX": 40,
-                    "bottomRightY": 50,
-                    "gray": 60,
-                    "grayDiff": 3,
-                    "layers": [],
-                },
-            ],
-        )
-    engine.dispose()
-    return result_dir
-
-
-async def test_prepare_job_builds_reusable_snapshot_and_reference(tmp_path):
-    settings = TestSettings(tmp_path / "data", tmp_path / "tmp")
-    _create_result(settings)
+async def test_prepare_job_builds_reusable_snapshot_and_reference(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
     manager = HistogramSnapshotManager(lambda: settings)
 
     preparation, snapshot_set_id = manager.prepare("result-a")
@@ -131,9 +63,11 @@ async def test_prepare_job_builds_reusable_snapshot_and_reference(tmp_path):
     }
 
 
-async def test_same_source_joins_pending_job_even_when_force_refresh(tmp_path):
-    settings = TestSettings(tmp_path / "data", tmp_path / "tmp")
-    _create_result(settings)
+async def test_same_source_joins_pending_job_even_when_force_refresh(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
     manager = HistogramSnapshotManager(lambda: settings)
 
     first, _ = manager.prepare("result-a")
@@ -142,11 +76,88 @@ async def test_same_source_joins_pending_job_even_when_force_refresh(tmp_path):
     assert first.job_id == second.job_id
 
 
-async def test_job_snapshot_reference_survives_job_retention_until_snapshot_expiry(
-    tmp_path,
+def test_duplicate_background_tasks_run_snapshot_job_once(
+    snapshot_settings, histogram_result_factory, monkeypatch
 ):
-    settings = TestSettings(tmp_path / "data", tmp_path / "tmp")
-    _create_result(settings)
+    settings = snapshot_settings
+    histogram_result_factory(settings)
+    manager = HistogramSnapshotManager(lambda: settings)
+    preparation, _ = manager.prepare("result-a")
+    assert preparation.job_id is not None
+    copy_started = threading.Event()
+    allow_copy_to_finish = threading.Event()
+    copy_count = 0
+
+    def copy_database(_job, destination_path):
+        nonlocal copy_count
+        copy_count += 1
+        with sqlite3.connect(destination_path):
+            pass
+        copy_started.set()
+        assert allow_copy_to_finish.wait(timeout=5)
+
+    monkeypatch.setattr(manager, "_copy_source_database", copy_database)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first = executor.submit(manager._run_job_sync, preparation.job_id)
+        assert copy_started.wait(timeout=5)
+        second = executor.submit(manager._run_job_sync, preparation.job_id)
+        second.result(timeout=5)
+        allow_copy_to_finish.set()
+        first.result(timeout=5)
+
+    assert copy_count == 1
+    progress = manager.get_job_progress(preparation.job_id)
+    assert progress is not None
+    assert progress["status"] == "COMPLETED"
+
+
+async def test_force_refresh_keeps_previous_snapshot_until_cleanup(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
+    manager = HistogramSnapshotManager(lambda: settings)
+
+    initial, _ = manager.prepare("result-a")
+    assert initial.job_id is not None
+    await manager.run_job(initial.job_id)
+    first_reference = manager.get_snapshot_for_job(initial.job_id)
+    first_path = manager._snapshots[first_reference[1]].database_path
+
+    refreshed, _ = manager.prepare("result-a", force_refresh=True)
+    assert refreshed.kind == "creating"
+    assert refreshed.job_id is not None
+    assert first_path.is_file()
+    await manager.run_job(refreshed.job_id)
+
+    second_reference = manager.get_snapshot_for_job(refreshed.job_id)
+    assert second_reference[1] != first_reference[1]
+    assert first_path.is_file()
+
+
+async def test_cancel_marks_job_canceled_without_creating_snapshot(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
+    manager = HistogramSnapshotManager(lambda: settings)
+    preparation, _ = manager.prepare("result-a")
+    assert preparation.job_id is not None
+
+    assert manager.cancel_job(preparation.job_id)
+    await manager.run_job(preparation.job_id)
+
+    progress = manager.get_job_progress(preparation.job_id)
+    assert progress is not None
+    assert progress["status"] == "CANCELED"
+    assert manager._snapshots == {}
+
+
+async def test_job_snapshot_reference_survives_job_retention_until_snapshot_expiry(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
     manager = HistogramSnapshotManager(lambda: settings)
     preparation, _ = manager.prepare("result-a")
     assert preparation.job_id is not None
@@ -160,8 +171,34 @@ async def test_job_snapshot_reference_survives_job_retention_until_snapshot_expi
     assert manager.get_snapshot_for_job(preparation.job_id) == reference
 
 
-async def test_result_name_rejects_traversal_and_symlink_escape(tmp_path):
-    settings = TestSettings(tmp_path / "data", tmp_path / "tmp")
+async def test_cleanup_waits_until_active_snapshot_use_ends(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
+    manager = HistogramSnapshotManager(lambda: settings)
+    preparation, _ = manager.prepare("result-a")
+    assert preparation.job_id is not None
+    await manager.run_job(preparation.job_id)
+    _snapshot_set_id, snapshot_id = manager.get_snapshot_for_job(
+        preparation.job_id
+    )
+    snapshot = manager._snapshots[snapshot_id]
+    handle = manager.begin_snapshot_use(snapshot.snapshot_set_id, snapshot_id)
+    snapshot.last_accessed_at = 0
+
+    manager.cleanup()
+    assert snapshot.database_path.is_file()
+
+    manager.end_snapshot_use(handle)
+    manager.cleanup()
+    assert not snapshot.database_path.exists()
+
+
+async def test_result_name_rejects_traversal_and_symlink_escape(
+    snapshot_settings, tmp_path
+):
+    settings = snapshot_settings
     outside = tmp_path / "outside"
     outside.mkdir()
     (settings.result_dir / "linked").symlink_to(outside, target_is_directory=True)
@@ -173,9 +210,11 @@ async def test_result_name_rejects_traversal_and_symlink_escape(tmp_path):
         manager.resolve_result_source("linked")
 
 
-async def test_query_preserves_null_and_empty_category_semantics(tmp_path):
-    settings = TestSettings(tmp_path / "data", tmp_path / "tmp")
-    _create_result(settings)
+async def test_query_preserves_null_and_empty_category_semantics(
+    snapshot_settings, histogram_result_factory
+):
+    settings = snapshot_settings
+    histogram_result_factory(settings)
     manager = HistogramSnapshotManager(lambda: settings)
     preparation, snapshot_set_id = manager.prepare("result-a")
     assert preparation.job_id is not None
@@ -187,6 +226,7 @@ async def test_query_preserves_null_and_empty_category_semantics(tmp_path):
         reference[1],
         AnalysisViewerHistogramRequest(
             snapshotSetId=snapshot_set_id,
+            snapshotId=reference[1],
             field="width",
             categoryConditions=None,
         ),
@@ -195,6 +235,7 @@ async def test_query_preserves_null_and_empty_category_semantics(tmp_path):
         reference[1],
         AnalysisViewerHistogramRequest(
             snapshotSetId=snapshot_set_id,
+            snapshotId=reference[1],
             field="width",
             categoryConditions=[],
         ),
@@ -205,8 +246,8 @@ async def test_query_preserves_null_and_empty_category_semantics(tmp_path):
     assert empty_categories.counts == []
 
 
-async def test_unknown_snapshot_is_not_usable(tmp_path):
-    settings = TestSettings(tmp_path / "data", tmp_path / "tmp")
+async def test_unknown_snapshot_is_not_usable(snapshot_settings):
+    settings = snapshot_settings
     manager = HistogramSnapshotManager(lambda: settings)
 
     with pytest.raises(HistogramSnapshotNotFoundError):

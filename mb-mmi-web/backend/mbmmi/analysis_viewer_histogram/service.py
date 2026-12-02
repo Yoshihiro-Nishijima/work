@@ -24,6 +24,8 @@ class AnalysisViewerHistogramService:
     def calculate(
         self, snapshot_id: str, request: AnalysisViewerHistogramRequest
     ) -> DefectHistogramResponse:
+        if request.snapshotId != snapshot_id:
+            raise ValueError("snapshotId must match the request path.")
         field_definition = get_histogram_field(request.field)
         if not field_definition.histogram_target:
             raise ValueError(f"unsupported histogram field: {request.field}")
@@ -57,7 +59,8 @@ class AnalysisViewerHistogramService:
                     return self._response(result)
                 if request.categoryConditions is not None:
                     raise ValueError(
-                        "non-empty category conditions must be resolved by the common condition layer"
+                        "non-empty category conditions must be resolved "
+                        "by the common condition layer"
                     )
                 with engine.connect() as connection:
                     return self._calculate_with_connection(

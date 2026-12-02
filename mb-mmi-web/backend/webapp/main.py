@@ -14,11 +14,11 @@ from fastapi.responses import JSONResponse, ORJSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.cors import CORSMiddleware
 
+from mbmmi.analysis_viewer_histogram.snapshot import get_histogram_snapshot_manager
 from mbmmi.dataset.create_job import get_job_registry
 from mbmmi.dataset.table import init_dataset_db
 from mbmmi.design.table import init_design_db
 from mbmmi.env import get_settings
-from mbmmi.analysis_viewer_histogram.snapshot import get_histogram_snapshot_manager
 from mbmmi.model import ModelList
 from mbmmi.model.table import init_model_db
 from mbmmi.result.table import init_data_db

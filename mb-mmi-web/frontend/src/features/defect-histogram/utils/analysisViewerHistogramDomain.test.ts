@@ -5,10 +5,10 @@ import type {
 	ValueRangeFilterItemModel,
 } from "../types/analysisViewerHistogram";
 import {
+	type RecalculationOperation,
 	buildDefectHistogramQuery,
 	getPriorSliderConditions,
 	getRecalculationStartIndex,
-	type RecalculationOperation,
 } from "./analysisViewerHistogramDomain";
 
 const slider: SliderCondition = {
@@ -59,13 +59,15 @@ describe("Analysis Viewer histogram domain", () => {
 		};
 
 		expect(buildDefectHistogramQuery(context, row(), [slider])).toEqual({
-			...context,
+			resultName: "result",
+			snapshot: { snapshotSetId: "set", snapshotId: "snapshot" },
 			field: "width",
 			conditions: {
 				filterConditions: [],
 				categoryConditions: null,
 				sliderConditions: [slider],
 			},
+			conditionVersion: 4,
 		});
 		expect(
 			buildDefectHistogramQuery(

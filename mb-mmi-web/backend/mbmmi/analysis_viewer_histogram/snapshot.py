@@ -20,6 +20,7 @@ from mbmmi.result.image import Defect
 logger = logging.getLogger(__name__)
 
 SNAPSHOT_SCHEMA_VERSION = "1"
+FEATURE_TYPE = "histogram"
 JOB_RETENTION_SEC = 3600
 COPY_BATCH_SIZE = 20_000
 SNAPSHOT_COLUMNS = (
@@ -79,6 +80,8 @@ class SnapshotSet:
 class HistogramSnapshot:
     snapshot_id: str
     snapshot_set_id: str
+    feature_type: str
+    schema_version: str
     database_path: Path
     created_at: float
     last_accessed_at: float
@@ -96,6 +99,7 @@ class HistogramSnapshotJob:
     error: dict[str, str] | None = None
     snapshot_id: str | None = None
     cancel_requested: bool = False
+    run_started: bool = False
     created_at: float = field(default_factory=time.time)
     completed_at: float | None = None
 
@@ -143,14 +147,18 @@ class HistogramSnapshotManager:
             raise HistogramSnapshotNotFoundError("Result was not found.") from exc
 
         if not result_path.is_relative_to(root) or result_path == root:
-            raise InvalidResultNameError("Resolved Result path is outside the Result root.")
+            raise InvalidResultNameError(
+                "Resolved Result path is outside the Result root."
+            )
 
         try:
             database_path = Path(
                 settings.result_path(result_name).images_db()
             ).resolve(strict=True)
         except FileNotFoundError as exc:
-            raise HistogramSnapshotNotFoundError("Result images.db was not found.") from exc
+            raise HistogramSnapshotNotFoundError(
+                "Result images.db was not found."
+            ) from exc
 
         if (
             not database_path.is_file()
@@ -186,35 +194,44 @@ class HistogramSnapshotManager:
 
             pending_key = (
                 snapshot_set_id,
-                "histogram",
+                FEATURE_TYPE,
                 SNAPSHOT_SCHEMA_VERSION,
             )
             pending_job_id = self._pending_jobs.get(pending_key)
             if pending_job_id is not None:
                 pending_job = self._jobs.get(pending_job_id)
                 if pending_job is not None and pending_job.status == "PROCESSING":
-                    return SnapshotPreparation("creating", job_id=pending_job_id), snapshot_set_id
+                    return (
+                        SnapshotPreparation("creating", job_id=pending_job_id),
+                        snapshot_set_id,
+                    )
                 self._pending_jobs.pop(pending_key, None)
 
             if not force_refresh:
+                ttl_sec = (
+                    self._settings_factory().analysis_viewer_snapshot_idle_ttl_sec
+                )
                 available = sorted(
                     (
                         snapshot
                         for snapshot in self._snapshots.values()
                         if snapshot.snapshot_set_id == snapshot_set_id
+                        and snapshot.feature_type == FEATURE_TYPE
+                        and snapshot.schema_version == SNAPSHOT_SCHEMA_VERSION
                     ),
                     key=lambda snapshot: snapshot.created_at,
                     reverse=True,
                 )
                 for snapshot in available:
                     if (
-                        now - snapshot.last_accessed_at
-                        < self._settings_factory().analysis_viewer_snapshot_idle_ttl_sec
+                        now - snapshot.last_accessed_at <= ttl_sec
                         and snapshot.database_path.is_file()
                     ):
                         snapshot.last_accessed_at = now
                         return (
-                            SnapshotPreparation("ready", snapshot_id=snapshot.snapshot_id),
+                            SnapshotPreparation(
+                                "ready", snapshot_id=snapshot.snapshot_id
+                            ),
                             snapshot_set_id,
                         )
 
@@ -230,8 +247,13 @@ class HistogramSnapshotManager:
     def _run_job_sync(self, job_id: str) -> None:
         with self._lock:
             job = self._jobs.get(job_id)
-            if job is None or job.status != "PROCESSING":
+            if (
+                job is None
+                or job.status != "PROCESSING"
+                or job.run_started
+            ):
                 return
+            job.run_started = True
 
         temporary_path: Path | None = None
         try:
@@ -268,6 +290,8 @@ class HistogramSnapshotManager:
                 snapshot = HistogramSnapshot(
                     snapshot_id=snapshot_id,
                     snapshot_set_id=job.snapshot_set_id,
+                    feature_type=FEATURE_TYPE,
+                    schema_version=SNAPSHOT_SCHEMA_VERSION,
                     database_path=final_path,
                     created_at=now,
                     last_accessed_at=now,
@@ -291,7 +315,11 @@ class HistogramSnapshotManager:
         except Exception:
             if temporary_path is not None:
                 temporary_path.unlink(missing_ok=True)
-            logger.exception("Histogram snapshot creation failed jobId=%s", job_id)
+            logger.exception(
+                "Histogram snapshot creation failed resultName=%s jobId=%s",
+                job.source.result_name,
+                job_id,
+            )
             with self._lock:
                 job.status = "FAILED"
                 job.stage = None
@@ -319,12 +347,13 @@ class HistogramSnapshotManager:
                 total_rows = source_connection.execute(
                     select(func.count()).select_from(Defect.__table__)
                 ).scalar_one()
-                result = source_connection.execution_options(stream_results=True).execute(
-                    select(*columns)
-                )
+                result = source_connection.execution_options(
+                    stream_results=True
+                ).execute(select(*columns))
                 with sqlite3.connect(destination_path) as destination:
                     destination.execute(
-                        f"CREATE TABLE {table_name} ({', '.join(self._sqlite_column_definitions())})"
+                        f"CREATE TABLE {table_name} "
+                        f"({', '.join(self._sqlite_column_definitions())})"
                     )
                     insert_sql = (
                         f"INSERT INTO {table_name} ({quoted_columns}) "
@@ -350,7 +379,14 @@ class HistogramSnapshotManager:
 
     @staticmethod
     def _sqlite_column_definitions() -> list[str]:
-        integer_columns = {"defectId", "mFOVno", "sFOVno", "chipX", "chipY", "defectClass"}
+        integer_columns = {
+            "defectId",
+            "mFOVno",
+            "sFOVno",
+            "chipX",
+            "chipY",
+            "defectClass",
+        }
         return [
             f'"{column}" {"INTEGER" if column in integer_columns else "REAL"}'
             for column in SNAPSHOT_COLUMNS
@@ -368,7 +404,7 @@ class HistogramSnapshotManager:
         self._clear_pending(job)
 
     def _clear_pending(self, job: HistogramSnapshotJob) -> None:
-        key = (job.snapshot_set_id, "histogram", SNAPSHOT_SCHEMA_VERSION)
+        key = (job.snapshot_set_id, FEATURE_TYPE, SNAPSHOT_SCHEMA_VERSION)
         if self._pending_jobs.get(key) == job.job_id:
             self._pending_jobs.pop(key, None)
 
@@ -405,7 +441,9 @@ class HistogramSnapshotManager:
         with self._lock:
             snapshot = self._get_snapshot_locked(snapshot_id)
             if snapshot.snapshot_set_id != snapshot_set_id:
-                raise HistogramSnapshotNotFoundError("Histogram snapshot was not found.")
+                raise HistogramSnapshotNotFoundError(
+                    "Histogram snapshot was not found."
+                )
             use_id = uuid.uuid4().hex
             snapshot.active_uses.add(use_id)
             snapshot.last_accessed_at = time.time()
@@ -462,7 +500,9 @@ class HistogramSnapshotManager:
                 if snapshot_id not in existing_snapshot_ids:
                     self._job_snapshots.pop(job_id, None)
 
-            active_sets = {snapshot.snapshot_set_id for snapshot in self._snapshots.values()}
+            active_sets = {
+                snapshot.snapshot_set_id for snapshot in self._snapshots.values()
+            }
             active_sets.update(
                 job.snapshot_set_id
                 for job in self._jobs.values()

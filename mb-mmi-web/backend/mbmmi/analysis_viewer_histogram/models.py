@@ -3,8 +3,6 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from mbmmi.histogram.models import DefectHistogramResponse
-
 
 class HistogramSnapshotPreparationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -24,7 +22,7 @@ class HistogramSnapshotReadyResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     kind: Literal["ready"]
-    snapshot: "HistogramSnapshotReference"
+    snapshot: HistogramSnapshotReference
 
 
 class HistogramSnapshotCreatingResponse(BaseModel):
@@ -46,6 +44,13 @@ class HistogramSnapshotGetResponse(BaseModel):
     snapshot: HistogramSnapshotReference
 
 
+class HistogramSnapshotJobError(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    code: str
+    message: str
+
+
 class HistogramSnapshotJobProgressResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -53,7 +58,7 @@ class HistogramSnapshotJobProgressResponse(BaseModel):
     status: Literal["PROCESSING", "COMPLETED", "FAILED", "CANCELED"]
     stage: Literal["VALIDATION", "COPYING", "FINALIZING"] | None
     progress: int | None = Field(default=None, ge=0, le=100)
-    error: dict[str, str] | None = None
+    error: HistogramSnapshotJobError | None = None
 
 
 class HistogramFilterCondition(BaseModel):
@@ -82,17 +87,38 @@ class HistogramSliderCondition(BaseModel):
         return self
 
 
+class HistogramCategoryNoCondition(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    kind: Literal["categoryNo"]
+    value: int = Field(ge=1, le=10)
+
+
+class HistogramUndefinedCategoryCondition(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    kind: Literal["undefined"]
+
+
+HistogramCategorySelection = Annotated[
+    HistogramCategoryNoCondition | HistogramUndefinedCategoryCondition,
+    Field(discriminator="kind"),
+]
+
+
+class HistogramCategoryCondition(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    areaKey: int
+    category: HistogramCategorySelection
+
+
 class AnalysisViewerHistogramRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     snapshotSetId: str = Field(min_length=1)
+    snapshotId: str = Field(min_length=1)
     field: str = Field(min_length=1)
     filterConditions: list[HistogramFilterCondition] = Field(default_factory=list)
-    categoryConditions: list[dict[str, Any]] | None = None
+    categoryConditions: list[HistogramCategoryCondition] | None = None
     sliderConditions: list[HistogramSliderCondition] = Field(default_factory=list)
-
-
-class AnalysisViewerHistogramResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    histogram: DefectHistogramResponse

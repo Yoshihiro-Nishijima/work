@@ -52,10 +52,7 @@ export const getPriorSliderConditions = (
 	});
 };
 
-export const buildDefectHistogramQuery = <
-	TFilterCondition,
-	TCategoryCondition,
->(
+export const buildDefectHistogramQuery = <TFilterCondition, TCategoryCondition>(
 	context: QueryContext<TFilterCondition, TCategoryCondition>,
 	row: ValueRangeFilterItemModel,
 	priorSliderConditions: readonly SliderCondition[],

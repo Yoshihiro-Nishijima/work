@@ -50,11 +50,15 @@ async def prepare_histogram_snapshot(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except HistogramSnapshotNotFoundError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
+        ) from exc
 
     if preparation.kind == "ready":
         if preparation.snapshot_id is None:
-            raise RuntimeError("Ready snapshot preparation did not return a snapshotId.")
+            raise RuntimeError(
+                "Ready snapshot preparation did not return a snapshotId."
+            )
         return HistogramSnapshotReadyResponse(
             kind="ready",
             snapshot=HistogramSnapshotReference(
@@ -91,9 +95,13 @@ async def get_histogram_snapshot(job_id: str):
     try:
         snapshot_set_id, snapshot_id = _snapshot_manager().get_snapshot_for_job(job_id)
     except HistogramSnapshotNotFoundError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
+        ) from exc
     except HistogramSnapshotNotReadyError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=str(exc)
+        ) from exc
     return HistogramSnapshotGetResponse(
         snapshot=HistogramSnapshotReference(
             snapshotSetId=snapshot_set_id, snapshotId=snapshot_id
@@ -140,9 +148,13 @@ async def get_analysis_viewer_histogram(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
         ) from exc
     except HistogramSnapshotNotFoundError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)
+        ) from exc
     except HistogramSnapshotNotReadyError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=str(exc)
+        ) from exc
     except Exception as exc:
         logger.exception(
             "Analysis Viewer histogram failed snapshotId=%s field=%s",

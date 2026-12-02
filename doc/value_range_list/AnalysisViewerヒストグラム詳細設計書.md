@@ -106,10 +106,26 @@ Analysis Viewer
 
 - Histogram描画
 - カテゴリ別積み上げ表示
-- 凡例
-- Tooltip
+- `numericValueCount`を使った値件数の表示
+- Histogram下部だけのカテゴリ凡例
+- ビン範囲・カテゴリ別件数・構成比・ビン合計を示すTooltip
 - Loading／Empty／Error表示
 - 集計結果の表示
+
+表示仕様：
+
+- `ready`時はHistogramの左上に`numericValueCount`を`value(s).`付きで表示する。
+  `matchedCount`ではなく、Histogram対象項目の数値件数を表示する
+- カテゴリ凡例はHistogramの下部にだけ表示する。Chartライブラリ標準の上部凡例は
+  非表示にする
+- 軸タイトルは追加せず、値の目盛りは表示する
+- Tooltipは対象ビンの範囲とビン合計を表示し、続けて0件ではないカテゴリごとの件数と構成比を
+  表示する。構成比はビン合計に対するカテゴリ件数の割合とし、0件カテゴリはTooltipへ
+  表示しない。表示形式・丸めはモック版に合わせ、正の構成比が0.1%未満なら`<0.1%`、
+  それ以外は小数第1位まで表示する
+- `numericValueCount === 0`のEmpty時は`No matching values.`相当の既存Frontend表記を
+  表示し、Histogram、値件数、RangeSliderは表示しない
+- Loading／Error／未設定状態の文言は既存Frontendの表記規則に従う
 
 責務外：
 
@@ -124,9 +140,17 @@ Analysis Viewer
 責務：
 
 - 下限・上限の入力
-- Slider値の表示
+- Lower／Upper数値表示（既存Frontendの表示方式を維持）
 - 下限・上限の交差防止
 - UI操作イベントの通知
+
+`dataMin === dataMax`（Model上では`dataRange.lower === dataRange.upper`）の場合も、
+Histogram結果とModelには実データ値を保持する。
+Sliderの操作可能範囲を成立させるために必要な場合だけSlider内部で仮想上限を用い、
+仮想値をHistogram結果、表示値、確定Range、Query条件へ反映しない。
+モック版の現行実装は仮想上限をRangeにも使うため、Analysis Viewerではこの点を踏襲せず、
+仮想値をSlider UI内部へ閉じ込める。モック版には`Count`の軸タイトルがあるが、
+今回確定した表示仕様を優先し、Analysis Viewerでは軸タイトルを表示せず目盛りだけを残す。
 
 条件適用や後続行再集計は、親Hook／List側が担当する。
 
@@ -239,7 +263,8 @@ UI状態の補足：
 - 再集計対象行は、直前のHistogramを残さずLoading表示へ置き換える。
   取得完了後に新しいHistogramを表示する
 - 再集計中も、モック版に合わせてSlider・行操作を許可する
-- Empty行は`No data`相当を表示し、RangeSliderを無効化する。Empty行から後続行へのRange条件は生成しない
+- Empty行はHistogram・値件数・RangeSliderを表示せず、`No matching values.`相当を表示する。
+  Empty行から後続行へのRange条件は生成しない
 - Error行は該当行だけにErrorを表示し、後続行の再集計は継続する
 - Error行に最後に確定された有効なRange条件がある場合は、後続行の先行条件として維持する
 - Result変更、明示的再読み込み、Snapshot消失・期限切れからの再作成、
@@ -285,10 +310,11 @@ error
 
 `unconfigured`は項目未選択、`loading`は項目選択済みでHistogram結果が未確定
 （Snapshot準備待ちまたはHistogram取得中）、
-`ready`は取得成功かつ表示対象データあり、`empty`は取得成功だが対象データなし、
-`error`は取得失敗を表す。`ready`ではHistogram、凡例、Tooltip、RangeSliderを
-利用可能とし、`empty`と`error`ではHistogramの代わりに状態表示を行い、
-RangeSliderを無効化する。
+`ready`は取得成功かつ表示対象データあり、`empty`は取得成功だが対象データなし
+（`numericValueCount === 0`）、
+`error`は取得失敗を表す。`ready`ではHistogram、値件数、凡例、Tooltip、RangeSliderを
+利用可能とする。`empty`ではHistogram・値件数・RangeSliderを表示せずEmpty表示を行う。
+`error`ではHistogramの代わりにError状態を表示し、RangeSliderを無効化する。
 
 ### 7.2 List Model
 
@@ -1327,6 +1353,15 @@ DefectHistogramProvider
   再取得し、明示的なList再読み込みでは全体を再取得する
 - Snapshot消失・期限切れ：Snapshot準備を含むList全体の再読み込みとして扱う
 
+Histogramの表示状態は次のとおりとする。
+
+- `ready`：左上に`numericValueCount`由来の`value(s).`件数を表示し、Histogram、
+  下部凡例、Tooltip、RangeSliderを表示する
+- `empty`（`numericValueCount === 0`）：`No matching values.`相当を表示し、
+  Histogram・件数表示・RangeSliderを表示しない
+- `loading`／`error`／`unconfigured`：既存Frontendの表示文言・表記規則に従う。
+  `error`ではHistogramを表示せず、RangeSliderを無効化する
+
 行単位のErrorであっても、最後に確定された有効なRange条件は後続行へ維持する。
 初回取得からErrorでRange条件が未確定の場合は、後続行へ条件を追加しない。
 行ErrorはList全体のErrorへ昇格させず、既存の再集計契機またはList再読み込みで
@@ -1576,6 +1611,13 @@ type DefectHistogramResult = {
 };
 ```
 
+`numericValueCount`はHistogram対象fieldに数値が存在するDefect数であり、モック版の
+`data.total`に対応する値としてHistogram左上の
+`value(s).`件数表示に使用する。`matchedCount`は条件適用後の母集団件数であり、この表示には
+使用しない。`counts[i]`はビンiのカテゴリ別件数合計、`categories[*].counts[i]`は
+カテゴリ別のビン件数である。モック版に合わせ、Tooltipのビンiにおける構成比は
+`categories[*].counts[i] / counts[i] * 100`とする。0件カテゴリはTooltipから除外する。
+
 データなしは`DefectHistogramResult`の`numericValueCount === 0`で表す成功結果とし、
 ProviderがUI用の`empty`状態を返さない。
 通信・Snapshot・集計失敗は例外として返し、Feature Hookが行の`error`へ変換する。
@@ -1585,9 +1627,10 @@ Empty判定は`matchedCount`ではなくHistogram対象項目の数値有無で�
 `dataMin`と`dataMax`がともに`null`であることを不変条件とする。これは、既存
 IntegratedViewer版BackendのResponse意味を踏襲したものである。
 
-UIの表示・操作挙動はモック版を基準とし、Histogram APIのResponse意味と数値なしの
-表現は既存IntegratedViewer版Backendを基準とする。Analysis Viewer版では、この
-二つの既存実装の役割を混同せず、UI仕様とデータ契約をそれぞれの基準に合わせる。
+UIの表示・操作挙動はモック版および画面確認で確定したHistogram表示仕様を基準とし、
+Histogram APIのResponse意味と数値なしの表現は既存IntegratedViewer版Backendを基準とする。
+Analysis Viewer版では、この二つの既存実装の役割を混同せず、UI仕様とデータ契約を
+それぞれの基準に合わせる。
 
 ### 15.3 Provider契約の初期案
 
@@ -2085,7 +2128,14 @@ Backend APIを先行して単独検証できるようにし、FrontendはProvide
 ### 17.3 Component・API
 
 - `unconfigured`／`loading`／`ready`／`empty`／`error`の表示が正しい
-- Empty／ErrorでRangeSliderが無効になる
+- `ready`で`numericValueCount`由来の件数がHistogram左上に表示される
+- Emptyでは`No matching values.`相当だけが表示され、Histogram・件数・RangeSliderは表示されない
+- 凡例がHistogram下部だけに表示され、上部標準凡例が表示されない
+- Tooltipにビン範囲、正数カテゴリの件数・構成比、ビン合計が表示され、0件カテゴリは表示されない
+- Lower／Upper数値表示が既存方式のまま維持される
+- `dataMin === dataMax`の場合に実データ値が維持され、Slider内部の仮想上限が表示値・Range・Queryへ漏れない
+- 軸タイトルを追加せず、値の目盛りが表示される
+- ErrorでRangeSliderが無効になる
 - List全体のSnapshot Errorと行Histogram Errorが分離される
 - Snapshot準備APIのUnion Responseを正しく解釈できる
 - Histogram APIの404／409／4xx／5xxを規定状態へ変換できる

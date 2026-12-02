@@ -200,6 +200,15 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - 複数Itemが独立して動作する
 - Abortと古いResponseが状態へ反映されない
 - Loading／Empty／Error状態が正しく変換される
+- ready時は`numericValueCount`をHistogram左上に`value(s).`付きで表示する
+- Empty時は`No matching values.`相当だけを表示し、Histogram・件数・Sliderを隠す
+- カテゴリ凡例はHistogram下部だけに表示し、Chart標準の上部凡例を表示しない
+- Tooltipはビン範囲・ビン合計の後に、0件ではないカテゴリの件数・構成比を表示する。
+  構成比はカテゴリ件数÷ビン合計×100とし、0.1%未満は`<0.1%`、それ以外は小数第1位まで表示する
+- Lower／Upper数値表示は既存Frontendの方式を維持する
+- `dataMin === dataMax`（Model上で`dataRange.lower === dataRange.upper`）でも実データ値を保持し、
+  Slider内部の仮想上限をModelやQueryへ漏らさない
+- 軸タイトルを追加せず、値の目盛りを表示する
 - Vitest、型チェック、Lintが通過する
 
 ## 9. 単位4：UI・暫定Host・結合検証
@@ -220,6 +229,9 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - IntegratedViewer親Layoutとの接続
 - Allotment vertical、`height`／`min-height`／`overflow`の成立性
 - Chart初期基準値（幅320px、高さ280px、切替幅640px）の可読性・操作性
+- 画面確認で確定したHistogram表示仕様との整合：
+  `numericValueCount`による左上件数、Empty表示、凡例位置、Tooltip構成比、
+  `dataMin === dataMax`のSlider内部仮想上限、軸タイトルを追加しないこと
 - 既存IntegratedViewer機能への非影響
 - 初期`filterConditions: []`と`categoryConditions: null`の接続可否
 - `categoryConditions: []`が該当カテゴリなし（0件）として維持されること

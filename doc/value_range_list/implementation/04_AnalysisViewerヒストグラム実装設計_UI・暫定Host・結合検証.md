@@ -26,17 +26,32 @@
 ### DefectHistogramItem
 
 - 棒グラフ
-- 凡例
-- Tooltip
+- `numericValueCount`由来の`value(s).`件数をHistogram左上に表示
+- カテゴリ凡例はHistogram下部だけに表示し、Chart標準の上部凡例を非表示
+- Tooltipはビン範囲・ビン合計の後に、0件ではないカテゴリの件数と構成比を表示する。
+  構成比はカテゴリ件数÷ビン合計×100とし、0.1%未満は`<0.1%`、それ以外は小数第1位まで表示
+- 軸タイトルは追加せず、値の目盛りのみ表示
 - Loading／Empty／Error表示
 
 ### RangeSlider
 
 - `dataRange`と`selectedRange`の表示
-- 下限・上限入力
+- Lower／Upper数値表示は既存Frontendの方式を維持
+- `dataMin === dataMax`（Model上で`dataRange.lower === dataRange.upper`）の場合、
+  実データ値を維持しSlider内部に限り仮想上限を利用
 - 入力イベント通知
 
 ComponentはAtom、Provider、APIを直接参照しない。
+
+表示挙動の参照元は、共有モック版の
+`blueprints/defect_filter_gui/templates/defect_filter_gui/recipe_result.html`
+（`renderBars`、`loadRowHistogram`）および
+`blueprints/defect_filter_gui/services/defect_filters.py`（`compute_histogram`）とする。
+モック版ではEmpty時もChartの`No data`表示と無効なSliderを残すが、Analysis Viewerでは
+確定した表示仕様に従い、Emptyメッセージだけを表示してHistogram・件数・Sliderを隠す。
+また、モック版の`min === max`は`min + 1`をRangeにも使うため、仮想上限をSlider内部だけに限定する。
+モック版には`Count`の軸タイトルがあるが、画面確認で確定した表示仕様に従い軸タイトルは表示せず、
+値の目盛りだけを残す。
 
 ## 3. 状態表示
 
@@ -45,7 +60,7 @@ ComponentはAtom、Provider、APIを直接参照しない。
 - `unconfigured`：追加した項目未選択行に限り、項目選択UIのみ
 - `loading`：直前Histogramを表示せずLoading
 - `ready`：HistogramとSliderを表示
-- `empty`：No data相当、Slider無効
+- `empty`：`No matching values.`相当のみ表示。Histogram・件数・Sliderは非表示
 - `error`：Error表示、Slider無効
 - Snapshot準備Error：List全体Error
 
@@ -69,6 +84,8 @@ Featureが公開するListを描画する。`device`／`path`をHostやFrontend�
 - 項目変更、削除、並べ替え、全削除
 - Snapshot準備中／失敗
 - Empty／Error
+- Histogram左上のvalue件数、Empty表示、凡例位置、Tooltip内容と0件カテゴリ除外
+- Lower／Upper表示の維持、`dataMin === dataMax`時のSlider内部仮想上限、軸目盛りのみの表示
 - Result変更による初期化
 - 既存IntegratedViewerの既存機能への非影響
 
@@ -77,4 +94,6 @@ Featureが公開するListを描画する。`device`／`path`をHostやFrontend�
 - IntegratedViewer上で手動確認できる
 - Componentテストと結合確認が通過する
 - Loading／Empty／Errorが設計どおり表示される
+- ready時の件数表示とEmpty時のHistogram・件数・Slider非表示が設計どおりである
+- 凡例、Tooltip、Slider数値、定数値Range、軸表示が確定した画面仕様と一致する
 - 次工程へ画面確認結果、既知の制約、変更ファイルを引き継ぐ

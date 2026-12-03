@@ -66,9 +66,11 @@ Analysis Viewer版で必要な行順・先行Range条件・Snapshot識別は新�
 Analysis Viewer
 └─ FilterCondition
    └─ ValueRangeFilterList
+      ├─ 見出し：Value Range Filter
       ├─ ValueRangeFilterItem
       │  ├─ 項目選択
-      │  ├─ DefectHistogramItem
+      │  ├─ DefectHistogramItem（右上に詳細アイコン）
+      │  │  └─ 詳細Histogramダイアログ（選択行の表示を拡張）
       │  ├─ カテゴリ凡例
       │  └─ RangeSlider
       └─ ...
@@ -79,12 +81,14 @@ Analysis Viewer
 責務：
 
 - 順序付き行一覧の保持・表示
+- 見出し`Value Range Filter`の表示。暫定Host由来のResultName付きタイトルは表示しない
 - 初期6項目の選択済み行を生成
 - 行追加・削除・全削除
 - 行並べ替え
 - 行順に基づく条件連鎖の管理
 - 変更行以降の再集計制御
 - 全行範囲リセット
+- 詳細Histogramダイアログと対象行の接続。ダイアログ専用の取得処理は開始しない
 
 ### 4.2 ValueRangeFilterItem
 
@@ -95,6 +99,7 @@ Analysis Viewer
 - 行削除操作
 - 自行のRange状態の保持・更新
 - `DefectHistogramItem`と`RangeSlider`へのProps受け渡し
+- Histogram右上の詳細アイコンと、選択行の詳細Histogramダイアログの表示・状態接続
 - 行単位の状態表示
 
 行自身のRangeSlider条件は、後続行の母集団へ適用する。
@@ -105,6 +110,8 @@ Analysis Viewer
 
 - Histogram描画
 - カテゴリ別積み上げ表示
+- Y軸の件数目盛り表示と見切れ防止のレイアウト
+- Histogram右上の詳細アイコンを表示し、詳細ダイアログを開く
 - `numericValueCount`を使った値件数の表示
 - Histogram下部だけのカテゴリ凡例
 - ビン範囲・カテゴリ別件数・構成比・ビン合計を示すTooltip
@@ -117,7 +124,10 @@ Analysis Viewer
   `matchedCount`ではなく、Histogram対象項目の数値件数を表示する
 - カテゴリ凡例はHistogramの下部にだけ表示する。Chartライブラリ標準の上部凡例は
   非表示にする
-- 軸タイトルは追加せず、値の目盛りは表示する
+- X軸の軸線・値目盛り・目盛りラベルは表示しない。値範囲はLower／Upper、Slider、
+  Histogram Tooltipで確認する
+- Y軸は件数の意味と目盛りを維持する。左側の目盛りが見切れないようY軸領域の幅と
+  チャート左余白を確保する
 - Tooltipは対象ビンの範囲とビン合計を表示し、続けて0件ではないカテゴリごとの件数と構成比を
   表示する。構成比はビン合計に対するカテゴリ件数の割合とし、0件カテゴリはTooltipへ
   表示しない。表示形式・丸めはモック版に合わせ、正の構成比が0.1%未満なら`<0.1%`、
@@ -134,7 +144,22 @@ Analysis Viewer
 - 行順による条件合成
 - Range条件の業務ロジック
 
-### 4.4 RangeSlider
+### 4.4 詳細Histogramダイアログ
+
+詳細Histogramダイアログは対象`ValueRangeFilterItem`内の表示コンポーネントとし、
+その行のHistogram結果、状態、範囲を表示する。通常表示より広い領域を使うが、独自の
+データ取得境界は持たない。
+
+- ビン範囲、カテゴリ別件数、ビン内構成比、ビン合計を確認できる
+- 対象行の`DefectHistogramResult`を再利用し、ダイアログを開くことによるHistogram Query、
+  Snapshot API、Provider呼び出しを行わない
+- Lower／Upper編集値は対象行の`selectedRange`へ通知し、通常行Sliderと双方向同期する
+- 範囲変更後の後続行再集計は、既存のList／Hookの条件連鎖・再集計契約に従う
+- 表示状態は対象行と同期する。`loading`はLoading、`empty`はEmpty、`error`はErrorを表示し、
+  Empty／Errorでは詳細Chartおよび範囲編集を表示・有効化しない
+- ダイアログを閉じても、対象行の状態・範囲・取得済み結果を変更しない
+
+### 4.5 RangeSlider
 
 責務：
 
@@ -148,8 +173,9 @@ Histogram結果とModelには実データ値を保持する。
 Sliderの操作可能範囲を成立させるために必要な場合だけSlider内部で仮想上限を用い、
 仮想値をHistogram結果、表示値、確定Range、Query条件へ反映しない。
 モック版の現行実装は仮想上限をRangeにも使うため、Analysis Viewerではこの点を踏襲せず、
-仮想値をSlider UI内部へ閉じ込める。モック版には`Count`の軸タイトルがあるが、
-今回確定した表示仕様を優先し、Analysis Viewerでは軸タイトルを表示せず目盛りだけを残す。
+仮想値をSlider UI内部へ閉じ込める。Analysis ViewerではX軸の軸線・値目盛り・ラベルを
+隠し、Y軸の件数目盛りを残す。モック版とは異なりY軸の目盛りが切れない余白を確保し、
+軸タイトルは追加しない。
 
 条件適用や後続行再集計は、親Hook／List側が担当する。
 
@@ -1411,6 +1437,13 @@ IntegratedViewer版のDataGrid Filter Operator仕様は変更しない。
 確認対象：
 
 - 初期6項目の選択済み表示
+- 表示見出しが`Value Range Filter`であり、暫定HostのResultName付きタイトルが出ない
+- X軸の軸線・目盛り・ラベルがなく、値範囲をLower／Upper、Slider、Tooltipで確認できる
+- Y軸の件数目盛りが表示され、左端が見切れない
+- Histogram右上の詳細アイコンから詳細ダイアログを開ける
+- ダイアログにビン範囲・カテゴリ別件数・構成比・合計が表示され、Lower／Upper編集が通常行Sliderと双方向同期する
+- 詳細ダイアログを開いてもHistogramの追加集計が発生せず、対象行の取得結果が拡張表示される
+- 詳細ダイアログのLoading／Empty／Errorが対象行の状態と一致し、Empty／Errorで編集できない
 - 未設定行
 - 行操作
 - 項目変更
@@ -1859,6 +1892,19 @@ type DefectHistogramItemProps = {
   result: DefectHistogramResult | null;
   status: ValueRangeFilterItemStatus;
   error: string | null;
+  dataRange: NumericRange | null;
+  selectedRange: NumericRange | null;
+  onRangeChange: (range: NumericRange) => void;
+};
+
+type HistogramDetailDialogProps = {
+  result: DefectHistogramResult | null;
+  status: ValueRangeFilterItemStatus;
+  error: string | null;
+  dataRange: NumericRange | null;
+  selectedRange: NumericRange | null;
+  onRangeChange: (range: NumericRange) => void;
+  onClose: () => void;
 };
 
 type RangeSliderProps = {
@@ -1874,8 +1920,10 @@ type RangeSliderProps = {
 通知に限定し、条件連鎖や再集計対象を判断しない。
 
 `DefectHistogramItem`は`result`と`status`を受け取り、`loading`、`empty`、`error`を
-描画状態へ変換する。`RangeSlider`は`dataRange`、`selectedRange`、`disabled`だけを
-扱い、`sliderCondition`や後続行の条件はPropsに持たない。
+描画状態へ変換する。詳細アイコンとダイアログも行から渡された同一の`result`、`status`、
+`dataRange`、`selectedRange`を使用し、`onRangeChange`で行のRange更新を通知する。
+詳細表示のためのQueryやProvider呼び出しを持たない。`RangeSlider`は`dataRange`、
+`selectedRange`、`disabled`だけを扱い、`sliderCondition`や後続行の条件はPropsに持たない。
 
 暫定Hostと正式Hostは、同じ`ValueRangeFilterListProps`を用いてFeatureを呼び出す。
 暫定HostはIntegratedViewerの既存Filter状態を直接書き換えず、Filter条件は初期値の
@@ -2133,7 +2181,13 @@ Backend APIを先行して単独検証できるようにし、FrontendはProvide
 - Tooltipにビン範囲、正数カテゴリの件数・構成比、ビン合計が表示され、0件カテゴリは表示されない
 - Lower／Upper数値表示が既存方式のまま維持される
 - `dataMin === dataMax`の場合に実データ値が維持され、Slider内部の仮想上限が表示値・Range・Queryへ漏れない
-- 軸タイトルを追加せず、値の目盛りが表示される
+- 見出しが`Value Range Filter`で、暫定HostのResultName付きタイトルが表示されない
+- X軸の軸線・目盛り・ラベルが非表示である
+- Y軸の件数目盛りが表示され、左側が見切れない
+- 右上詳細アイコンから詳細ダイアログを開き、ビン範囲・カテゴリ別件数・構成比・合計を確認できる
+- ダイアログ内Lower／Upperと通常Sliderが双方向に同期する
+- ダイアログを開いても追加Histogram Queryが発生せず、対象行の取得結果が表示される
+- 詳細ダイアログのLoading／Empty／Errorが対象行と同期し、Empty／Errorでは範囲編集が表示・有効化されない
 - ErrorでRangeSliderが無効になる
 - List全体のSnapshot Errorと行Histogram Errorが分離される
 - Snapshot準備APIのUnion Responseを正しく解釈できる

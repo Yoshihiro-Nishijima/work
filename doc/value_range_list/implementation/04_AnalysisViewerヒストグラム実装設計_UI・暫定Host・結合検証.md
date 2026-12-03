@@ -11,6 +11,7 @@
 ### ValueRangeFilterList
 
 - 行一覧の表示
+- 見出しは`Value Range Filter`とし、暫定HostのResultName付きタイトルは表示しない
 - 初期6項目を所定順で選択済みにして表示（Abnormality、Size X、Size Y、Gray、Gray Diff、Area）
 - 追加・削除・全削除
 - 並べ替え
@@ -21,17 +22,27 @@
 - 項目選択
 - 行削除
 - HistogramとSliderの配置
+- 選択行のHistogram詳細アイコン／ダイアログを対象行と接続する
 - 行状態表示
 
 ### DefectHistogramItem
 
 - 棒グラフ
+- Y軸の件数目盛りを表示し、左側が見切れない幅・余白を確保
 - `numericValueCount`由来の`value(s).`件数をHistogram左上に表示
 - カテゴリ凡例はHistogram下部だけに表示し、Chart標準の上部凡例を非表示
 - Tooltipはビン範囲・ビン合計の後に、0件ではないカテゴリの件数と構成比を表示する。
   構成比はカテゴリ件数÷ビン合計×100とし、0.1%未満は`<0.1%`、それ以外は小数第1位まで表示
-- 軸タイトルは追加せず、値の目盛りのみ表示
+- X軸の軸線・目盛り・ラベルは非表示。値範囲はLower／Upper、Slider、Tooltipで確認
 - Loading／Empty／Error表示
+
+### Histogram Detail Dialog
+
+- Histogram右上の詳細アイコンから開く
+- 対象行の取得済みHistogram結果を使って、ビン範囲・カテゴリ別件数・構成比・合計を拡張表示
+- Lower／Upperを編集でき、通常行のSlider状態と双方向同期する
+- 独自のHistogram Query、Snapshot、Provider呼び出しを行わない
+- Loading／Empty／Errorは対象行と同期し、Empty／Errorでは範囲編集を無効化する
 
 ### RangeSlider
 
@@ -50,8 +61,8 @@ ComponentはAtom、Provider、APIを直接参照しない。
 モック版ではEmpty時もChartの`No data`表示と無効なSliderを残すが、Analysis Viewerでは
 確定した表示仕様に従い、Emptyメッセージだけを表示してHistogram・件数・Sliderを隠す。
 また、モック版の`min === max`は`min + 1`をRangeにも使うため、仮想上限をSlider内部だけに限定する。
-モック版には`Count`の軸タイトルがあるが、画面確認で確定した表示仕様に従い軸タイトルは表示せず、
-値の目盛りだけを残す。
+モック版には`Count`のY軸タイトルがあるが、画面確認で確定した表示仕様に従い軸タイトルは
+追加しない。X軸の軸線・目盛り・ラベルは隠し、Y軸の件数目盛りは見切れないよう表示する。
 
 ## 3. 状態表示
 
@@ -85,7 +96,10 @@ Featureが公開するListを描画する。`device`／`path`をHostやFrontend�
 - Snapshot準備中／失敗
 - Empty／Error
 - Histogram左上のvalue件数、Empty表示、凡例位置、Tooltip内容と0件カテゴリ除外
-- Lower／Upper表示の維持、`dataMin === dataMax`時のSlider内部仮想上限、軸目盛りのみの表示
+- 見出しが`Value Range Filter`でResultName付きタイトルが出ない
+- X軸非表示、Y軸件数目盛りと見切れない左余白
+- 詳細アイコン／ダイアログ、結果再利用、Lower／Upper双方向同期、行状態との同期
+- Lower／Upper表示の維持、`dataMin === dataMax`時のSlider内部仮想上限
 - Result変更による初期化
 - 既存IntegratedViewerの既存機能への非影響
 
@@ -96,4 +110,5 @@ Featureが公開するListを描画する。`device`／`path`をHostやFrontend�
 - Loading／Empty／Errorが設計どおり表示される
 - ready時の件数表示とEmpty時のHistogram・件数・Slider非表示が設計どおりである
 - 凡例、Tooltip、Slider数値、定数値Range、軸表示が確定した画面仕様と一致する
+- 見出し、X軸／Y軸、詳細Histogramダイアログの仕様が確定した画面仕様と一致する
 - 次工程へ画面確認結果、既知の制約、変更ファイルを引き継ぐ

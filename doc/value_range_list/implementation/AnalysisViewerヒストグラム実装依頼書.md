@@ -201,6 +201,9 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - Abortと古いResponseが状態へ反映されない
 - Loading／Empty／Error状態が正しく変換される
 - ready時は`numericValueCount`をHistogram左上に`value(s).`付きで表示する
+- 見出しは`Value Range Filter`とし、暫定Host由来のResultName付きタイトルを表示しない
+- X軸の軸線・値目盛り・ラベルは非表示にする。値範囲の確認はLower／Upper、Slider、Tooltipによる
+- Y軸の件数目盛りは維持し、左側が見切れないようY軸領域の幅とチャート左余白を確保する
 - Empty時は`No matching values.`相当だけを表示し、Histogram・件数・Sliderを隠す
 - カテゴリ凡例はHistogram下部だけに表示し、Chart標準の上部凡例を表示しない
 - Tooltipはビン範囲・ビン合計の後に、0件ではないカテゴリの件数・構成比を表示する。
@@ -208,7 +211,13 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - Lower／Upper数値表示は既存Frontendの方式を維持する
 - `dataMin === dataMax`（Model上で`dataRange.lower === dataRange.upper`）でも実データ値を保持し、
   Slider内部の仮想上限をModelやQueryへ漏らさない
-- 軸タイトルを追加せず、値の目盛りを表示する
+- 軸タイトルは追加しない。X軸の線・目盛り・ラベルは隠し、Y軸の件数目盛りを表示する
+- Histogram右上の詳細アイコンを表示し、押下で詳細Histogramダイアログを開く
+- 詳細ダイアログでは対象行の取得済みHistogram結果を拡張表示し、ビン範囲・カテゴリ別件数・
+  構成比・合計を確認できるようにする。ダイアログ専用のHistogram集計は行わない
+- 詳細ダイアログ内でLower／Upperを編集でき、通常行のSlider状態と双方向同期する
+- 詳細ダイアログのLoading／Empty／Errorは対象行と同期し、Empty／Errorでは詳細Chartと
+  範囲編集を有効にしない
 - Vitest、型チェック、Lintが通過する
 
 ## 9. 単位4：UI・暫定Host・結合検証

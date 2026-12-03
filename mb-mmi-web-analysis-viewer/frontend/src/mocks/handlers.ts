@@ -121,12 +121,6 @@ export const sfovOverlayImage2ImageBuffer = await fetch(
 export const sfovOverlayImageUpdate1ImageBuffer = await fetch(
 	sfov_overlay_image_update_1,
 ).then(async (res) => await res.arrayBuffer());
-export const sfovPotentialImage1ImageBuffer = await fetch(
-	sfov_potential_image_1,
-).then(async (res) => await res.arrayBuffer());
-export const sfovIntermediateImage1ImageBuffer = await fetch(
-	sfov_intermediate_image_1,
-).then(async (res) => await res.arrayBuffer());
 export const sfovThumbnailClipImageBuffer = await fetch(
 	sfov_thumbnail_clip_image,
 ).then(async (res) => await res.arrayBuffer());
@@ -146,6 +140,28 @@ export const spriteSheet2Buffer = await fetch(sprite_sheet_2).then(
 );
 export const spriteSheet3Buffer = await fetch(sprite_sheet_3).then(
 	async (res) => await res.arrayBuffer(),
+);
+
+const createImageBufferLoader = (
+	imageUrl: string,
+): (() => Promise<ArrayBuffer>) => {
+	let imageBufferPromise: Promise<ArrayBuffer> | undefined;
+	return () => {
+		imageBufferPromise ??= fetch(imageUrl).then(async (response) => {
+			if (!response.ok) {
+				throw new Error(
+					`Failed to load mock image: ${response.status} ${response.statusText}`,
+				);
+			}
+			return await response.arrayBuffer();
+		});
+		return imageBufferPromise;
+	};
+};
+
+const loadSfovPotentialImage1 = createImageBufferLoader(sfov_potential_image_1);
+const loadSfovIntermediateImage1 = createImageBufferLoader(
+	sfov_intermediate_image_1,
 );
 
 // サムネイル表示するMFov
@@ -1186,7 +1202,7 @@ export const handlers = [
 				new HttpResponse(undefined, { status: 404 }),
 			);
 		}
-		const imageBuffer = sfovPotentialImage1ImageBuffer;
+		const imageBuffer = await loadSfovPotentialImage1();
 		return await Promise.resolve(
 			new HttpResponse(imageBuffer, {
 				headers: {
@@ -1210,7 +1226,7 @@ export const handlers = [
 					new HttpResponse(undefined, { status: 404 }),
 				);
 			}
-			const imageBuffer = sfovIntermediateImage1ImageBuffer;
+			const imageBuffer = await loadSfovIntermediateImage1();
 			return await Promise.resolve(
 				new HttpResponse(imageBuffer, {
 					headers: {

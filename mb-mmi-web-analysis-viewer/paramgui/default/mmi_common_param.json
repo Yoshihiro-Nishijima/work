@@ -1,0 +1,26 @@
+{
+  "fileID": "MB-MMI-Common",
+  "version": 1,
+  "revision": 1,
+  "comment": "",
+  "upload": [],
+  "jobType": "Camera",
+  "design": {
+    "designType": "Imported",
+    "designData": "",
+    "cellName": "",
+    "offsetX": 0.0,
+    "offsetY": 0.0,
+    "designLayer": [],
+    "manualLayout": {
+      "tone": "Clear",
+      "category": "Hole",
+      "sizeX": 10.0,
+      "sizeY": 10.0,
+      "pitchX": 25.0,
+      "pitchY": 25.0,
+      "shiftX": 12.5,
+      "shiftY": 12.5
+    }
+  }
+}

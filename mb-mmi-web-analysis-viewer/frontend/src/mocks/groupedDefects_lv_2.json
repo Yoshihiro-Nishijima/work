@@ -1,0 +1,272 @@
+[
+	{
+		"indexX": -1,
+		"indexY": 0,
+		"defects": [
+			{
+				"defectId": 1,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 11000000,
+				"coordY": 13000000
+			},
+			{
+				"defectId": 2,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 12000000,
+				"coordY": 13500000
+			},
+			{
+				"defectId": 3,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 12500000,
+				"coordY": 14000000
+			},
+			{
+				"defectId": 4,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 14000000,
+				"coordY": 11000000
+			},
+			{
+				"defectId": 5,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 14500000,
+				"coordY": 11500000
+			},
+			{
+				"defectId": 6,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 6000000,
+				"coordY": 5500000
+			},
+			{
+				"defectId": 7,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 6050000,
+				"coordY": 5550000
+			},
+			{
+				"defectId": 8,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 7000000,
+				"coordY": 9000000
+			},
+			{
+				"defectId": 9,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 7050000,
+				"coordY": 9050000
+			},
+			{
+				"defectId": 10,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3100000,
+				"coordY": 12300000
+			},
+			{
+				"defectId": 11,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3300000,
+				"coordY": 12300000
+			},
+			{
+				"defectId": 12,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3320000,
+				"coordY": 12320000
+			}
+		]
+	},
+	{
+		"indexX": 0,
+		"indexY": 0,
+		"defects": [
+			{
+				"defectId": 13,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 11000000,
+				"coordY": 13000000
+			},
+			{
+				"defectId": 14,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 12000000,
+				"coordY": 13500000
+			},
+			{
+				"defectId": 15,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 12500000,
+				"coordY": 14000000
+			},
+			{
+				"defectId": 16,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 14000000,
+				"coordY": 11000000
+			},
+			{
+				"defectId": 17,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 14500000,
+				"coordY": 11500000
+			},
+			{
+				"defectId": 18,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 6000000,
+				"coordY": 5500000
+			},
+			{
+				"defectId": 19,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 6050000,
+				"coordY": 5550000
+			},
+			{
+				"defectId": 20,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 7000000,
+				"coordY": 9000000
+			},
+			{
+				"defectId": 21,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 7050000,
+				"coordY": 9050000
+			},
+			{
+				"defectId": 22,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3100000,
+				"coordY": 12300000
+			},
+			{
+				"defectId": 23,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3300000,
+				"coordY": 12300000
+			},
+			{
+				"defectId": 24,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3320000,
+				"coordY": 12320000
+			}
+		]
+	},
+	{
+		"indexX": 1,
+		"indexY": 0,
+		"defects": [
+			{
+				"defectId": 25,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 11000000,
+				"coordY": 13000000
+			},
+			{
+				"defectId": 26,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 12000000,
+				"coordY": 13500000
+			},
+			{
+				"defectId": 27,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 12500000,
+				"coordY": 14000000
+			},
+			{
+				"defectId": 28,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 14000000,
+				"coordY": 11000000
+			},
+			{
+				"defectId": 29,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 14500000,
+				"coordY": 11500000
+			},
+			{
+				"defectId": 30,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 6000000,
+				"coordY": 5500000
+			},
+			{
+				"defectId": 31,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 6050000,
+				"coordY": 5550000
+			},
+			{
+				"defectId": 32,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 7000000,
+				"coordY": 9000000
+			},
+			{
+				"defectId": 33,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 7050000,
+				"coordY": 9050000
+			},
+			{
+				"defectId": 34,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3100000,
+				"coordY": 12300000
+			},
+			{
+				"defectId": 35,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3300000,
+				"coordY": 12300000
+			},
+			{
+				"defectId": 36,
+				"mfovno": 1,
+				"sfovno": 1,
+				"coordX": 3320000,
+				"coordY": 12320000
+			}
+		]
+	}
+]

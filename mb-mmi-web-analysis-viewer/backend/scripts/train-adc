@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# -------------------------------------------------------------
+# train ADC および validate ADC 用ダミースクリプト
+#
+# ~/mb/engine 以下に配置すること(env.settings.trainadc_engine)
+# 引数チェックと3つ目の引数のファイル生成およびログ出力を行う
+
+logdir="$HOME/mb/log"
+mkdir -p "$logdir"
+
+# capture the first four original args for logging (may be empty)
+a1="${1-}"
+a2="${2-}"
+a3="${3-}"
+a4="${4-}"
+
+# error logger used by trap
+log_error() {
+  rc=${1-1}
+  timestamp=$(date +"%Y-%m-%dT%H:%M:%S")
+  echo "$timestamp \"train-adc error rc=$rc called [\"$a1\"] [\"$a2\"] [\"$a3\"] [\"$a4\"] \"" >>"$logdir/train-adc.log"
+}
+
+trap 'log_error $?; exit $?' ERR
+
+log_and_exit() {
+  rc=${1-1}
+  # write the same "called" format line first
+  timestamp=$(date +"%Y-%m-%dT%H:%M:%S")
+  echo "$timestamp \"train-adc called [\"$a1\"] [\"$a2\"] [\"$a3\"] [\"$a4\"] \"" >>"$logdir/train-adc.log"
+  # then write an error-specific line
+  echo "$timestamp \"train-adc error rc=$rc called [\"$a1\"] [\"$a2\"] [\"$a3\"] [\"$a4\"] \"" >>"$logdir/train-adc.log"
+  exit "$rc"
+}
+
+if [ "$#" -lt 4 ]; then
+  echo "Expected at least 4 arguments, got $#" >&2
+  log_and_exit 1
+fi
+
+cmd="$1"
+shift
+
+case "$cmd" in
+  train)
+    if [ "$#" -ne 3 ]; then
+      echo "train expects 3 arguments" >&2
+      log_and_exit 1
+    fi
+    # train: args are <defect_features> <annotation> <model_file>
+    out="$3"
+    create_file=true
+    ;;
+  validation)
+    if [ "$#" -lt 3 ]; then
+      echo "validation expects at least 3 arguments" >&2
+      log_and_exit 1
+    fi
+    # validation: args are <defect_features> <model_file> <result_file> [flags...]
+    out="$3"
+    create_file=false
+    ;;
+  *)
+    echo "Unknown subcommand: $cmd" >&2
+    log_and_exit 1
+    ;;
+esac
+
+sleep 10
+
+mkdir -p "$(dirname "$out")"
+if [ "$create_file" = true ]; then
+  : >"$out"
+else
+  touch "$out"
+fi
+
+# Normal invocation log (use captured original args)
+timestamp=$(date +"%Y-%m-%dT%H:%M:%S")
+echo "$timestamp \"train-adc called [\"$a1\"] [\"$a2\"] [\"$a3\"] [\"$a4\"] \"" >>"$logdir/train-adc.log"
+
+exit 0

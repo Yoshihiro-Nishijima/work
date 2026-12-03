@@ -1,0 +1,32 @@
+export PATH := x"$PATH:" + source_directory() + "/.venv/bin"
+
+alias dev := dev-backend
+alias build := build-backend
+alias cmake := build-backend
+alias clean := clean-backend
+alias test := test-backend
+
+[no-cd]
+dev-backend host='127.0.0.1' port='8000':
+    cd {{ quote(source_directory()) }} && uvicorn --reload --host {{host}} --port {{port}} \
+        webapp.main:app --log-config webapp/logging.yaml
+
+[no-cd]
+dev-ai-backend:
+    cd {{ quote(source_directory()) }} && uvicorn --reload --port 8090 aiapp.webapp.main:app
+
+[no-cd]
+build-backend *options:
+    #!/bin/bash
+    set -eux
+    src={{ quote(source_directory()) }}
+    cmake -B "$src"/build -S "$src"
+    cmake --build "$src"/build {{ options }}
+
+[no-cd]
+clean-backend:
+    rm -rf {{ quote(source_directory()) }}/build
+
+[no-cd]
+test-backend:
+    pytest {{ quote(source_directory()) }}/tests

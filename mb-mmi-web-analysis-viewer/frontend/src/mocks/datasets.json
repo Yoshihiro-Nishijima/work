@@ -1,0 +1,29 @@
+{
+    "total": 4,
+    "results": [
+        {
+            "datasetType": "ADC",
+            "datasetName": "DatasetNameADC1",
+            "createdDate": 1670000000,
+            "lastModifiedDate": 1668580200
+        },
+        {
+            "datasetType": "ADC",
+            "datasetName": "DatasetNameADC2",
+            "createdDate": 1680000000,
+            "lastModifiedDate": 1680000000
+        },
+        {
+            "datasetType": "ADC",
+            "datasetName": "DatasetNameADC3",
+            "createdDate": 1690000000,
+            "lastModifiedDate": 1690000000
+        },
+        {
+            "datasetType": "ADC",
+            "datasetName": "DatasetNameADC4",
+            "createdDate": 1650000000,
+            "lastModifiedDate": 1650000000
+        }
+    ]
+}

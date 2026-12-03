@@ -1,0 +1,57 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`training-param-setting Render確認 > TrainingParameters スナップショットと表示確認(TrainingParametersD2D) 1`] = `
+<div>
+  <div
+    class="MuiStack-root css-uzwo8w-MuiStack-root"
+  >
+    <div
+      class="MuiBox-root css-ffxq0y"
+    >
+      <p
+        class="MuiTypography-root MuiTypography-body1 css-1gvla80-MuiTypography-root"
+      >
+        Traning Parameters
+      </p>
+    </div>
+    <div>
+      ModelNamSetting
+    </div>
+    <div
+      class="MuiStack-root css-1nf8vq8-MuiStack-root"
+    >
+      <div>
+        TrainingParametersD2D
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`training-param-setting Render確認 > TrainingParameters スナップショットと表示確認(TrainingParametersD2DB) 1`] = `
+<div>
+  <div
+    class="MuiStack-root css-uzwo8w-MuiStack-root"
+  >
+    <div
+      class="MuiBox-root css-ffxq0y"
+    >
+      <p
+        class="MuiTypography-root MuiTypography-body1 css-1gvla80-MuiTypography-root"
+      >
+        Traning Parameters
+      </p>
+    </div>
+    <div>
+      ModelNamSetting
+    </div>
+    <div
+      class="MuiStack-root css-1nf8vq8-MuiStack-root"
+    >
+      <div>
+        TrainingParametersD2DB
+      </div>
+    </div>
+  </div>
+</div>
+`;

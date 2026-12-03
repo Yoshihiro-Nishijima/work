@@ -1,0 +1,59 @@
+{
+  "fileID": "MB-MMI-Mode",
+  "version": 1,
+  "revision": 1,
+  "comment": "",
+  "matching": {
+    "layerType": "All",
+    "searchArea": 96,
+    "matchingArea": "Original",
+    "matchingMethod": "Unique Plane",
+    "erosionMitigation": "Off",
+    "alignmentMode": "Auto",
+    "reductionRatio": "1/1"
+  },
+  "inspection": {
+    "detection": {
+      "model": "",
+      "threshold": 3.0,
+      "toleranceDistance": 1,
+      "positiveGain": 100,
+      "negativeGain": 100
+    },
+    "defectGroup": {
+      "grouping": false,
+      "distance": 10
+    },
+    "defectFilters": [
+      {
+        "abnormality": 0.0,
+        "width": {
+          "min": 0.0,
+          "max": 12000.0
+        },
+        "height": {
+          "min": 0.0,
+          "max": 12000.0
+        },
+        "grayscale": {
+          "min": 0,
+          "max": 255
+        },
+        "grayscaleDiff": {
+          "min": -255,
+          "max": 255
+        },
+        "layer": []
+      }
+    ],
+    "clipping": {
+      "fov": 1.024
+    },
+    "segSensitivity": []
+  },
+  "correction": {
+    "correctionMagX": 1.0,
+    "correctionMagY": 1.0,
+    "correctionRotation": 0.0
+  }
+}

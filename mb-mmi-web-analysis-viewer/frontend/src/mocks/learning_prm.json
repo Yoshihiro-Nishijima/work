@@ -1,0 +1,13 @@
+{
+	"T-D2D": {
+		"Iteration": 25,
+		"Unit": "Epoch"
+	},
+	"Segmentation": {
+		"Exec": 1,
+		"Iteration": 25,
+		"Unit": "Epoch",
+		"NumberOfSegments": 4,
+		"DummyRatio": 5
+	}
+}

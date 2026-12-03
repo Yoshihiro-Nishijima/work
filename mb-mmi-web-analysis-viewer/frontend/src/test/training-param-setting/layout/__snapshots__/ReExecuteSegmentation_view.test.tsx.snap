@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ReExecute Render確認 > ReExecute 描画確認 1`] = `
+<div>
+  <div
+    style="text-align: right;"
+  >
+    <div
+      style="text-align: center; position: relative;"
+    >
+      <button
+        class="MuiButtonBase-root MuiButton-root MuiLoadingButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium Mui-disabled MuiButton-root MuiLoadingButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium css-18zogv7-MuiButtonBase-root-MuiButton-root-MuiLoadingButton-root"
+        disabled=""
+        id=":r0:"
+        tabindex="-1"
+        type="button"
+      >
+        Re-Execute Segmentation
+      </button>
+    </div>
+    <div
+      class="MuiBox-root css-ibnnmb"
+    />
+  </div>
+</div>
+`;

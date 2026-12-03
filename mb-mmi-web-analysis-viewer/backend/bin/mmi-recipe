@@ -1,0 +1,11 @@
+#!/home/hitachi/mb/.venv/bin/python3
+
+if __name__ == "__main__":
+    from os.path import dirname, realpath
+    from sys import path
+
+    path[0] = dirname(dirname(realpath(__file__)))
+
+    from mbmmi.recipe_cli import main
+
+    main()

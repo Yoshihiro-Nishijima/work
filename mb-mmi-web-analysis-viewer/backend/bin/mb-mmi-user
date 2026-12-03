@@ -1,0 +1,14 @@
+#!/home/hitachi/mb/.venv/bin/python3
+
+"""ユーザ管理CLI呼び出し
+"""
+
+if __name__ == "__main__":
+    from os.path import dirname, realpath
+    from sys import path
+
+    path[0] = dirname(dirname(realpath(__file__)))
+
+    from mbmmi.user_cli import main
+
+    main()

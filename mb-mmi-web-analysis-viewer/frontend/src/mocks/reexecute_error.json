@@ -1,0 +1,1168 @@
+[
+	{
+		"type": "literal_error",
+		"loc": [
+			"body",
+			"common",
+			"fileID"
+		],
+		"msg": "Input should be 'MB-MMI-Common'"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"version"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"common",
+			"jobType"
+		],
+		"msg": "Input should be 'Camera', 'Matching', 'Trainable D2DB', 'Trainable D2D', 'D2D' or 'C2C'"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"revision"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"common",
+			"comment"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "union_tag_invalid",
+		"loc": [
+			"body",
+			"common",
+			"design"
+		],
+		"msg": "Input tag '' found using 'design_type' | 'designType' does not match any of the expected tags: <DesignType.IMPORTED: 'Imported'>, <DesignType.CUSTOM: 'Custom'>"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"offsetX"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"offsetY"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"cellName"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designData"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "too_short",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer"
+		],
+		"msg": "List should have at least 1 item after validation, not 0"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"layerID"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"layers",
+			0,
+			"dataType"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"layers",
+			0,
+			"filterDilationX"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"layers",
+			0,
+			"filterDilationY"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"layers",
+			0,
+			"layerNo"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"process"
+		],
+		"msg": "Input should be 'Normal' or 'Cutting'"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"tone"
+		],
+		"msg": "Input should be 'Clear' or 'Dark'"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0,
+			"type"
+		],
+		"msg": "Input should be 'Target', 'Lower', 'Lower2' or 'Reference'"
+	},
+	{
+		"type": "union_tag_invalid",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout"
+		],
+		"msg": "Input tag '0' found using 'category' does not match any of the expected tags: <Category.V_LINE: 'V-Line'>, <Category.H_LINE: 'H-Line'>, <Category.HOLE: 'Hole'>"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"V-Line",
+			"pitchX"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"Hole",
+			"pitchY"
+		],
+		"msg": "Input should be greater than or equal to 0.01"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"V-Line",
+			"shiftX"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"Hole",
+			"shiftY"
+		],
+		"msg": "Input should be greater than or equal to 0"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"V-Line",
+			"sizeX"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"Hole",
+			"sizeY"
+		],
+		"msg": "Input should be greater than or equal to 0.01"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Custom",
+			"manualLayout",
+			"V-Line",
+			"tone"
+		],
+		"msg": "Input should be 'Clear' or 'Dark'"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"common",
+			"upload",
+			0,
+			"defectImages"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"common",
+			"upload",
+			0,
+			"enabled"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"common",
+			"upload",
+			0,
+			"server"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"common",
+			"upload",
+			0,
+			"umMarker"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"no"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "literal_error",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"fileID"
+		],
+		"msg": "Input should be 'MB-MMI-Mode'"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"revision"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"version"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"comment"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"adc",
+			"enabled"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"adc",
+			"model"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "is_instance_of",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"adc",
+			"uploadClasses"
+		],
+		"msg": "Input should be an instance of Sequence"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"correctionMagX"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"correctionMagY"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"correctionRotation"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Deep Curve Estimation",
+			"brightnessBias"
+		],
+		"msg": "Input should be greater than or equal to 0"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Deep Curve Estimation",
+			"contrastGain"
+		],
+		"msg": "Input should be greater than or equal to 0.1"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Deep Curve Estimation",
+			"downscalingFactor"
+		],
+		"msg": "Input should be greater than or equal to 1"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Global Linear Correction",
+			"highlights"
+		],
+		"msg": "Input should be greater than or equal to -1"
+	},
+	{
+		"type": "union_tag_invalid",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC"
+		],
+		"msg": "Input tag '' found using 'method' does not match any of the expected tags: 'Deep Curve Estimation', 'Global Linear Correction'"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Global Linear Correction",
+			"midtones"
+		],
+		"msg": "Input should be greater than or equal to 0"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Deep Curve Estimation",
+			"percentileThreshold"
+		],
+		"msg": "Input should be greater than or equal to 0"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"correction",
+			"digitalABCC",
+			"Global Linear Correction",
+			"shadows"
+		],
+		"msg": "Input should be greater than or equal to -1"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"clipping",
+			"fov"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"abnormality"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"grayscale",
+			"max"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"grayscale",
+			"min"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"grayscaleDiff",
+			"max"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"grayscaleDiff",
+			"min"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"height",
+			"max"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"height",
+			"min"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "frozen_set_type",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"layer"
+		],
+		"msg": "Input should be a valid frozenset"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"width",
+			"max"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectFilters",
+			0,
+			"width",
+			"min"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectGroup",
+			1,
+			"distance"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "union_tag_invalid",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"defectGroup"
+		],
+		"msg": "Input tag '' found using 'grouping' does not match any of the expected tags: True, False"
+	},
+	{
+		"type": "string_type",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"model"
+		],
+		"msg": "Input should be a valid string"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"negativeGain"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"positiveGain"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "greater_than_equal",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"searchArea"
+		],
+		"msg": "Input should be greater than or equal to 0"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"threshold"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"toleranceDistance"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"blockSize"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"blur"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"brightnessContrastCorrection"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"clipLimit"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"sigmaColor"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"sigmaSpace"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "bool_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"zoom"
+		],
+		"msg": "Input should be a valid boolean, unable to interpret input"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"preprocessing",
+			"zoomRatio"
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "float_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"segSensitivity",
+			0
+		],
+		"msg": "Input should be a valid number, unable to parse string as a number"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching",
+			"Imitation",
+			"alignmentMode"
+		],
+		"msg": "Input should be 'Auto', 'Edge-based' or 'Contrast-based'"
+	},
+	{
+		"type": "literal_error",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching",
+			"Imitation",
+			"erosionMitigation"
+		],
+		"msg": "Input should be 'Off', '1 pixel Erosion', '2 pixel Erosion', '3 pixel Erosion', '1 pixel Dilation', '2 pixel Dilation' or '3 pixel Dilation'"
+	},
+	{
+		"type": "enum",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching",
+			"Imitation",
+			"layerType"
+		],
+		"msg": "Input should be 'All', 'Target' or 'Lower'"
+	},
+	{
+		"type": "literal_error",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching",
+			"Imitation",
+			"matchingArea"
+		],
+		"msg": "Input should be 'Original', '2048', '1024' or '512'"
+	},
+	{
+		"type": "union_tag_invalid",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching"
+		],
+		"msg": "Input tag '0' found using 'matching_method' | 'matchingMethod' does not match any of the expected tags: <MatchingMethod.UNIQUE_PLANE: 'Unique Plane'>, <MatchingMethod.GRAD_DL: 'Grad-DL'>, <MatchingMethod.IMITATION: 'Imitation'>, <MatchingMethod.HIGH_DENSITY_IMITATION: 'High-Density Imitation'>, <MatchingMethod.HIGH_SPEED_IMITATION: 'High-Speed Imitation'>"
+	},
+	{
+		"type": "literal_error",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching",
+			"Imitation",
+			"reductionRatio"
+		],
+		"msg": "Input should be '1/1' or '1/2'"
+	},
+	{
+		"type": "int_parsing",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"matching",
+			"Imitation",
+			"searchArea"
+		],
+		"msg": "Input should be a valid integer, unable to parse string as an integer"
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"upload",
+			0
+		],
+		"msg": "Value error, server is required. in ['A-MockServer1', 'B-MockServer2', 'C-MockServer3', 'test7']"
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer"
+		],
+		"msg": "Value error, Too many layers of type 'Target'.Maximum allowed is 10."
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			1,
+			"layers",
+			0
+		],
+		"msg": "Value error, Duplicate LayerNo/DataType combination found: LayerNo=0, DataType=0. "
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designLayer",
+			0
+		],
+		"msg": "Value error, The first DesignLayer of type 'Target' must have Process=Normal."
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designData"
+		],
+		"msg": "Value error, 'Alaska' is not imported."
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"common",
+			"design",
+			"Imported",
+			"designData"
+		],
+		"msg": "Value error, 'Arizona' is not found."
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"inspection",
+			"detection",
+			"model"
+		],
+		"msg": "Value error, 'abcdefg1' is not in ['abcde']"
+	},
+	{
+		"type": "value_error",
+		"loc": [
+			"body",
+			"modes",
+			0,
+			"mode",
+			"adc",
+			"model"
+		],
+		"msg": "Value error, '123456' is not in ['abcde']"
+	}
+]

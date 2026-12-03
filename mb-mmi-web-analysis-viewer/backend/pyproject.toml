@@ -1,0 +1,68 @@
+[project]
+name = "mb-mmi-web"
+version = "0.1.0"
+requires-python = "==3.13.*"
+dependencies = [
+    "adbc-driver-manager",
+    "adbc-driver-sqlite~=1.5.0",
+    "anyio~=4.11.0",
+    "click~=8.1.8",
+    "coredis~=5.1.0",
+    "fastapi~=0.115.11",
+    "httpx~=0.28.1",
+    "matplotlib~=3.10.1",
+    "numpy~=2.2.4",
+    "orjson~=3.10.15",
+    "libpass[argon2]~=1.9.0",
+    "pillow~=11.1.0",
+    "polars[pyarrow]~=1.33.1",
+    "pydantic-settings~=2.8.1",
+    "pydantic~=2.10.6",
+    "scipy~=1.15.2",
+    "sqlalchemy~=2.0.39",
+    "starlette[full]",
+    "uvicorn[standard]~=0.34.0",
+    "streaq>=5.2.2",
+    "duckdb==1.5.4",
+]
+
+[project.optional-dependencies]
+install = [
+    "ansible-core~=2.16.14",
+    "nuitka>=2.7.16",
+]
+ssh = [
+    "asyncssh~=2.20.0",
+]
+gui = [
+    "pycairo",
+    "pygobject~=3.44.2", # 3.44がRocky Linux 8の限界
+]
+
+[dependency-groups]
+dev = [
+    "cmake>=3.31.6",
+    "nanobind~=2.5.0",
+    "pytest~=8.3.5",
+    "ruff>=0.11.0",
+    "rust-just>=1.40.0",
+    # pip install PyGObject-stubs --no-cache-dir --config-settings=config=Gtk3,Gdk3
+    # or
+    # PYGOBJECT_STUB_CONFIG=Gtk3,Gdk3 pip install --no-cache-dir PyGObject-stubs
+    "PyGObject-stubs~=2.13.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.deptry.package_module_name_map]
+pillow = "PIL"
+pysqlite3-binary = "pysqlite3"
+pycairo = "cairo"
+pygobject = "gi"

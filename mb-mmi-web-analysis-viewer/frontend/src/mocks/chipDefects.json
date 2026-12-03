@@ -1,0 +1,77 @@
+[
+	{
+		"defectNum": 0,
+		"indexX": -1,
+		"indexY": 2
+	},
+	{
+		"defectNum": 1,
+		"indexX": -1,
+		"indexY": 1
+	},
+	{
+		"defectNum": 49,
+		"indexX": -1,
+		"indexY": 0
+	},
+	{
+		"defectNum": 50,
+		"indexX": 0,
+		"indexY": 2
+	},
+	{
+		"defectNum": 99,
+		"indexX": 0,
+		"indexY": 1
+	},
+	{
+		"defectNum": 100,
+		"indexX": 0,
+		"indexY": 0
+	},
+	{
+		"defectNum": 499,
+		"indexX": 1,
+		"indexY": 2
+	},
+	{
+		"defectNum": 500,
+		"indexX": 1,
+		"indexY": 1
+	},
+	{
+		"defectNum": 999,
+		"indexX": 1,
+		"indexY": 0
+	},
+	{
+		"defectNum": 1000,
+		"indexX": 2,
+		"indexY": 2
+	},
+	{
+		"defectNum": 1500,
+		"indexX": 2,
+		"indexY": 1
+	},
+	{
+		"defectNum": 200,
+		"indexX": 2,
+		"indexY": 0
+	},
+	{
+		"defectNum": 0,
+		"indexX": 3,
+		"indexY": 2
+	},
+	{
+		"defectNum": 0,
+		"indexX": 3,
+		"indexY": 1
+	},
+	{
+		"defectNum": 0,
+		"indexX": 3,
+		"indexY": 0
+	}
+]

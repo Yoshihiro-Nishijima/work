@@ -1,0 +1,97 @@
+.__titileLabel {
+  background-color: #a0a0a0;
+  padding: 0px 0px 0px 10px;
+}
+.__inner-titileLabel {
+  padding: 0px 0px 0px 10px;
+}
+.__inner-titileLabel-v {
+  padding: 0px 0px 0px 10px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #a0a0a0;
+}
+.__inner-titileLabel-model {
+  padding: 0px 0px 0px 10px;
+  color: #a0a0a0;
+  font-weight: bold;
+}
+.__inner-button {
+  padding: 0px 0px 0px 0px;
+}
+
+.__inner-button-filter {
+  padding: 0px 5px 0px 5px;
+}
+
+.__common-area {
+  padding: 0px 0px 0px 0px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #a0a0a0;
+}
+
+combobox * {
+  min-height: 0px;
+  padding: 0px 0px 0px 0px;
+}
+
+* {
+  min-height: 0px;
+}
+
+#box {
+  background-color: whitesmoke;
+}
+
+.__param-item {
+  padding: 0px 10px 0px 10px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #a0a0a0;
+}
+
+.__inner-hbox____ {
+  padding: 3px 3px 3px 3px;
+}
+
+.__inner-hbox-meas-fine-img {
+  min-width: 378px;
+}
+
+.__param-item-label {
+  min-width: 210px;
+}
+
+.__param-item-label_sub {
+  min-width: 185px;
+  padding-left: 25px;
+}
+
+.__saparate-box {
+  padding: 0px 0px 0px 3px;
+}
+
+.__v-param-label {
+  padding: 3px 3px 3px 3px;
+  min-width: 210px;
+}
+
+.__v-param-item {
+  min-width: 60px;
+}
+
+.__v-model-label {
+  padding: 3px 3px 3px 3px;
+  min-width: 100px;
+}
+
+.__v-model-text {
+  min-width: 140px;
+}
+
+.__v-model-button {
+  padding: 0px 0px 0px 0px;
+  margin: 0px 0px 0px 2px;
+  min-width: 30px;
+}

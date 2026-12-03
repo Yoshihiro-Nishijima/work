@@ -1,0 +1,7502 @@
+[
+	{
+		"mfovNo": 1,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 116000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 2,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 232000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 3,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 348000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 4,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 464000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 5,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 580000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 6,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 696000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 7,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 812000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 8,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 928000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 9,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1044000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 10,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1160000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 11,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1276000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 12,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1392000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 13,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1508000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 14,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1624000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 15,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1740000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 16,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1856000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 17,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 1972000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 18,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2088000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 19,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2204000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 20,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2320000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 21,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2436000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 22,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2552000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 23,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2668000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 24,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2784000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 25,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 2900000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 26,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3016000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 27,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3132000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 28,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3248000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 29,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3364000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 30,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3480000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 31,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3596000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 32,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3712000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 33,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3828000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 34,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 3944000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 35,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4060000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 36,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4176000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 37,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4292000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 38,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4408000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 39,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4524000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 40,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4640000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 41,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4756000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 42,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4872000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 43,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 4988000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 44,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5104000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 45,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5220000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 46,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5336000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 47,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5452000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 48,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5568000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 49,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5684000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 50,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5800000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 51,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 5916000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 52,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6032000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 53,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6148000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 54,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6264000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 55,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6380000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 56,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6496000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 57,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6612000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 58,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6728000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 59,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6844000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 60,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 6960000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 61,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7076000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 62,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7192000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 63,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7308000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 64,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7424000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 65,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7540000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 66,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7656000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 67,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7772000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 68,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 7888000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 69,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8004000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 70,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8120000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 71,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8236000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 72,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8352000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 73,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8468000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 74,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8584000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 75,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8700000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 76,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8816000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 77,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 8932000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 78,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9048000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 79,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9164000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 80,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9280000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 81,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9396000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 82,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9512000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 83,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9628000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 84,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9744000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 85,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9860000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 86,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 9976000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 87,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10092000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 88,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10208000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 89,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10324000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 90,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10440000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 91,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10556000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 92,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10672000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 93,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10788000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 94,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 10904000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 95,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 11020000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 96,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 11136000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 97,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 11252000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 98,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 11368000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 99,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 11484000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 100,
+		"areaNo": 1,
+		"mfovX": 2202000,
+		"mfovY": 11600000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 101,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 174000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 102,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 290000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 103,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 406000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 104,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 522000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 105,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 638000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 106,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 754000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 107,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 870000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 108,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 986000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 109,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1102000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 110,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1218000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 111,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1334000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 112,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1450000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 113,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1566000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 114,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1682000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 115,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1798000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 116,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 1914000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 117,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2030000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 118,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2146000,
+		"defectNum": 30,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 119,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2262000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 120,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2378000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 121,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2494000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 122,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2610000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 123,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2726000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 124,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2842000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 125,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 2958000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 126,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3074000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 127,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3190000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 128,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3306000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 129,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3422000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 130,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3538000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 131,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3654000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 132,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3770000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 133,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 3886000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 134,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4002000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 135,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4118000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 136,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4234000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 137,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4350000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 138,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4466000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 139,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4582000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 140,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4698000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 141,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4814000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 142,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 4930000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 143,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5046000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 144,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5162000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 145,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5278000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 146,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5394000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 147,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5510000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 148,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5626000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 149,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5742000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 150,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5858000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 151,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 5974000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 152,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6090000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 153,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6206000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 154,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6322000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 155,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6438000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 156,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6554000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 157,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6670000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 158,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6786000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 159,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 6902000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 160,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7018000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 161,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7134000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 162,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7250000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 163,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7366000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 164,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7482000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 165,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7598000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 166,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7714000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 167,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7830000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 168,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 7946000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 169,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8062000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 170,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8178000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 171,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8294000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 172,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8410000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 173,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8526000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 174,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8642000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 175,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8758000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 176,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8874000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 177,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 8990000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 178,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9106000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 179,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9222000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 180,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9338000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 181,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9454000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 182,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9570000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 183,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9686000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 184,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9802000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 185,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 9918000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 186,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10034000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 187,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10150000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 188,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10266000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 189,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10382000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 190,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10498000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 191,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10614000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 192,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10730000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 193,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10846000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 194,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 10962000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 195,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 11078000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 196,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 11194000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 197,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 11310000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 198,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 11426000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 199,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 11542000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 200,
+		"areaNo": 1,
+		"mfovX": 20004000,
+		"mfovY": 11658000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 201,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 116000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 202,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 232000,
+		"defectNum": 30,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 203,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 348000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 204,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 464000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 205,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 580000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 206,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 696000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 207,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 812000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 208,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 928000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 209,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1044000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 210,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1160000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 211,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1276000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 212,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1392000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 213,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1508000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 214,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1624000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 215,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1740000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 216,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1856000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 217,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 1972000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 218,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2088000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 219,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2204000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 220,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2320000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 221,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2436000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 222,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2552000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 223,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2668000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 224,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2784000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 225,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 2900000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 226,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3016000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 227,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3132000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 228,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3248000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 229,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3364000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 230,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3480000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 231,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3596000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 232,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3712000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 233,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3828000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 234,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 3944000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 235,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4060000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 236,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4176000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 237,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4292000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 238,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4408000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 239,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4524000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 240,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4640000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 241,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4756000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 242,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4872000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 243,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 4988000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 244,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5104000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 245,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5220000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 246,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5336000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 247,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5452000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 248,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5568000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 249,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5684000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 250,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5800000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 251,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 5916000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 252,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6032000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 253,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6148000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 254,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6264000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 255,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6380000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 256,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6496000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 257,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6612000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 258,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6728000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 259,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6844000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 260,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 6960000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 261,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7076000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 262,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7192000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 263,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7308000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 264,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7424000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 265,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7540000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 266,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7656000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 267,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7772000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 268,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 7888000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 269,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8004000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 270,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8120000,
+		"defectNum": 30,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 271,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8236000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 272,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8352000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 273,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8468000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 274,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8584000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 275,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8700000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 276,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8816000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 277,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 8932000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 278,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9048000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 279,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9164000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 280,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9280000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 281,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9396000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 282,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9512000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 283,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9628000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 284,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9744000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 285,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9860000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 286,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 9976000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 287,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10092000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 288,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10208000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 289,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10324000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 290,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10440000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 291,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10556000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 292,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10672000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 293,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10788000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 294,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 10904000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 295,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 11020000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 296,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 11136000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 297,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 11252000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 298,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 11368000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 299,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 11484000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 300,
+		"areaNo": 1,
+		"mfovX": 3006000,
+		"mfovY": 11600000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 301,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 174000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 302,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 290000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 303,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 406000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 304,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 522000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 305,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 638000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 306,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 754000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 307,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 870000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 308,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 986000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 309,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1102000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 310,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1218000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 311,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1334000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 312,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1450000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 313,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1566000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 314,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1682000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 315,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1798000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 316,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 1914000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 317,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2030000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 318,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2146000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 319,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2262000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 320,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2378000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 321,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2494000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 322,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2610000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 323,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2726000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 324,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2842000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 325,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 2958000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 326,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3074000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 327,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3190000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 328,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3306000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 329,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3422000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 330,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3538000,
+		"defectNum": 30,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 331,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3654000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 332,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3770000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 333,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 3886000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 334,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4002000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 335,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4118000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 336,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4234000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 337,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4350000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 338,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4466000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 339,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4582000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 340,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4698000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 341,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4814000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 342,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 4930000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 343,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5046000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 344,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5162000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 345,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5278000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 346,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5394000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 347,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5510000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 348,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5626000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 349,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5742000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 350,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5858000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 351,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 5974000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 352,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6090000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 353,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6206000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 354,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6322000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 355,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6438000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 356,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6554000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 357,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6670000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 358,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6786000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 359,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 6902000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 360,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7018000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 361,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7134000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 362,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7250000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 363,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7366000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 364,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7482000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 365,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7598000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 366,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7714000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 367,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7830000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 368,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 7946000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 369,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8062000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 370,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8178000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 371,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8294000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 372,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8410000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 373,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8526000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 374,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8642000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 375,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8758000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 376,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8874000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 377,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 8990000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 378,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9106000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 379,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9222000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 380,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9338000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 381,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9454000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 382,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9570000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 383,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9686000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 384,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9802000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 385,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 9918000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 386,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10034000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 387,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10150000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 388,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10266000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 389,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10382000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 390,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10498000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 391,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10614000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 392,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10730000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 393,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10846000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 394,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 10962000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 395,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 11078000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 396,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 11194000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 397,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 11310000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 398,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 11426000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 399,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 11542000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 400,
+		"areaNo": 1,
+		"mfovX": 4008000,
+		"mfovY": 11658000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 401,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 116000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 402,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 232000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 403,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 348000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 404,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 464000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 405,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 580000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 406,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 696000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 407,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 812000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 408,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 928000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 409,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1044000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 410,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1160000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 411,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1276000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 412,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1392000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 413,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1508000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 414,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1624000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 415,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1740000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 416,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1856000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 417,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 1972000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 418,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2088000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 419,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2204000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 420,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2320000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 421,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2436000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 422,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2552000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 423,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2668000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 424,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2784000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 425,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 2900000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 426,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3016000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 427,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3132000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 428,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3248000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 429,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3364000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 430,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3480000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 431,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3596000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 432,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3712000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 433,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3828000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 434,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 3944000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 435,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4060000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 436,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4176000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 437,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4292000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 438,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4408000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 439,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4524000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 440,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4640000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 441,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4756000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 442,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4872000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 443,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 4988000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 444,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5104000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 445,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5220000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 446,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5336000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 447,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5452000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 448,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5568000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 449,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5684000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 450,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5800000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 451,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 5916000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 452,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6032000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 453,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6148000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 454,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6264000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 455,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6380000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 456,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6496000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 457,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6612000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 458,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6728000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 459,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6844000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 460,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 6960000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 461,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7076000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 462,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7192000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 463,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7308000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 464,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7424000,
+		"defectNum": 2,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 465,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7540000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 466,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7656000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 467,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7772000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 468,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 7888000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 469,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8004000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 470,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8120000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 471,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8236000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 472,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8352000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 473,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8468000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 474,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8584000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 475,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8700000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 476,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8816000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 477,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 8932000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 478,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9048000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 479,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9164000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 480,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9280000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 481,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9396000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 482,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9512000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 483,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9628000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 484,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9744000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 485,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9860000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 486,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 9976000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 487,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10092000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 488,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10208000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 489,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10324000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 490,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10440000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 491,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10556000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 492,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10672000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 493,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10788000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 494,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 10904000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 495,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 11020000,
+		"defectNum": 30,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 496,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 11136000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 497,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 11252000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 498,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 11368000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 499,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 11484000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	},
+	{
+		"mfovNo": 500,
+		"areaNo": 1,
+		"mfovX": 5100000,
+		"mfovY": 11600000,
+		"defectNum": 0,
+		"pixelCoordinate": {
+			"x": 0,
+			"y": 0
+		},
+		"pixelSize": {
+			"x": 40,
+			"y": 40
+		}
+	}
+]

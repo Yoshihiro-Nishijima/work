@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`IntegratedMap Render確認 > IntegratedMap 描画確認 1`] = `
+<div>
+  <div>
+    Map部
+  </div>
+</div>
+`;

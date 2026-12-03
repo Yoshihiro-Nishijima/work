@@ -1,0 +1,38 @@
+.__titileLabel {
+  background-color: #a0a0a0;
+  padding: 0px 0px 0px 10px;
+}
+.__inner-titileLabel {
+  padding: 0px 0px 0px 10px;
+}
+.__inner-titileLabel-v {
+  padding: 0px 0px 0px 10px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #a0a0a0;
+}
+.__inner-button {
+  padding: 0px 0px 0px 0px;
+}
+
+.__inner-button-filter {
+  padding: 0px 5px 0px 5px;
+}
+
+combobox * {
+  min-height: 0px;
+  padding: 0px 0px 0px 0px;
+}
+
+* {
+  min-height: 0px;
+}
+
+.__input_error___ {
+  background-color: #ff0000;
+}
+
+.__comment-label {
+  padding: 0px 5px 0px 0px;
+  margin: 0px 0px 0px 0px;
+}

@@ -37,6 +37,8 @@ describe("ValueRangeFilterList", () => {
 	it("shows six initial rows and allows adding an unconfigured row", () => {
 		render(<ValueRangeFilterList {...props} />, { wrapper });
 
+		expect(screen.getByText("Value Range Filter")).toBeTruthy();
+		expect(screen.queryByText(/result/)).toBeNull();
 		expect(
 			screen.getAllByRole("button", { name: /Histogram field/ }),
 		).toHaveLength(6);

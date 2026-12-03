@@ -1,10 +1,19 @@
-import { Alert, Box, CircularProgress, Typography } from "@mui/material";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import {
+	Alert,
+	Box,
+	CircularProgress,
+	IconButton,
+	Stack,
+	Typography,
+} from "@mui/material";
 import { BarChart } from "@mui/x-charts/BarChart";
 import type { ChartsItemContentProps } from "@mui/x-charts/ChartsTooltip";
 import type { AxisConfig } from "@mui/x-charts/models";
 
 import { useDefectHistogramCategories } from "../hooks/useDefectHistogramCategories";
 import type {
+	DefectHistogramField,
 	DefectHistogramResult,
 	ValueRangeFilterItemStatus,
 } from "../types";
@@ -68,15 +77,19 @@ export const AnalysisViewerHistogramTooltipContent = ({
 };
 
 type Props = {
+	field: DefectHistogramField;
 	result: DefectHistogramResult | null;
 	status: ValueRangeFilterItemStatus;
 	error: string | null;
+	onDetailsOpen: () => void;
 };
 
 export const AnalysisViewerDefectHistogramItem = ({
+	field,
 	result,
 	status,
 	error,
+	onDetailsOpen,
 }: Props): JSX.Element => {
 	const { getCategory } = useDefectHistogramCategories();
 	const categories =
@@ -97,6 +110,15 @@ export const AnalysisViewerDefectHistogramItem = ({
 			dataKey: "bin",
 			scaleType: "band",
 			categoryGapRatio: 0,
+			disableLine: true,
+			disableTicks: true,
+			tickSize: 0,
+			tickLabelStyle: { display: "none" },
+			slotProps: {
+				axisLine: { style: { display: "none" } },
+				axisTick: { style: { display: "none" } },
+				axisTickLabel: { style: { display: "none" } },
+			},
 		},
 	];
 
@@ -117,92 +139,104 @@ export const AnalysisViewerDefectHistogramItem = ({
 		);
 	};
 
-	if (status === "unconfigured") {
-		return <Typography variant="body2">Select a histogram field.</Typography>;
-	}
-	if (status === "loading") {
-		return (
-			<Box sx={{ display: "flex", alignItems: "center", gap: 1, py: 3 }}>
-				<CircularProgress size={18} />
-				<Typography variant="body2">Loading histogram...</Typography>
-			</Box>
-		);
-	}
-	if (status === "empty") {
-		return <Typography sx={{ py: 3 }}>No matching values.</Typography>;
-	}
-	if (status === "error") {
-		return (
-			<Alert severity="error">{error ?? "Histogram request failed."}</Alert>
-		);
-	}
-	if (result == null) {
-		return <Alert severity="error">Histogram result is unavailable.</Alert>;
-	}
-
 	return (
 		<Box>
-			<Typography variant="body2" sx={{ pb: 0.5 }}>
-				{result.numericValueCount.toLocaleString()} value(s).
-			</Typography>
-			<BarChart
-				dataset={chartData}
-				xAxis={histogramXAxis}
-				yAxis={[
-					{
-						valueFormatter: (value) => Math.round(value ?? 0).toLocaleString(),
-					},
-				]}
-				series={
-					result.categories.length === 0
-						? [{ dataKey: "total", label: "Defects" }]
-						: categories.map((category) => ({
-								dataKey: `category-${category.categoryNo}`,
-								label: getCategory(category.categoryNo).label,
-								stack: "categories",
-								color: getCategory(category.categoryNo).color,
-							}))
-				}
-				tooltip={{ trigger: "item" }}
-				slots={{ itemContent: HistogramTooltip }}
-				slotProps={{ legend: { hidden: true } }}
-				height={250}
-				sx={{ minWidth: 280, width: "100%" }}
-			/>
-			<Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", pb: 1 }}>
-				{categories.length === 0 ? (
-					<Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-						<Box
-							aria-hidden
-							sx={{
-								width: 10,
-								height: 10,
-								backgroundColor: "primary.main",
-							}}
-						/>
-						<Typography variant="caption">Defects</Typography>
-					</Box>
-				) : (
-					categories.map((category) => (
-						<Box
-							key={category.categoryNo}
-							sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
-						>
-							<Box
-								aria-hidden
-								sx={{
-									width: 10,
-									height: 10,
-									backgroundColor: getCategory(category.categoryNo).color,
-								}}
-							/>
-							<Typography variant="caption">
-								{getCategory(category.categoryNo).label}
-							</Typography>
-						</Box>
-					))
+			<Stack direction="row" alignItems="center" sx={{ minHeight: 36 }}>
+				{status === "ready" && result != null && (
+					<Typography variant="body2" sx={{ flex: 1, pb: 0.5 }}>
+						{result.numericValueCount.toLocaleString()} value(s).
+					</Typography>
 				)}
-			</Box>
+				<IconButton
+					size="small"
+					aria-label={`Open ${field} histogram details`}
+					title="Histogram details"
+					onClick={onDetailsOpen}
+					sx={{ ml: "auto" }}
+				>
+					<InfoOutlinedIcon fontSize="small" />
+				</IconButton>
+			</Stack>
+			{status === "loading" ? (
+				<Box sx={{ display: "flex", alignItems: "center", gap: 1, py: 3 }}>
+					<CircularProgress size={18} />
+					<Typography variant="body2">Loading histogram...</Typography>
+				</Box>
+			) : status === "empty" ? (
+				<Typography sx={{ py: 3 }}>No matching values.</Typography>
+			) : status === "error" ? (
+				<Alert severity="error">{error ?? "Histogram request failed."}</Alert>
+			) : result == null ? (
+				<Alert severity="error">Histogram result is unavailable.</Alert>
+			) : (
+				<>
+					<BarChart
+						dataset={chartData}
+						xAxis={histogramXAxis}
+						yAxis={[
+							{
+								valueFormatter: (value) =>
+									Math.round(value ?? 0).toLocaleString(),
+							},
+						]}
+						series={
+							result.categories.length === 0
+								? [{ dataKey: "total", label: "Defects" }]
+								: categories.map((category) => ({
+										dataKey: `category-${category.categoryNo}`,
+										label: getCategory(category.categoryNo).label,
+										stack: "categories",
+										color: getCategory(category.categoryNo).color,
+									}))
+						}
+						tooltip={{ trigger: "item" }}
+						slots={{ itemContent: HistogramTooltip }}
+						slotProps={{ legend: { hidden: true } }}
+						margin={{ top: 16, right: 12, bottom: 8, left: 88 }}
+						height={250}
+						sx={{
+							minWidth: 280,
+							width: "100%",
+							"& .MuiChartsAxis-directionX .MuiChartsAxis-line, & .MuiChartsAxis-directionX .MuiChartsAxis-tick, & .MuiChartsAxis-directionX .MuiChartsAxis-tickLabel":
+								{ display: "none" },
+						}}
+					/>
+					<Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", pb: 1 }}>
+						{categories.length === 0 ? (
+							<Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+								<Box
+									aria-hidden
+									sx={{
+										width: 10,
+										height: 10,
+										backgroundColor: "primary.main",
+									}}
+								/>
+								<Typography variant="caption">Defects</Typography>
+							</Box>
+						) : (
+							categories.map((category) => (
+								<Box
+									key={category.categoryNo}
+									sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+								>
+									<Box
+										aria-hidden
+										sx={{
+											width: 10,
+											height: 10,
+											backgroundColor: getCategory(category.categoryNo).color,
+										}}
+									/>
+									<Typography variant="caption">
+										{getCategory(category.categoryNo).label}
+									</Typography>
+								</Box>
+							))
+						)}
+					</Box>
+				</>
+			)}
 		</Box>
 	);
 };

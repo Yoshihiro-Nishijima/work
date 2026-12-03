@@ -35,7 +35,7 @@ export type ValueRangeFilterListProps = {
 export const ValueRangeFilterList = (
 	props: ValueRangeFilterListProps,
 ): JSX.Element => {
-	const { resultName, snapshotStatus, snapshotError } = props;
+	const { snapshotStatus, snapshotError } = props;
 	const { model, actions, isInteractive } = useValueRangeFilterList(props);
 
 	return (
@@ -59,7 +59,7 @@ export const ValueRangeFilterList = (
 				}}
 			>
 				<Typography variant="subtitle2" sx={{ flex: 1 }}>
-					Analysis Viewer Histogram — {resultName}
+					Value Range Filter
 				</Typography>
 				<Button
 					size="small"

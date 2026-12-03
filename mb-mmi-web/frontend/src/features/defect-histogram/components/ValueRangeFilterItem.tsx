@@ -3,7 +3,6 @@ import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import {
 	Box,
-	CircularProgress,
 	FormControl,
 	IconButton,
 	MenuItem,
@@ -11,6 +10,7 @@ import {
 	Typography,
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material/Select";
+import { useState } from "react";
 
 import {
 	DEFECT_HISTOGRAM_FIELDS,
@@ -21,6 +21,7 @@ import {
 	isDefectHistogramField,
 } from "../types";
 import { AnalysisViewerDefectHistogramItem } from "./AnalysisViewerDefectHistogramItem";
+import { AnalysisViewerHistogramDetailsDialog } from "./AnalysisViewerHistogramDetailsDialog";
 import { RangeSlider } from "./RangeSlider";
 
 type Props = {
@@ -51,6 +52,7 @@ export const ValueRangeFilterItem = ({
 }: Props): JSX.Element => {
 	const isSnapshotLoading = snapshotStatus === "preparing";
 	const status = isSnapshotLoading ? "loading" : model.status;
+	const [detailsOpen, setDetailsOpen] = useState(false);
 	const handleFieldChange = (event: SelectChangeEvent<string>): void => {
 		const value = event.target.value;
 		if (value === "") {
@@ -117,32 +119,37 @@ export const ValueRangeFilterItem = ({
 					<DeleteOutlineIcon fontSize="small" />
 				</IconButton>
 			</Box>
-			{isSnapshotLoading ? (
-				<Box sx={{ display: "flex", alignItems: "center", gap: 1, py: 1 }}>
-					<CircularProgress size={16} />
-					<Typography variant="body2">Loading snapshot...</Typography>
-				</Box>
-			) : model.field != null && model.status === "empty" ? (
-				<AnalysisViewerDefectHistogramItem
-					result={model.result}
-					status={model.status}
-					error={model.error}
-				/>
-			) : model.field != null ? (
+			{model.field != null && (
 				<>
 					<AnalysisViewerDefectHistogramItem
+						field={model.field}
 						result={model.result}
 						status={status}
 						error={model.error}
+						onDetailsOpen={() => setDetailsOpen(true)}
 					/>
-					<RangeSlider
+					{status !== "loading" && status !== "empty" && (
+						<RangeSlider
+							dataRange={model.dataRange}
+							selectedRange={model.selectedRange}
+							disabled={disabled || status !== "ready"}
+							onChange={onRangeChange}
+						/>
+					)}
+					<AnalysisViewerHistogramDetailsDialog
+						field={model.field}
+						result={model.result}
+						status={status}
+						error={model.error}
 						dataRange={model.dataRange}
 						selectedRange={model.selectedRange}
-						disabled={disabled || status !== "ready"}
-						onChange={onRangeChange}
+						disabled={disabled}
+						onRangeChange={onRangeChange}
+						open={detailsOpen}
+						onClose={() => setDetailsOpen(false)}
 					/>
 				</>
-			) : null}
+			)}
 		</Box>
 	);
 };

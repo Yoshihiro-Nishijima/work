@@ -23,9 +23,11 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 	it("shows loading state without rendering an old result", () => {
 		render(
 			<AnalysisViewerDefectHistogramItem
+				field="width"
 				result={null}
 				status="loading"
 				error={null}
+				onDetailsOpen={vi.fn()}
 			/>,
 		);
 
@@ -35,24 +37,28 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 	it("shows empty and error states", () => {
 		const { rerender } = render(
 			<AnalysisViewerDefectHistogramItem
+				field="width"
 				result={null}
 				status="empty"
 				error={null}
+				onDetailsOpen={vi.fn()}
 			/>,
 		);
 		expect(screen.getByText("No matching values.")).toBeTruthy();
 
 		rerender(
 			<AnalysisViewerDefectHistogramItem
+				field="width"
 				result={null}
 				status="error"
 				error="Histogram unavailable."
+				onDetailsOpen={vi.fn()}
 			/>,
 		);
 		expect(screen.getByText("Histogram unavailable.")).toBeTruthy();
 	});
 
-	it("shows numericValueCount rather than matchedCount, hides the chart legend, and keeps axis ticks", () => {
+	it("shows numericValueCount, hides the chart legend and X axis, and preserves Y ticks", () => {
 		vi.stubGlobal(
 			"matchMedia",
 			vi.fn(() => ({
@@ -63,25 +69,37 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 		);
 		const { container } = render(
 			<AnalysisViewerDefectHistogramItem
+				field="width"
 				result={result}
 				status="ready"
 				error={null}
+				onDetailsOpen={vi.fn()}
 			/>,
 		);
 
 		expect(screen.getByText("3 value(s).")).toBeTruthy();
 		expect(screen.queryByText(/Matched:/)).toBeNull();
 		expect(screen.getAllByText("Defects")).toHaveLength(1);
-		expect(
-			container.querySelector(
-				".MuiChartsAxis-directionX .MuiChartsAxis-tickLabel",
-			),
-		).not.toBeNull();
+		const xAxisLine = container.querySelector(
+			".MuiChartsAxis-directionX .MuiChartsAxis-line",
+		);
+		if (xAxisLine == null) throw new Error("The X-axis line is missing.");
+		expect(getComputedStyle(xAxisLine).display).toBe("none");
 		expect(
 			container.querySelector(
 				".MuiChartsAxis-directionY .MuiChartsAxis-tickLabel",
 			),
 		).not.toBeNull();
+		const xAxisTick = container.querySelector(
+			".MuiChartsAxis-directionX .MuiChartsAxis-tick",
+		);
+		if (xAxisTick == null) throw new Error("The X-axis tick is missing.");
+		expect(getComputedStyle(xAxisTick).display).toBe("none");
+		const xAxisLabel = container.querySelector(
+			".MuiChartsAxis-directionX .MuiChartsAxis-tickLabel",
+		);
+		if (xAxisLabel == null) throw new Error("The X-axis label is missing.");
+		expect(getComputedStyle(xAxisLabel).display).toBe("none");
 		expect(container.querySelector(".MuiChartsAxis-label")).toBeNull();
 	});
 

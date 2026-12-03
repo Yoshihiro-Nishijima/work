@@ -8,10 +8,38 @@ import {
 	useAnalysisMapSliderInfo,
 } from "../hooks/useMapSliderInfo";
 
-/** MAP SCALE_SLIDERの画面下端からの位置(px) */
+/** MapScaleの画面下端からの位置(px) */
 export const SCALE_SLIDER_BOTTOM_HEIGHT = 50;
-/** MAP SCALE_SLIDERの画面右端からの位置(px) */
-export const SCALE_SLIDER_RIGHT_WIDTH = 40;
+/** Map controlsの画面右端からの位置(px) */
+export const MAP_CONTROL_RIGHT_INSET = 8;
+/** Map sliderの幅(px) */
+export const MAP_SLIDER_WIDTH = 40;
+/** Map sliderの画面下端からの位置(px) */
+export const MAP_SLIDER_BOTTOM_HEIGHT = 8;
+/** Map sliderの高さ(px) */
+export const MAP_SLIDER_HEIGHT = 112;
+/** MapScaleとMap sliderの間隔(px) */
+export const MAP_SCALE_GAP = 8;
+/** MapScaleの画面右端からの位置(px) */
+export const MAP_SCALE_RIGHT =
+	MAP_CONTROL_RIGHT_INSET + MAP_SLIDER_WIDTH + MAP_SCALE_GAP;
+/** ColorMapのOverlay幅(px) */
+export const MAP_COLOR_MAP_WIDTH = 96;
+/** Map右端からColorMap Overlayまでの位置(px) */
+export const MAP_COLOR_MAP_RIGHT = MAP_SCALE_RIGHT + MAP_SCALE_GAP / 2;
+/** PositionButtonとMap controlsの間隔(px) */
+export const MAP_POSITION_BUTTON_GAP = 8;
+/** PositionButton用の予約高さ(px) */
+export const MAP_POSITION_BUTTON_RESERVED_HEIGHT = 48;
+/** Map controls上のColorMapの最大高さ(px) */
+export const MAP_COLOR_MAP_MAX_HEIGHT = 300;
+/** HeatMap toolbar下端からのColorMap開始位置(px) */
+export const MAP_COLOR_MAP_TOP = 48;
+/** MapScaleとColorMap下部のSettingとの間隔を含む下端位置(px) */
+export const MAP_COLOR_MAP_BOTTOM = 68;
+/** PositionButtonの下端位置(px) */
+export const MAP_POSITION_BUTTON_BOTTOM =
+	MAP_SLIDER_BOTTOM_HEIGHT + MAP_SLIDER_HEIGHT + MAP_POSITION_BUTTON_GAP;
 
 interface mapSliderProps {
 	minScale?: number;
@@ -26,14 +54,15 @@ export const MapSlider = ({
 	maxScale = MAP_MAX_OPERATION_SCALE,
 }: mapSliderProps): JSX.Element => {
 	const { setScale } = useAnalysisMapInfo();
-	const { mapOperationScale, setMapOperationScale } = useAnalysisMapSliderInfo();
+	const { mapOperationScale, setMapOperationScale } =
+		useAnalysisMapSliderInfo();
 
 	/** Slider 設定初期値 */
 	const incrementMagnification = 1;
 
 	/**  Slider 操作時イベント */
 	const handleChangeMapSlider = (
-		event: Event,
+		_event: Event,
 		newValue: number | number[],
 	): void => {
 		// ViewPort上のscale
@@ -46,7 +75,7 @@ export const MapSlider = ({
 
 	/** Slider +ボタンクリック時イベント */
 	const handleOnClickMapSliderAdd = (
-		event: React.MouseEvent<HTMLElement, MouseEvent>,
+		_event: React.MouseEvent<HTMLElement, MouseEvent>,
 	): void => {
 		if (mapOperationScale >= maxScale) return;
 
@@ -57,7 +86,7 @@ export const MapSlider = ({
 	};
 	/**  Slider -ボタンクリック時イベント */
 	const handleOnCkickMapSliderRemove = (
-		event: React.MouseEvent<HTMLElement, MouseEvent>,
+		_event: React.MouseEvent<HTMLElement, MouseEvent>,
 	): void => {
 		if (mapOperationScale <= minScale) return;
 
@@ -66,15 +95,19 @@ export const MapSlider = ({
 		// Slider管理のScale
 		setMapOperationScale(mapOperationScale - incrementMagnification);
 	};
-	/**  Sliderの表示位置調整 */
-	const mpaSliderSx = {
-		right: `${SCALE_SLIDER_RIGHT_WIDTH}px`,
-		bottom: `${SCALE_SLIDER_BOTTOM_HEIGHT}px`,
+	/** Sliderの表示位置とAnalysis Viewer内のコンパクトな寸法 */
+	const mapSliderSx = {
+		right: `${MAP_CONTROL_RIGHT_INSET}px`,
+		bottom: `${MAP_SLIDER_BOTTOM_HEIGHT}px`,
+		width: MAP_SLIDER_WIDTH,
+		height: MAP_SLIDER_HEIGHT,
+		padding: "4px",
 	};
 
 	return (
 		<MagnificationSlider
-			sx={mpaSliderSx}
+			sx={mapSliderSx}
+			compact
 			maxValue={MAP_MAX_OPERATION_SCALE}
 			minValue={minScale}
 			increment={incrementMagnification}

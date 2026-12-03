@@ -1,39 +1,40 @@
 import CrisisAlertIcon from "@mui/icons-material/CrisisAlert";
-import {
-	ButtonBase,
-	Popper,
-	Tooltip,
-} from "@mui/material";
+import { ButtonBase, Popper, Tooltip } from "@mui/material";
 import { Box } from "@mui/system";
 import { AppProvider, Stage } from "@pixi/react";
 import * as PIXI from "pixi.js";
+import type { Point } from "pixi.js";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MAGNIFICATION_SLIDER_HEIGHT } from "~/components/elements/MagnificationSlider";
+import { useAnalysisResultName } from "~/features/analysis-viewer/core/hooks/useResultName";
+import { useAnalysisResultJobType } from "~/features/analysis-viewer/core/hooks/useResultsJobType";
 import {
 	useSetCategoryDefectClass,
 	useSetMapChipFilter,
 } from "~/features/analysis-viewer/defect-list/hooks/useDefect";
 import type { MapChipFilter } from "~/features/analysis-viewer/defect-list/hooks/useDefect";
-import { formatClassName } from "~/features/defect-list/utils/defectFormatters";
-import { useAnalysisHoverDefectClassCounts } from "~/features/analysis-viewer/map/hooks/useHoverDefectClassCounts";
 import { useAnalysisAutoSelectHighestAbnormalityDefect } from "~/features/analysis-viewer/map/hooks/useAutoSelectHighestAbnormalityDefect";
-import { useAnalysisResultName } from "~/features/analysis-viewer/core/hooks/useResultName";
-import { useAnalysisResultJobType } from "~/features/analysis-viewer/core/hooks/useResultsJobType";
-import type { Point } from "pixi.js";
+import { useAnalysisHoverDefectClassCounts } from "~/features/analysis-viewer/map/hooks/useHoverDefectClassCounts";
+import { formatClassName } from "~/features/defect-list/utils/defectFormatters";
 
+import { AnalysisMapViewport } from "../components/AnalysisMapViewport";
 import { BorderToggle } from "../components/BorderToggle";
+import { ColorMap } from "../components/ColorMap";
 import { Defect } from "../components/Defect";
 import { DefectEmphasis } from "../components/DefectEmphasis";
 import { DrawMFovHex } from "../components/DrawMFovHex";
 import { HeatMapToggle } from "../components/HeatMapToggle";
 import { InspectionArea } from "../components/InspectionArea";
-import { AnalysisMapViewport } from "../components/AnalysisMapViewport";
 import { MapNotification } from "../components/MapNotification";
 import { MapScale } from "../components/MapScale";
 import {
+	MAP_COLOR_MAP_BOTTOM,
+	MAP_COLOR_MAP_MAX_HEIGHT,
+	MAP_COLOR_MAP_RIGHT,
+	MAP_COLOR_MAP_TOP,
+	MAP_COLOR_MAP_WIDTH,
+	MAP_CONTROL_RIGHT_INSET,
+	MAP_POSITION_BUTTON_BOTTOM,
 	MapSlider,
-	SCALE_SLIDER_BOTTOM_HEIGHT,
-	SCALE_SLIDER_RIGHT_WIDTH,
 } from "../components/MapSlider";
 import { MapViewToggle } from "../components/MapViewToggle";
 import { Pin } from "../components/Pin";
@@ -45,19 +46,16 @@ import { useAnalysisChipHeatMapCounts } from "../hooks/useChipHeatMapCounts";
 import { useAnalysisDisplayedDefect } from "../hooks/useDisplayedDefect";
 import { useAnalysisMapAreaInfo } from "../hooks/useMapAreaInfo";
 import { useWaferMapInfo } from "../hooks/useMapInfo";
-import {
-	type ColorMapSettings,
-} from "../utils/colorMap";
 import type { HoverPointerPosition, MapRegionKind } from "../types";
+import type { ColorMapSettings } from "../utils/colorMap";
 
 const pixiApp = new PIXI.Application({});
 
 /** glay色カラーコード */
 const GLAY_COLOR = 0x808080;
 
-/** PositionボタンのMapSlider基準のBottom位置(MapSliderの下端+MapSliderの高さ+MapSliderから何px離した位置に配置するか) */
-const positionButtonBottom = `${SCALE_SLIDER_BOTTOM_HEIGHT + MAGNIFICATION_SLIDER_HEIGHT + 10}px`;
-const positionButtonRight = `${SCALE_SLIDER_RIGHT_WIDTH}px`;
+const positionButtonBottom = `${MAP_POSITION_BUTTON_BOTTOM}px`;
+const positionButtonRight = `${MAP_CONTROL_RIGHT_INSET}px`;
 
 interface FixedCategoryPopup {
 	id: number;
@@ -151,9 +149,7 @@ const HoverDefectClassCountsPopper = ({
 	return (
 		<Popper
 			open={
-				isFixed ||
-				hoverCounts.status === "error" ||
-				positiveCounts.length > 0
+				isFixed || hoverCounts.status === "error" || positiveCounts.length > 0
 			}
 			anchorEl={anchor}
 			placement="top-start"
@@ -200,7 +196,8 @@ const HoverDefectClassCountsPopper = ({
 };
 
 const DefectToggle = (): JSX.Element => {
-	const { isDisplayedDefect, setIsDisplayedDefect } = useAnalysisDisplayedDefect();
+	const { isDisplayedDefect, setIsDisplayedDefect } =
+		useAnalysisDisplayedDefect();
 	const tooltipText = "";
 	const handleChangeDefectSelected = (): void => {
 		setIsDisplayedDefect(!isDisplayedDefect);
@@ -234,7 +231,8 @@ export interface AnalysisMapProps {
 	onIsShowHeatMapChange: (nextValue: boolean) => void;
 	onMaxChipCountReady: (resultName: string, maxChipCount: number) => void;
 	colorMapSettings: ColorMapSettings;
-	mapAreaHeight: number;
+	maxChipCount: number | null;
+	onOpenColorMapSettings: () => void;
 }
 
 export const AnalysisMap = ({
@@ -243,7 +241,8 @@ export const AnalysisMap = ({
 	onIsShowHeatMapChange,
 	onMaxChipCountReady,
 	colorMapSettings,
-	mapAreaHeight,
+	maxChipCount,
+	onOpenColorMapSettings,
 }: AnalysisMapProps): JSX.Element => {
 	const { enableDefect } = useAnalysisResultJobType();
 	const { resultName } = useAnalysisResultName();
@@ -266,11 +265,14 @@ export const AnalysisMap = ({
 	const handleHoverRegionChange = useCallback(
 		(region: MapChipFilter | null, pointerPosition?: HoverPointerPosition) => {
 			setHoverRegion(region);
-			setHoverPointerPosition(region == null ? null : pointerPosition ?? null);
+			setHoverPointerPosition(
+				region == null ? null : (pointerPosition ?? null),
+			);
 		},
 		[],
 	);
-	const { analysisMapAreaWidth } = useAnalysisMapAreaInfo();
+	const { analysisMapAreaWidth, analysisMapAreaHeight } =
+		useAnalysisMapAreaInfo();
 	const setMapChipFilter = useSetMapChipFilter();
 	const setCategoryDefectClass = useSetCategoryDefectClass();
 	const { selectHighestAbnormalityDefect } =
@@ -289,6 +291,7 @@ export const AnalysisMap = ({
 			onIsShowHeatMapChange(false);
 		}
 	}, [chipHeatMapCounts.status, onIsShowHeatMapChange, showHeatMap]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Result変更時とMap unmount時にResult固有のcategory filterを解除するため
 	useEffect(() => {
 		return () => setCategoryDefectClass(null);
 	}, [resultName, setCategoryDefectClass]);
@@ -355,10 +358,7 @@ export const AnalysisMap = ({
 	const shouldIgnoreOutsideClick = useCallback((event: MouseEvent): boolean => {
 		const wasMapRegionClick = mapRegionClickHandledRef.current;
 		mapRegionClickHandledRef.current = false;
-		return (
-			wasMapRegionClick &&
-			event.target instanceof HTMLCanvasElement
-		);
+		return wasMapRegionClick && event.target instanceof HTMLCanvasElement;
 	}, []);
 	const handleFixedCategorySelect = useCallback(
 		(defectClass: number): Promise<void> => {
@@ -395,21 +395,19 @@ export const AnalysisMap = ({
 		<AppProvider value={pixiApp}>
 			<Stage
 				width={analysisMapAreaWidth}
-				height={mapAreaHeight}
+				height={analysisMapAreaHeight}
 				options={{ backgroundColor: GLAY_COLOR }}
 			>
 				<AnalysisMapViewport
 					width={analysisMapAreaWidth}
-					height={mapAreaHeight}
+					height={analysisMapAreaHeight}
 					onChipFilterApplied={selectHighestAbnormalityDefect}
-									onMapRegionClickStart={handleMapRegionClickStart}
-									onMapRegionSelected={handleMapRegionSelected}
+					onMapRegionClickStart={handleMapRegionClickStart}
+					onMapRegionSelected={handleMapRegionSelected}
 					onChipHover={handleHoverRegionChange}
 				>
 					<WaferMap
-						heatMapCountMap={
-							isHeatMapVisible ? chipHeatMapCounts.counts : null
-						}
+						heatMapCountMap={isHeatMapVisible ? chipHeatMapCounts.counts : null}
 						isMaxChipCountZero={
 							isHeatMapVisible && chipHeatMapCounts.maxChipCount === 0
 						}
@@ -421,19 +419,17 @@ export const AnalysisMap = ({
 						onMFovClick={handleMFovClick}
 						onAutoSelectDefect={selectHighestAbnormalityDefect}
 						onHoverRegionChange={handleHoverRegionChange}
-										onMapRegionClickStart={handleMapRegionClickStart}
-										onMapRegionSelected={handleMapRegionSelected}
+						onMapRegionClickStart={handleMapRegionClickStart}
+						onMapRegionSelected={handleMapRegionSelected}
 					/>
 					<SFov
 						onAutoSelectDefect={selectHighestAbnormalityDefect}
 						onHoverRegionChange={handleHoverRegionChange}
-										onMapRegionClickStart={handleMapRegionClickStart}
-										onMapRegionSelected={handleMapRegionSelected}
+						onMapRegionClickStart={handleMapRegionClickStart}
+						onMapRegionSelected={handleMapRegionSelected}
 					/>
 					{enableDefect && <DefectEmphasis />}
-					{enableDefect && (
-						<Defect suppressGlyphs={isHeatMapVisible} />
-					)}
+					{enableDefect && <Defect suppressGlyphs={isHeatMapVisible} />}
 					<Pin />
 				</AnalysisMapViewport>
 			</Stage>
@@ -443,12 +439,37 @@ export const AnalysisMap = ({
 					pointerPosition={displayedCategoryPopup.anchorPosition}
 					isFixed={fixedCategoryPopup != null}
 					onClose={handleDisplayedCategoryPopupClose}
-								shouldIgnoreOutsideClick={shouldIgnoreOutsideClick}
+					shouldIgnoreOutsideClick={shouldIgnoreOutsideClick}
 					onCategorySelect={handleFixedCategorySelect}
 				/>
 			)}
 			{MapScale()}
 			<MapSlider />
+			{showHeatMap && (
+				<Box
+					data-testid="analysis-viewer-map-color-map"
+					style={{
+						position: "absolute",
+						top: MAP_COLOR_MAP_TOP,
+						right: MAP_COLOR_MAP_RIGHT,
+						bottom: MAP_COLOR_MAP_BOTTOM,
+						maxHeight: MAP_COLOR_MAP_MAX_HEIGHT,
+						width: MAP_COLOR_MAP_WIDTH,
+						maxWidth: "calc(100% - 16px)",
+						boxSizing: "border-box",
+						zIndex: 15,
+						pointerEvents: "none",
+						overflow: "hidden",
+					}}
+				>
+					<ColorMap
+						showHeatMap={showHeatMap}
+						settings={colorMapSettings}
+						maxChipCount={maxChipCount}
+						onOpenSettings={onOpenColorMapSettings}
+					/>
+				</Box>
+			)}
 			<Box
 				data-testid="map-toggle-toolbar"
 				sx={{

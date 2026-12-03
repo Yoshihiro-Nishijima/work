@@ -9,16 +9,16 @@ import {
 	useRef,
 } from "react";
 
-import { useSFovListOfDisplayedMFovAtAllTime } from "~/features/analysis-viewer/map/hooks/useMapSFovs";
-import type { Pagination, Sort } from "~/features/job-manager-info/types";
-import {
-	useAnalysisMfovnoForSEMImage,
-	useAnalysisSfovnoForSEMImage,
-} from "~/features/analysis-viewer/map-data/hooks";
 import { useAnalysisMapClickedStatus } from "~/features/analysis-viewer/core/hooks/useMapClickedStatus";
 import { useAnalysisMapSelectionStatus } from "~/features/analysis-viewer/core/hooks/useMapSelectionStatus";
 import { useAnalysisResultName } from "~/features/analysis-viewer/core/hooks/useResultName";
 import { useAnalysisSelectedDefect } from "~/features/analysis-viewer/core/hooks/useSelectedDefect";
+import {
+	useAnalysisMfovnoForSEMImage,
+	useAnalysisSfovnoForSEMImage,
+} from "~/features/analysis-viewer/map-data/hooks";
+import { useSFovListOfDisplayedMFovAtAllTime } from "~/features/analysis-viewer/map/hooks/useMapSFovs";
+import type { Pagination, Sort } from "~/features/job-manager-info/types";
 import {
 	toPagingQueryParam,
 	toSQLFilter,
@@ -29,7 +29,9 @@ import { getFov } from "~/features/s-fov-list/api/getFov";
 import type { Fov } from "~/features/s-fov-list/types/index";
 import { useAnalysisFovFilter } from "./useFovFilter";
 
-export const analysisSelectedFovAtom = atomWithReset<Fov | undefined>(undefined);
+export const analysisSelectedFovAtom = atomWithReset<Fov | undefined>(
+	undefined,
+);
 export const analysisFovListAtom = atom<Fov[]>([]);
 const totalAtom = atom(0);
 const paginationAtom = atom<Pagination>({ pageSize: 10000, page: 0 });
@@ -126,6 +128,7 @@ interface UseSetFovList {
 	setSelectedFovImageId: (index: number) => void;
 	setFetchedFovList: () => (() => void) | undefined;
 	setFovList: (newFovList: Fov[]) => void;
+	resetResultFovState: () => void;
 }
 
 export const useSetAnalysisSFovList = (): UseSetFovList => {
@@ -148,6 +151,11 @@ export const useSetAnalysisSFovList = (): UseSetFovList => {
 		useSFovListOfDisplayedMFovAtAllTime();
 	const requestControllerRef = useRef<AbortController>();
 	const requestIdRef = useRef(0);
+	const resetResultFovState = useCallback(() => {
+		setFovList([]);
+		setTotal(0);
+		setSelectedFov(undefined);
+	}, [setFovList, setSelectedFov, setTotal]);
 	const query = toPagingQueryParam(
 		pagination,
 		sort,
@@ -225,12 +233,7 @@ export const useSetAnalysisSFovList = (): UseSetFovList => {
 			controller.abort();
 			requestControllerRef.current = undefined;
 		};
-	}, [
-		resultName,
-		query,
-		setTotal,
-		setFovList,
-	]);
+	}, [resultName, query, setTotal, setFovList]);
 
 	return {
 		setPagination,
@@ -241,5 +244,6 @@ export const useSetAnalysisSFovList = (): UseSetFovList => {
 		setSelectedFovImageId,
 		setFetchedFovList,
 		setFovList,
+		resetResultFovState,
 	};
 };

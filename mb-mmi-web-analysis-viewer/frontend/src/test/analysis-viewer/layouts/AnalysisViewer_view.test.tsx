@@ -1,6 +1,14 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterAll, afterEach, describe, expect, test, vi } from "vitest";
+import {
+	afterAll,
+	afterEach,
+	beforeEach,
+	describe,
+	expect,
+	test,
+	vi,
+} from "vitest";
 import { ANALYSIS_VIEWER_PATH } from "~/config";
 import {
 	clearGlobalCaptureRegistry,
@@ -44,12 +52,15 @@ vi.mock("@mui/icons-material/Monitor", () => ({
 }));
 
 // useAnalysisMapAreaInfo モジュール全体をモックして定数も制御
-vi.mock("~/features/analysis-viewer/map/hooks/useMapAreaInfo", () => ({
-	ANALYSIS_VIEWER_MENU_WIDTH: 57,
-	ANALYSIS_VIEWER_MAP_INFO_WIDTH: 400,
-	ANALYSIS_VIEWER_MAP_TITLEBAR_HEIGHT: 34,
-	useAnalysisMapAreaInfo: vi.fn(),
-}));
+vi.mock(
+	"~/features/analysis-viewer/map/hooks/useMapAreaInfo",
+	async (importOriginal) => ({
+		...(await importOriginal<
+			typeof import("~/features/analysis-viewer/map/hooks/useMapAreaInfo")
+		>()),
+		useAnalysisMapAreaInfo: vi.fn(),
+	}),
+);
 
 // vi.spyOn ではなく vi.mock を使用することで、pixi.js 関連の副作用を防止する
 vi.mock("~/features/analysis-viewer/map/layouts/AnalysisMap", () => {
@@ -63,8 +74,29 @@ vi.mock("~/features/analysis-viewer/map/layouts/AnalysisMap", () => {
 vi.mock("~/features/analysis-viewer/map/components/InspectionInfo", () => ({
 	InspectionInfo: () => <div>InspectionInfo</div>,
 }));
-import * as useMapAreaInfoModule from "~/features/analysis-viewer/map/hooks/useMapAreaInfo";
+vi.mock(
+	"~/features/analysis-viewer/s-fov-list/components/SFovDataGrid",
+	() => ({
+		AnalysisSFovListController: () => (
+			<div data-testid="analysis-sfov-list-controller" />
+		),
+	}),
+);
+vi.mock(
+	"~/features/analysis-viewer/defect-list/layouts/AnalysisDefectDataGrid",
+	() => {
+		const React = require("react");
+		return {
+			AnalysisDefectDataGrid: () =>
+				React.createElement("div", {
+					"data-testid": "analysis-defect-grid",
+				}),
+		};
+	},
+);
 import * as useAnalysisResultName from "~/features/analysis-viewer/core/hooks/useResultName";
+import * as useAnalysisResultJobTypeModule from "~/features/analysis-viewer/core/hooks/useResultsJobType";
+import * as useMapAreaInfoModule from "~/features/analysis-viewer/map/hooks/useMapAreaInfo";
 
 // Allotment内で使用しているResize用モック定義 ---------------
 let _instanceResize: ResizeObserver | null = null;
@@ -75,7 +107,17 @@ global.ResizeObserver = class mockResizeObjerver {
 		_callbackResize = callback;
 	}
 	disconnect(): void {}
-	observe(_target: Element, _options?: ResizeObserverOptions): void {}
+	observe(target: Element, _options?: ResizeObserverOptions): void {
+		_callbackResize?.(
+			[
+				{
+					target,
+					contentRect: new DOMRect(0, 0, 720, 460),
+				} as ResizeObserverEntry,
+			],
+			this as unknown as ResizeObserver,
+		);
+	}
 	unobserve(_target: Element): void {}
 };
 // ---------------------------------------------------------
@@ -101,17 +143,30 @@ vi.mock("allotment", () => ({
 }));
 
 import React from "react";
-import * as IntegratedMapModule from "~/features/analysis-viewer/map/layouts/AnalysisMap";
-import * as AnalysisMenu from "~/features/analysis-viewer/menu/layouts/AnalysisMenu";
 import AnalysisViewer from "~/features/analysis-viewer/layouts/AnalysisViewer";
+import * as IntegratedMapModule from "~/features/analysis-viewer/map/layouts/AnalysisMap";
 import * as UserMenuBar from "~/features/users/layouts/UserMenuBar";
-import { ANALYSIS_VIEWER_INFO_AREA_HEIGHT } from "~/features/analysis-viewer/core/layouts/analysisViewerLayout";
 
-const useResultNameSpy = vi.spyOn(useAnalysisResultName, "useAnalysisResultName");
+const useResultNameSpy = vi.spyOn(
+	useAnalysisResultName,
+	"useAnalysisResultName",
+);
+const useResultJobTypeSpy = vi.spyOn(
+	useAnalysisResultJobTypeModule,
+	"useAnalysisResultJobType",
+);
 const IntegratedMapSpy = vi.spyOn(IntegratedMapModule, "AnalysisMap");
 const resultName = "testResult";
 const toolData = "toolData";
 const setResultName = vi.fn();
+const defaultResultJobType = {
+	jobType: undefined,
+	enableDefect: true,
+	enableDesign: false,
+	enableBoxSegment: false,
+	enableIntermediate: false,
+	hasReferences: false,
+};
 
 const mapArea = {
 	analysisMapAreaWidth:
@@ -119,15 +174,19 @@ const mapArea = {
 	analysisMapAreaHeight: 800,
 };
 
-const useMapAreaInfoMock = vi.mocked(useMapAreaInfoModule.useAnalysisMapAreaInfo);
+const useMapAreaInfoMock = vi.mocked(
+	useMapAreaInfoModule.useAnalysisMapAreaInfo,
+);
 useMapAreaInfoMock.mockReturnValue(mapArea);
 
-const IntegratedMenuSpy = vi.spyOn(AnalysisMenu, "AnalysisMenu");
-IntegratedMenuSpy.mockReturnValue(<div>AnalysisMenu</div>);
 const UserMenuBarSpy = vi.spyOn(UserMenuBar, "UserMenuBar");
 UserMenuBarSpy.mockReturnValue(<div>UserMenuBar</div>);
 
 describe("AnalysisViewer", () => {
+	beforeEach(() => {
+		useResultJobTypeSpy.mockReturnValue(defaultResultJobType);
+	});
+
 	afterEach(() => {
 		cleanup();
 		vi.clearAllMocks();
@@ -187,107 +246,121 @@ describe("AnalysisViewer", () => {
 		const text = childrenArray.filter((c) => typeof c === "string").join("");
 		expect(text).toBe(`AnalysisViewer (ResultName : ${resultName} ) `);
 
-		expect(queryByText("AnalysisMenu")).not.toBeNull();
+		expect(queryByText("AnalysisMenu")).toBeNull();
+		expect(queryByTestId("analysis-sfov-list-controller")).not.toBeNull();
 		expect(queryByText("AnalysisMap")).not.toBeNull();
 		expect(queryByText("AnalysisMapInfo")).toBeNull();
 		expect(queryByText("InspectionInfo")).not.toBeNull();
 		expect(queryByText("UserMenuBar")).not.toBeNull();
-		expect(
-			IntegratedMapSpy.mock.calls.at(-1)?.[0],
-		).toMatchObject({
+		expect(IntegratedMapSpy.mock.calls.at(-1)?.[0]).toMatchObject({
 			isShowHeatMap: false,
 			showHeatMap: false,
 			colorMapSettings: { maxCount: 1, presetId: "orange-brown" },
-			mapAreaHeight: mapArea.analysisMapAreaHeight,
+			maxChipCount: null,
+			onOpenColorMapSettings: expect.any(Function),
 		});
-		expect(
-			boxCaptured.some(
-				(props) => props.sx?.height === ANALYSIS_VIEWER_INFO_AREA_HEIGHT,
-			),
-		).toBe(true);
-		const infoArea = boxCaptured.find(
-			(props) => props.sx?.height === ANALYSIS_VIEWER_INFO_AREA_HEIGHT,
+		const layout = boxCaptured.find(
+			(props) => props?.["data-testid"] === "analysis-viewer-layout",
 		);
-		expect(infoArea?.sx).toMatchObject({
+		expect(layout?.sx).toMatchObject({
+			display: "grid",
+			gridTemplateColumns: "minmax(0, 260px) minmax(0, 1fr) minmax(0, 300px)",
+			gridTemplateRows: "minmax(0, 2fr) minmax(0, 1fr)",
+		});
+		const getArea = (testId: string): BoxProps | undefined =>
+			boxCaptured.find((props) => props?.["data-testid"] === testId);
+		expect(getArea("analysis-viewer-filter-area")?.sx).toMatchObject({
+			gridColumn: 1,
+			gridRow: "1 / span 2",
+		});
+		expect(getArea("analysis-viewer-filter-panel")?.sx).toMatchObject({
+			left: 0,
+			overflowX: "hidden",
+			overflowY: "auto",
+			"& .MuiDataGrid-filterForm": {
+				display: "grid",
+				gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+				gridTemplateAreas: '"column operator" "value value" "logic delete"',
+			},
+			"& .MuiDataGrid-filterFormDeleteIcon": {
+				gridArea: "delete",
+				width: 34,
+				justifySelf: "end",
+			},
+			"& .MuiDataGrid-filterFormLogicOperatorInput": {
+				gridArea: "logic",
+				width: "100%",
+			},
+			"& .MuiDataGrid-filterFormColumnInput": {
+				gridArea: "column",
+				width: "100%",
+			},
+			"& .MuiDataGrid-filterFormOperatorInput": {
+				gridArea: "operator",
+				width: "100%",
+			},
+			"& .MuiDataGrid-filterFormValueInput": {
+				gridArea: "value",
+				width: "100%",
+			},
+			"& .MuiDataGrid-panelFooter": {
+				flexWrap: "wrap",
+			},
+		});
+		expect(getArea("analysis-viewer-defect-check-area")?.sx).toMatchObject({
+			gridColumn: 2,
+			gridRow: 1,
+		});
+		expect(getArea("analysis-viewer-inspection-info-area")?.sx).toMatchObject({
+			gridColumn: 3,
+			gridRow: 1,
 			display: "flex",
-			gap: 2,
-			pl: 1,
-			pr: 0,
-			py: 0.25,
-			alignItems: "stretch",
-		});
-		expect(React.Children.toArray(infoArea?.children)).toHaveLength(2);
-		const [colorMapSlot, inspectionInfoSlot] = React.Children.toArray(
-			infoArea?.children,
-		) as React.ReactElement<BoxProps>[];
-		expect(colorMapSlot.props.sx).toMatchObject({
-			height: "100%",
-			alignSelf: "stretch",
-			flexDirection: "column",
-			alignItems: "stretch",
-			justifyContent: "flex-start",
-			paddingTop: 0,
-			marginTop: 0,
-		});
-		expect(inspectionInfoSlot.props.sx).toMatchObject({
-			height: "100%",
-			alignSelf: "stretch",
-			flexDirection: "column",
 			alignItems: "flex-end",
-			justifyContent: "flex-start",
-			boxSizing: "border-box",
-			paddingTop: 0,
-			marginTop: 0,
+			justifyContent: "flex-end",
 		});
-		expect(inspectionInfoSlot.props.sx).toMatchObject({ flex: "1 1 0%" });
-
-		// Assert: AnalysisMenu用のPane(内側の1番目)
-		expect(AllotmentPaneMock.mock.calls[1][0]).toMatchObject({
-			minSize: useMapAreaInfoModule.ANALYSIS_VIEWER_MENU_WIDTH,
-			maxSize: useMapAreaInfoModule.ANALYSIS_VIEWER_MENU_WIDTH,
+		expect(getArea("analysis-viewer-defect-details-area")?.sx).toMatchObject({
+			gridColumn: "2 / span 2",
+			gridRow: 2,
 		});
-
-		// Assert: AnalysisMap用のPane(内側の2番目)
-		expect(AllotmentPaneMock.mock.calls[2][0]).toMatchObject({
-			maxSize: mapArea.analysisMapAreaWidth,
-			preferredSize: mapArea.analysisMapAreaWidth,
-		});
-
-		// Assert: 右側MapInfo用のPaneがないことを確認
-		expect(
-			AllotmentPaneMock.mock.calls.some(
-				([props]) => props.minSize === 200 && props.maxSize === 200,
-			),
-		).toBe(false);
-
-		const defaultSizes = AllotmentMock.mock.calls[1][0].defaultSizes as number[];
-		expect(defaultSizes).toEqual([
-			useMapAreaInfoModule.ANALYSIS_VIEWER_MENU_WIDTH,
-			mapArea.analysisMapAreaWidth,
-		]);
-		expect(defaultSizes).toHaveLength(2);
-		expect(defaultSizes.reduce((sum, size) => sum + size, 0)).toBe(
-			window.innerWidth,
-		);
-
+		expect(getArea("analysis-viewer-color-map-area")).toBeUndefined();
+		expect(getArea("analysis-viewer-defect-list")).toBeDefined();
+		expect(screen.getByTestId("analysis-defect-grid")).toBeTruthy();
+		expect(getArea("analysis-viewer-filter-area")).toBeDefined();
+		expect(getArea("analysis-viewer-defect-check-area")).toBeDefined();
+		expect(getArea("analysis-viewer-inspection-info-area")).toBeDefined();
+		expect(getArea("analysis-viewer-defect-details-area")).toBeDefined();
 		// Assert: タイトルバー用Boxのheightが正しいことを確認
-		expect(boxCaptured[2]).toMatchObject({
-			height: useMapAreaInfoModule.ANALYSIS_VIEWER_MAP_TITLEBAR_HEIGHT,
-		});
 		expect(
 			boxCaptured.find(
 				(props) =>
 					props.sx?.height ===
 					`calc(100% - ${useMapAreaInfoModule.ANALYSIS_VIEWER_MAP_TITLEBAR_HEIGHT}px)`,
 			),
-	).toBeDefined();
+		).toBeDefined();
 
 		await waitFor(() => {
 			expect(setResultName).toHaveBeenCalledWith(resultName);
 		});
 	});
 
-	test("HeatMapをONにするとColorMapが表示され、Dialog Applyで適用設定が更新される", async () => {
+	test("enableDefect=falseでは④を空欄にする", () => {
+		useResultNameSpy.mockReturnValue({
+			resultName,
+			toolData,
+			setResultName,
+		});
+		useResultJobTypeSpy.mockReturnValue({
+			...defaultResultJobType,
+			enableDefect: false,
+		});
+
+		render(<AnalysisViewer />);
+
+		expect(screen.queryByTestId("analysis-defect-grid")).toBeNull();
+		expect(screen.getByTestId("analysis-sfov-list-controller")).toBeTruthy();
+	});
+
+	test("HeatMap表示とColorMap設定Dialogの連携を維持する", async () => {
 		useResultNameSpy.mockReturnValue({
 			resultName,
 			toolData,
@@ -295,27 +368,14 @@ describe("AnalysisViewer", () => {
 		});
 		const user = userEvent.setup();
 		render(<AnalysisViewer />);
-		const getInfoSlots = (): unknown[] => {
-			const captures = (getFromGlobalRegistry("Box", namespace)?.getCaptured() ??
-				[]) as BoxProps[];
-			const infoArea = [...captures]
-				.reverse()
-				.find((props) => props.sx?.height === ANALYSIS_VIEWER_INFO_AREA_HEIGHT);
-			return React.Children.toArray(infoArea?.children).map((child) =>
-				React.isValidElement<BoxProps>(child) ? child.props.sx : undefined,
-			);
-		};
-		const slotsWhenColorMapHidden = getInfoSlots();
-		expect(slotsWhenColorMapHidden).toHaveLength(2);
 
 		const initialProps = IntegratedMapSpy.mock.calls.at(-1)?.[0];
 		act(() => initialProps?.onIsShowHeatMapChange(true));
-		expect(screen.getByText("Color Map")).toBeTruthy();
-		expect(getInfoSlots()).toEqual(slotsWhenColorMapHidden);
 		expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].showHeatMap).toBe(true);
 		act(() => initialProps?.onMaxChipCountReady(resultName, 2000));
+		expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].maxChipCount).toBe(2000);
+		act(() => IntegratedMapSpy.mock.calls.at(-1)?.[0].onOpenColorMapSettings());
 
-		await user.click(screen.getByRole("button", { name: "Color Map settings" }));
 		expect(screen.getByRole("dialog")).toBeTruthy();
 		expect(
 			(screen.getByLabelText("最大欠陥数") as HTMLInputElement).value,
@@ -330,22 +390,17 @@ describe("AnalysisViewer", () => {
 			maxCount: 2500,
 			presetId: "grayscale",
 		});
-		expect(screen.getAllByTestId("color-map-tick").map((tick) => tick.textContent)).toEqual([
-			"0",
-			"625",
-			"1,250",
-			"1,875",
-			"2,500",
-		]);
-		expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].onMaxChipCountReady).toBeTypeOf(
-			"function",
-		);
+		expect(
+			IntegratedMapSpy.mock.calls.at(-1)?.[0].onMaxChipCountReady,
+		).toBeTypeOf("function");
 		act(() =>
-			IntegratedMapSpy.mock.calls.at(-1)?.[0].onMaxChipCountReady(resultName, 3000),
+			IntegratedMapSpy.mock.calls
+				.at(-1)?.[0]
+				.onMaxChipCountReady(resultName, 3000),
 		);
-		expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].colorMapSettings.maxCount).toBe(
-			2500,
-		);
+		expect(
+			IntegratedMapSpy.mock.calls.at(-1)?.[0].colorMapSettings.maxCount,
+		).toBe(2500);
 	});
 
 	test("Result変更中はHeatMapとColorMapをOFFにする", async () => {
@@ -357,7 +412,6 @@ describe("AnalysisViewer", () => {
 		const view = render(<AnalysisViewer />);
 		const initialProps = IntegratedMapSpy.mock.calls.at(-1)?.[0];
 		act(() => initialProps?.onIsShowHeatMapChange(true));
-		expect(screen.getByText("Color Map")).toBeTruthy();
 
 		useResultNameSpy.mockReturnValue({
 			resultName: "next-result",
@@ -367,11 +421,13 @@ describe("AnalysisViewer", () => {
 		view.rerender(<AnalysisViewer />);
 
 		await waitFor(() => {
-			expect(screen.queryByText("Color Map")).toBeNull();
 			expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].showHeatMap).toBe(false);
+			expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].maxChipCount).toBeNull();
 		});
 		act(() =>
-			IntegratedMapSpy.mock.calls.at(-1)?.[0].onMaxChipCountReady(resultName, 900),
+			IntegratedMapSpy.mock.calls
+				.at(-1)?.[0]
+				.onMaxChipCountReady(resultName, 900),
 		);
 		expect(
 			IntegratedMapSpy.mock.calls.at(-1)?.[0].colorMapSettings.maxCount,
@@ -391,20 +447,11 @@ describe("AnalysisViewer", () => {
 		act(() => mapProps?.onMaxChipCountReady(resultName, 0));
 
 		expect(screen.queryByText(/橙色から茶色/)).toBeNull();
-		expect(screen.getAllByTestId("color-map-tick").map((tick) => tick.textContent)).toEqual([
-			"0",
-			"0",
-			"0",
-			"0",
-			"0",
-		]);
 		expect(
 			IntegratedMapSpy.mock.calls.at(-1)?.[0].colorMapSettings.maxCount,
 		).toBe(1);
-		const settingsButton = screen.getByRole("button", {
-			name: "Color Map settings",
-		});
-		expect((settingsButton as HTMLButtonElement).disabled).toBe(true);
+		expect(IntegratedMapSpy.mock.calls.at(-1)?.[0].maxChipCount).toBe(0);
+		act(() => IntegratedMapSpy.mock.calls.at(-1)?.[0].onOpenColorMapSettings());
 		expect(screen.queryByRole("dialog")).toBeNull();
 	});
 

@@ -11,16 +11,37 @@ export const ANALYSIS_VIEWER_MENU_WIDTH = 57;
 export const ANALYSIS_VIEWER_MAP_TITLEBAR_HEIGHT = 34;
 export const PADDING = 55;
 
-export const analysisMapAreaWidthAtom = atom((_get) => {
-	return window.innerWidth - ANALYSIS_VIEWER_MENU_WIDTH;
-});
+const measuredMapAreaSizeAtom = atom<{
+	width?: number;
+	height?: number;
+}>({});
 
-export const analysisMapAreaHeightAtom = atom((_get) => {
-  return getAnalysisViewerMapHeight(
-    window.innerHeight,
-    ANALYSIS_VIEWER_MAP_TITLEBAR_HEIGHT,
-  );
-});
+export const analysisMapAreaWidthAtom = atom(
+	(get) =>
+		get(measuredMapAreaSizeAtom).width ??
+		window.innerWidth - ANALYSIS_VIEWER_MENU_WIDTH,
+	(get, set, width: number) => {
+		set(measuredMapAreaSizeAtom, {
+			...get(measuredMapAreaSizeAtom),
+			width,
+		});
+	},
+);
+
+export const analysisMapAreaHeightAtom = atom(
+	(get) =>
+		get(measuredMapAreaSizeAtom).height ??
+		getAnalysisViewerMapHeight(
+			window.innerHeight,
+			ANALYSIS_VIEWER_MAP_TITLEBAR_HEIGHT,
+		),
+	(get, set, height: number) => {
+		set(measuredMapAreaSizeAtom, {
+			...get(measuredMapAreaSizeAtom),
+			height,
+		});
+	},
+);
 
 interface UseMapAreaInfo {
 	analysisMapAreaWidth: number;

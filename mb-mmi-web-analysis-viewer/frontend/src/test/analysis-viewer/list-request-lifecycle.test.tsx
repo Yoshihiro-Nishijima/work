@@ -1,12 +1,34 @@
-import { act, cleanup, render } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	render,
+	renderHook,
+	waitFor,
+} from "@testing-library/react";
 import { Provider, createStore } from "jotai";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-const harness = vi.hoisted(() => ({
-	gridProps: null as unknown,
-	refreshHandler: undefined as (() => void) | undefined,
-}));
+const harness = vi.hoisted(() => {
+	const selectedDefectState: { value: unknown } = { value: undefined };
+	return {
+		gridProps: null as unknown,
+		refreshHandler: undefined as (() => void) | undefined,
+		get selectedDefect() {
+			return selectedDefectState.value;
+		},
+		set selectedDefect(value: unknown) {
+			selectedDefectState.value = value;
+		},
+		setSelectedDefect: vi.fn((value: unknown) => {
+			selectedDefectState.value = value;
+		}),
+		setClickedPoint: vi.fn(),
+		setMfovnoForSEMImage: vi.fn(),
+		setSfovnoForSEMImage: vi.fn(),
+		setSelectedChipIndex: vi.fn(),
+	};
+});
 
 vi.mock("@mui/x-data-grid-pro", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("@mui/x-data-grid-pro")>();
@@ -55,35 +77,32 @@ vi.mock(
 	() => ({ DefectDataGridToolBar: () => null }),
 );
 
-vi.mock(
-	"~/features/analysis-viewer/core/hooks/useMapSelectionStatus",
-	() => ({
-		useAnalysisMapSelectionStatus: () => ({
-			setSelectedChipIndex: vi.fn(),
-		}),
+vi.mock("~/features/analysis-viewer/core/hooks/useMapSelectionStatus", () => ({
+	useAnalysisMapSelectionStatus: () => ({
+		setSelectedChipIndex: harness.setSelectedChipIndex,
 	}),
-);
+}));
 
-vi.mock(
-	"~/features/analysis-viewer/core/hooks/useMapClickedStatus",
-	() => ({
-		useAnalysisMapClickedStatus: () => ({ setClickedPoint: vi.fn() }),
+vi.mock("~/features/analysis-viewer/core/hooks/useMapClickedStatus", () => ({
+	useAnalysisMapClickedStatus: () => ({
+		setClickedPoint: harness.setClickedPoint,
 	}),
-);
+}));
 
-vi.mock(
-	"~/features/analysis-viewer/core/hooks/useSelectedDefect",
-	() => ({
-		useAnalysisSelectedDefect: () => ({
-			selectedDefect: undefined,
-			setSelectedDefect: vi.fn(),
-		}),
+vi.mock("~/features/analysis-viewer/core/hooks/useSelectedDefect", () => ({
+	useAnalysisSelectedDefect: () => ({
+		selectedDefect: harness.selectedDefect,
+		setSelectedDefect: harness.setSelectedDefect,
 	}),
-);
+}));
 
 vi.mock("~/features/analysis-viewer/map-data/hooks", () => ({
-	useAnalysisMfovnoForSEMImage: () => ({ setMfovnoForSEMImage: vi.fn() }),
-	useAnalysisSfovnoForSEMImage: () => ({ setSfovnoForSEMImage: vi.fn() }),
+	useAnalysisMfovnoForSEMImage: () => ({
+		setMfovnoForSEMImage: harness.setMfovnoForSEMImage,
+	}),
+	useAnalysisSfovnoForSEMImage: () => ({
+		setSfovnoForSEMImage: harness.setSfovnoForSEMImage,
+	}),
 }));
 
 vi.mock("~/features/analysis-viewer/map/hooks/useMapSFovs", () => ({
@@ -122,10 +141,25 @@ vi.mock("~/features/s-fov-list/api/getFov", () => ({
 	getFov: vi.fn(),
 }));
 
-import { GridLogicOperator, type GridFilterModel } from "@mui/x-data-grid-pro";
-import { DefectDataGridList } from "~/features/analysis-viewer/defect-list/components/DefectDataGridList";
-import { SFovDataGrid } from "~/features/analysis-viewer/s-fov-list/components/SFovDataGrid";
+import { type GridFilterModel, GridLogicOperator } from "@mui/x-data-grid-pro";
 import { analysisResultNameAtom } from "~/features/analysis-viewer/core/hooks/useResultName";
+import { DefectDataGridList } from "~/features/analysis-viewer/defect-list/components/DefectDataGridList";
+import {
+	analysisCategoryDefectClassAtom,
+	analysisMapChipFilterAtom,
+} from "~/features/analysis-viewer/defect-list/hooks/useDefect";
+import {
+	ANALYSIS_SFOV_DATA_GRID_COLUMNS,
+	AnalysisSFovListController,
+	SFovDataGrid,
+} from "~/features/analysis-viewer/s-fov-list/components/SFovDataGrid";
+import { useAnalysisFovFilter } from "~/features/analysis-viewer/s-fov-list/hooks/useFovFilter";
+import {
+	analysisFovListAtom,
+	analysisSelectedFovAtom,
+	useAnalysisFovList,
+	useSetAnalysisSFovList,
+} from "~/features/analysis-viewer/s-fov-list/hooks/useFovList";
 import { getDefect } from "~/features/defect-list/api/getDefect";
 import type { DefectRecord } from "~/features/defect-list/types";
 import { getFov } from "~/features/s-fov-list/api/getFov";
@@ -273,6 +307,7 @@ const resolveFov = async (request: FovRequest, response: FovResponse) => {
 beforeEach(() => {
 	harness.gridProps = null;
 	harness.refreshHandler = undefined;
+	harness.selectedDefect = undefined;
 	vi.clearAllMocks();
 });
 
@@ -342,7 +377,9 @@ describe("Analysis Viewer Defect list request lifecycle", () => {
 
 	test("D3: unmountでrequestをcancelしstateを更新しない", async () => {
 		const requests = configureRequests();
-		const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+		const consoleError = vi
+			.spyOn(console, "error")
+			.mockImplementation(() => {});
 		const { store, view } = mountDefectList();
 		view.unmount();
 		await resolveDefect(requests[0], {
@@ -509,3 +546,256 @@ const mountFovListWithStore = (store: ReturnType<typeof createStore>) => {
 		</Provider>,
 	);
 };
+
+describe("Analysis Viewer sFOV list controller", () => {
+	test("hidden controller retrieves sFOVs and applies the initial Map/SEM selection", async () => {
+		const target = makeFov(101);
+		const store = createStore();
+		store.set(analysisResultNameAtom, "tool_result");
+		vi.mocked(getFov).mockResolvedValue({
+			total: 1,
+			fovs: [target],
+		});
+
+		const { container } = render(
+			<Provider store={store}>
+				<AnalysisSFovListController />
+			</Provider>,
+		);
+
+		expect(container.firstChild).toBeNull();
+		await waitFor(() => {
+			expect(store.get(analysisFovListAtom)).toEqual([target]);
+			expect(store.get(analysisSelectedFovAtom)).toEqual(target);
+		});
+		expect(getFov).toHaveBeenCalledTimes(1);
+		expect(vi.mocked(getFov).mock.calls[0]?.[0]).toBe("tool_result");
+		expect(vi.mocked(getFov).mock.calls.at(-1)?.[1]).toContain("limit=10000");
+		expect(harness.setMfovnoForSEMImage).toHaveBeenCalledWith(target.mfovno);
+		expect(harness.setSfovnoForSEMImage).toHaveBeenCalledWith(target.sfovno);
+		expect(harness.setSelectedChipIndex).toHaveBeenCalledWith(
+			expect.objectContaining({ x: target.indexX, y: target.indexY }),
+		);
+	});
+
+	test("hidden controller preserves existing filter, sort, and pagination in the request", async () => {
+		const store = createStore();
+		store.set(analysisResultNameAtom, "tool_result");
+		const { result, unmount } = renderHook(
+			() => ({
+				list: useSetAnalysisSFovList(),
+				filter: useAnalysisFovFilter(),
+			}),
+			{
+				wrapper: ({ children }) => (
+					<Provider store={store}>{children}</Provider>
+				),
+			},
+		);
+		act(() => {
+			result.current.list.setPagination({ page: 2, pageSize: 25 });
+			result.current.list.setSort([{ field: "imageid", direction: "desc" }]);
+			result.current.filter.initFilterData(ANALYSIS_SFOV_DATA_GRID_COLUMNS);
+			result.current.filter.setGridFilterData(filterModel("imageid", 7), false);
+		});
+		unmount();
+
+		vi.mocked(getFov).mockResolvedValue({ total: 0, fovs: [] });
+		render(
+			<Provider store={store}>
+				<AnalysisSFovListController />
+			</Provider>,
+		);
+
+		await waitFor(() => expect(getFov).toHaveBeenCalledTimes(1));
+		const query = new URLSearchParams(vi.mocked(getFov).mock.calls[0]?.[1]);
+		expect(query.get("start")).toBe("50");
+		expect(query.get("limit")).toBe("25");
+		expect(JSON.parse(query.get("sort") ?? "[]")).toEqual([
+			{ field: "imageid", direction: "desc" },
+		]);
+		expect(JSON.parse(query.get("filter") ?? "{}")).toMatchObject({
+			items: [{ field: "imageid", operator: "=", value: 7 }],
+			logicOperator: "and",
+		});
+	});
+
+	test("Defect選択中は一覧取得後もsFOV初期選択を抑制する", async () => {
+		const target = makeFov(102);
+		const store = createStore();
+		store.set(analysisResultNameAtom, "tool_result");
+		harness.selectedDefect = makeDefect(1);
+		vi.mocked(getFov).mockResolvedValue({
+			total: 1,
+			fovs: [target],
+		});
+
+		render(
+			<Provider store={store}>
+				<AnalysisSFovListController />
+			</Provider>,
+		);
+
+		await waitFor(() => {
+			expect(store.get(analysisFovListAtom)).toEqual([target]);
+		});
+		expect(store.get(analysisSelectedFovAtom)).toBeUndefined();
+		expect(harness.setMfovnoForSEMImage).not.toHaveBeenCalled();
+		expect(harness.setSfovnoForSEMImage).not.toHaveBeenCalled();
+		expect(harness.setSelectedChipIndex).not.toHaveBeenCalled();
+	});
+
+	test("連続Result切替では旧取得を中断し最新の応答だけを反映する", async () => {
+		const store = createStore();
+		store.set(analysisResultNameAtom, "tool_result");
+		const requests: Array<FovRequest & { resultName: string }> = [];
+		vi.mocked(getFov).mockImplementation((resultName, _query, signal) => {
+			const request = deferred<FovResponse>();
+			requests.push({ ...request, signal, resultName });
+			return request.promise;
+		});
+
+		const view = render(
+			<Provider store={store}>
+				<AnalysisSFovListController />
+			</Provider>,
+		);
+		await waitFor(() => expect(requests).toHaveLength(1));
+		act(() => store.set(analysisResultNameAtom, "next_result"));
+		await waitFor(() => expect(requests).toHaveLength(2));
+		act(() => store.set(analysisResultNameAtom, "latest_result"));
+		await waitFor(() => expect(requests).toHaveLength(3));
+
+		expect(requests.map(({ resultName }) => resultName)).toEqual([
+			"tool_result",
+			"next_result",
+			"latest_result",
+		]);
+		expect(requests[0]?.signal.aborted).toBe(true);
+		expect(requests[1]?.signal.aborted).toBe(true);
+
+		const [firstRequest, secondRequest, latestRequest] = requests;
+		if (
+			firstRequest == null ||
+			secondRequest == null ||
+			latestRequest == null
+		) {
+			throw new Error("Expected three sFOV requests after Result changes");
+		}
+		const latestFov = makeFov(303);
+		await resolveFov(latestRequest, { total: 3, fovs: [latestFov] });
+		await resolveFov(secondRequest, { total: 2, fovs: [makeFov(202)] });
+		await resolveFov(firstRequest, { total: 1, fovs: [makeFov(101)] });
+		expect(store.get(analysisFovListAtom)).toEqual([latestFov]);
+		view.unmount();
+	});
+
+	test("Result切替時は新取得の完了前に旧一覧・選択を消す", async () => {
+		const store = createStore();
+		store.set(analysisResultNameAtom, "tool_result");
+		store.set(analysisMapChipFilterAtom, { chipX: 9, chipY: 8 });
+		store.set(analysisCategoryDefectClassAtom, 4);
+		const { result: fovListResult } = renderHook(() => useAnalysisFovList(), {
+			wrapper: ({ children }) => <Provider store={store}>{children}</Provider>,
+		});
+		const requests: Array<FovRequest & { resultName: string }> = [];
+		vi.mocked(getFov).mockImplementation((resultName, _query, signal) => {
+			const request = deferred<FovResponse>();
+			requests.push({ ...request, signal, resultName });
+			return request.promise;
+		});
+
+		const view = render(
+			<Provider store={store}>
+				<AnalysisSFovListController />
+			</Provider>,
+		);
+		await waitFor(() => expect(requests).toHaveLength(1));
+		const firstRequest = requests[0];
+		if (firstRequest == null) throw new Error("Expected initial sFOV request");
+		const oldFov = makeFov(101);
+		await resolveFov(firstRequest, { total: 1, fovs: [oldFov] });
+		await waitFor(() =>
+			expect(store.get(analysisFovListAtom)).toEqual([oldFov]),
+		);
+		await waitFor(() => {
+			expect(store.get(analysisSelectedFovAtom)).toEqual(oldFov);
+			expect(fovListResult.current.total).toBe(1);
+		});
+		const selectedChipCallsBeforeSwitch =
+			harness.setSelectedChipIndex.mock.calls.length;
+
+		harness.selectedDefect = makeDefect(3);
+		act(() => store.set(analysisResultNameAtom, "next_result"));
+		await waitFor(() => expect(requests).toHaveLength(2));
+
+		expect(harness.selectedDefect).toBeUndefined();
+		expect(harness.setSelectedDefect).toHaveBeenCalledTimes(1);
+		expect(harness.setSelectedDefect).toHaveBeenCalledWith(undefined);
+		expect(harness.setMfovnoForSEMImage).toHaveBeenNthCalledWith(2, undefined);
+		expect(harness.setSfovnoForSEMImage).toHaveBeenNthCalledWith(2, undefined);
+		expect(harness.setSelectedChipIndex).toHaveBeenLastCalledWith(
+			expect.objectContaining({ x: 0, y: 0 }),
+		);
+		expect(harness.setSelectedChipIndex).toHaveBeenCalledTimes(
+			selectedChipCallsBeforeSwitch + 1,
+		);
+		expect(harness.setClickedPoint).toHaveBeenCalledWith(undefined);
+		expect(store.get(analysisMapChipFilterAtom)).toBeNull();
+		expect(store.get(analysisCategoryDefectClassAtom)).toBeNull();
+		expect
+			.soft({
+				fovList: store.get(analysisFovListAtom),
+				selectedFov: store.get(analysisSelectedFovAtom),
+			})
+			.toEqual({ fovList: [], selectedFov: undefined });
+		expect(fovListResult.current.total).toBe(0);
+
+		const newFov = makeFov(202);
+		const secondRequest = requests[1];
+		if (secondRequest == null) throw new Error("Expected next sFOV request");
+		await resolveFov(secondRequest, { total: 1, fovs: [newFov] });
+		await waitFor(() =>
+			expect(store.get(analysisFovListAtom)).toEqual([newFov]),
+		);
+		await waitFor(() => {
+			expect(store.get(analysisSelectedFovAtom)).toEqual(newFov);
+			expect(fovListResult.current.total).toBe(1);
+		});
+		expect(harness.setMfovnoForSEMImage).toHaveBeenLastCalledWith(
+			newFov.mfovno,
+		);
+		expect(harness.setSfovnoForSEMImage).toHaveBeenLastCalledWith(
+			newFov.sfovno,
+		);
+		expect(harness.setSelectedChipIndex).toHaveBeenLastCalledWith(
+			expect.objectContaining({ x: newFov.indexX, y: newFov.indexY }),
+		);
+		view.unmount();
+	});
+
+	test("controller unmount aborts all active sFOV requests", async () => {
+		const store = createStore();
+		store.set(analysisResultNameAtom, "tool_result");
+		const requests: FovRequest[] = [];
+		vi.mocked(getFov).mockImplementation((_resultName, _query, signal) => {
+			const request = deferred<FovResponse>();
+			requests.push({ ...request, signal });
+			return request.promise;
+		});
+
+		const view = render(
+			<Provider store={store}>
+				<AnalysisSFovListController />
+			</Provider>,
+		);
+		await waitFor(() => expect(requests).toHaveLength(1));
+		view.unmount();
+
+		expect(requests.every(({ signal }) => signal.aborted)).toBe(true);
+		for (const request of requests) {
+			await resolveFov(request, { total: 0, fovs: [] });
+		}
+		expect(store.get(analysisFovListAtom)).toEqual([]);
+	});
+});

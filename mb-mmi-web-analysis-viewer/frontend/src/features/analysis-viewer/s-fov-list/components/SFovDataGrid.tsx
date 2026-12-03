@@ -7,7 +7,14 @@ import {
 	type GridSortModel,
 } from "@mui/x-data-grid-pro";
 import { Point } from "pixi.js";
-import { type MouseEvent, useEffect, useMemo, useState } from "react";
+import {
+	type MouseEvent,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 
 import {
 	ColumnAndFilterToolBar,
@@ -16,17 +23,24 @@ import {
 } from "~/components/elements";
 import { WithSortableHeaderTooltip } from "~/components/elements/DataGrid/WithSortableHeaderTooltip";
 import { SizedContainer } from "~/components/elements/SizedContainer";
-import {
-	DISABLE_VIRTULIZATION,
-	ANALYSIS_VIEWER_PATH,
-} from "~/config";
-import { toSortParam } from "~/features/job-manager-info/types/converter";
-import {
-	useAnalysisResultsRecord,
-} from "~/features/analysis-viewer/core/hooks/useResultName";
+import { ANALYSIS_VIEWER_PATH, DISABLE_VIRTULIZATION } from "~/config";
+import { useAnalysisMapClickedStatus } from "~/features/analysis-viewer/core/hooks/useMapClickedStatus";
+import { useAnalysisMapSelectionStatus } from "~/features/analysis-viewer/core/hooks/useMapSelectionStatus";
+import { useAnalysisResultsRecord } from "~/features/analysis-viewer/core/hooks/useResultName";
+import { useAnalysisResultName } from "~/features/analysis-viewer/core/hooks/useResultName";
 import { useAnalysisSelectedDefect } from "~/features/analysis-viewer/core/hooks/useSelectedDefect";
+import {
+	useSetCategoryDefectClass,
+	useSetMapChipFilter,
+} from "~/features/analysis-viewer/defect-list/hooks/useDefect";
+import {
+	useAnalysisMfovnoForSEMImage,
+	useAnalysisSfovnoForSEMImage,
+} from "~/features/analysis-viewer/map-data/hooks";
+import { toSortParam } from "~/features/job-manager-info/types/converter";
 
 import { isFilterPending } from "~/features/misc/types/pagingQueryParam";
+import type { Fov } from "~/features/s-fov-list/types/index";
 import { startsWithPath } from "~/utils/urlUtils";
 import { useAnalysisFovFilter } from "../hooks/useFovFilter";
 import {
@@ -34,7 +48,6 @@ import {
 	useAnalysisFovList,
 	useSetAnalysisSFovList,
 } from "../hooks/useFovList";
-import type { Fov } from "~/features/s-fov-list/types/index";
 
 const isAnalysisViewerURL = startsWithPath(ANALYSIS_VIEWER_PATH);
 const DEFAULT_SELECTED_FOV: Fov = {
@@ -51,7 +64,7 @@ const DEFAULT_SELECTED_FOV: Fov = {
 	defectNum: 0,
 };
 
-const columns: GridColDef[] = [
+export const ANALYSIS_SFOV_DATA_GRID_COLUMNS: GridColDef[] = [
 	{
 		field: "imageid",
 		headerName: "Image No",
@@ -69,6 +82,63 @@ const columns: GridColDef[] = [
 	{ field: "coordX", headerName: "Coord X", type: "number", width: 100 },
 	{ field: "coordY", headerName: "Coord Y", type: "number", width: 100 },
 ];
+
+export const AnalysisSFovListController = (): null => {
+	const { setFetchedFovList, resetResultFovState } = useSetAnalysisSFovList();
+	const { filter, initFilterData } = useAnalysisFovFilter();
+	const { hasSelectedSFov, initSelectedSFov } =
+		useAnalysisDefaultSelectedSFov();
+	const { resultName } = useAnalysisResultName();
+	const { setSelectedDefect } = useAnalysisSelectedDefect();
+	const { setMfovnoForSEMImage } = useAnalysisMfovnoForSEMImage();
+	const { setSfovnoForSEMImage } = useAnalysisSfovnoForSEMImage();
+	const { setSelectedChipIndex } = useAnalysisMapSelectionStatus();
+	const { setClickedPoint } = useAnalysisMapClickedStatus();
+	const setMapChipFilter = useSetMapChipFilter();
+	const setCategoryDefectClass = useSetCategoryDefectClass();
+	const previousResultNameRef = useRef(resultName);
+
+	const resetResultState = useCallback(() => {
+		resetResultFovState();
+		setSelectedDefect(undefined);
+		setMapChipFilter(null);
+		setCategoryDefectClass(null);
+		setMfovnoForSEMImage(undefined);
+		setSfovnoForSEMImage(undefined);
+		setSelectedChipIndex(new Point(0, 0));
+		setClickedPoint(undefined);
+	}, [
+		resetResultFovState,
+		setSelectedDefect,
+		setMapChipFilter,
+		setCategoryDefectClass,
+		setMfovnoForSEMImage,
+		setSfovnoForSEMImage,
+		setSelectedChipIndex,
+		setClickedPoint,
+	]);
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Controllerのmount時にフィルター列を1回だけ初期化するため
+	useEffect(() => {
+		if (filter == null) return;
+		initFilterData(ANALYSIS_SFOV_DATA_GRID_COLUMNS);
+	}, []);
+
+	useEffect(() => {
+		if (previousResultNameRef.current !== resultName) {
+			previousResultNameRef.current = resultName;
+			resetResultState();
+		}
+		return setFetchedFovList();
+	}, [resultName, resetResultState, setFetchedFovList]);
+
+	useEffect(() => {
+		if (hasSelectedSFov) return;
+		initSelectedSFov(isAnalysisViewerURL ? DEFAULT_SELECTED_FOV : undefined);
+	}, [hasSelectedSFov, initSelectedSFov]);
+
+	return null;
+};
 
 interface SFovDataGridProps {
 	height?: string;
@@ -95,7 +165,8 @@ export const SFovDataGrid = ({
 		setSelectedFovImageId,
 		setFetchedFovList,
 	} = useSetAnalysisSFovList();
-	const { hasSelectedSFov, initSelectedSFov } = useAnalysisDefaultSelectedSFov();
+	const { hasSelectedSFov, initSelectedSFov } =
+		useAnalysisDefaultSelectedSFov();
 
 	const { initFilterData, setGridFilterData, filter, filterManagement } =
 		useAnalysisFovFilter();
@@ -105,7 +176,7 @@ export const SFovDataGrid = ({
 	);
 	const { refreshResultsRecord } = useAnalysisResultsRecord();
 	const tooltipColumns = useMemo(() => {
-		return WithSortableHeaderTooltip(columns);
+		return WithSortableHeaderTooltip(ANALYSIS_SFOV_DATA_GRID_COLUMNS);
 	}, []);
 
 	const [ready, isReady] = useState(false);
@@ -116,7 +187,7 @@ export const SFovDataGrid = ({
 	// biome-ignore lint/correctness/useExhaustiveDependencies: 初回(タブ切替後）のみ行う
 	useEffect(() => {
 		if (filter == null) return;
-		initFilterData(columns);
+		initFilterData(ANALYSIS_SFOV_DATA_GRID_COLUMNS);
 	}, []);
 
 	useEffect(() => {

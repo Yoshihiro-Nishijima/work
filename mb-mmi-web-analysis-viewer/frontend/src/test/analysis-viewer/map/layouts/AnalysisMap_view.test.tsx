@@ -1,40 +1,46 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Point } from "pixi.js";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { MAGNIFICATION_SLIDER_HEIGHT } from "~/components/elements/MagnificationSlider";
-import * as defectClassCountsApi from "~/features/defect-list/api/getDefectClassCounts";
-import type { DefectRecord } from "~/features/defect-list/types";
-import { formatClassName } from "~/features/defect-list/utils/defectFormatters";
+import * as useAnalysisResultName from "~/features/analysis-viewer/core/hooks/useResultName";
+import * as useAnalysisResultJobType from "~/features/analysis-viewer/core/hooks/useResultsJobType";
+import * as useAnalysisSelectedDefect from "~/features/analysis-viewer/core/hooks/useSelectedDefect";
+import * as useDefectHook from "~/features/analysis-viewer/defect-list/hooks/useDefect";
+import * as AnalysisMapViewport from "~/features/analysis-viewer/map/components/AnalysisMapViewport";
 import * as BorderToggle from "~/features/analysis-viewer/map/components/BorderToggle";
 import * as Defect from "~/features/analysis-viewer/map/components/Defect";
 import * as DefectEmphasis from "~/features/analysis-viewer/map/components/DefectEmphasis";
 import * as DrawMFovHex from "~/features/analysis-viewer/map/components/DrawMFovHex";
-import * as chipHeatMapCountsHook from "~/features/analysis-viewer/map/hooks/useChipHeatMapCounts";
 import * as InspectionArea from "~/features/analysis-viewer/map/components/InspectionArea";
-import * as AnalysisMapViewport from "~/features/analysis-viewer/map/components/AnalysisMapViewport";
 import * as MapNotification from "~/features/analysis-viewer/map/components/MapNotification";
 import * as MapScale from "~/features/analysis-viewer/map/components/MapScale";
 import * as MapSlider from "~/features/analysis-viewer/map/components/MapSlider";
 import * as MapViewToggle from "~/features/analysis-viewer/map/components/MapViewToggle";
-import * as autoSelectHook from "~/features/analysis-viewer/map/hooks/useAutoSelectHighestAbnormalityDefect";
 import * as Pin from "~/features/analysis-viewer/map/components/Pin";
 import * as PositionButton from "~/features/analysis-viewer/map/components/PositionButton";
 import * as SFov from "~/features/analysis-viewer/map/components/SFov";
 import * as SelectedChip from "~/features/analysis-viewer/map/components/SelectedChip";
 import * as WaferMap from "~/features/analysis-viewer/map/components/WaferMap";
+import * as autoSelectHook from "~/features/analysis-viewer/map/hooks/useAutoSelectHighestAbnormalityDefect";
+import * as chipHeatMapCountsHook from "~/features/analysis-viewer/map/hooks/useChipHeatMapCounts";
 import * as useAnalysisDisplayedDefect from "~/features/analysis-viewer/map/hooks/useDisplayedDefect";
 import * as useAnalysisMapAreaInfo from "~/features/analysis-viewer/map/hooks/useMapAreaInfo";
 import * as useAnalysisMapInfo from "~/features/analysis-viewer/map/hooks/useMapInfo";
-import * as useDefectHook from "~/features/analysis-viewer/defect-list/hooks/useDefect";
 import {
-	AnalysisMap as IntegratedMapComponent,
 	type AnalysisMapProps,
+	AnalysisMap as IntegratedMapComponent,
 } from "~/features/analysis-viewer/map/layouts/AnalysisMap";
-import * as useAnalysisResultName from "~/features/analysis-viewer/core/hooks/useResultName";
-import * as useAnalysisResultJobType from "~/features/analysis-viewer/core/hooks/useResultsJobType";
-import * as useAnalysisSelectedDefect from "~/features/analysis-viewer/core/hooks/useSelectedDefect";
 import * as useAnalysisFovList from "~/features/analysis-viewer/s-fov-list/hooks/useFovList";
+import * as defectClassCountsApi from "~/features/defect-list/api/getDefectClassCounts";
+import type { DefectRecord } from "~/features/defect-list/types";
+import { formatClassName } from "~/features/defect-list/utils/defectFormatters";
 import type { Fov } from "~/features/s-fov-list/types";
 
 let lastPopperStyle: React.CSSProperties | undefined;
@@ -71,13 +77,12 @@ MapScaleSpy.mockReturnValue(<div>MapScale</div>);
 const MapSliderSpy = vi.spyOn(MapSlider, "MapSlider");
 MapSliderSpy.mockReturnValue(<div>MapSlider</div>);
 
-let lastMapViewToggleProps: Record<string, unknown> | undefined;
 let lastStageProps: Record<string, unknown> | undefined;
 const MapViewToggleSpy = vi.spyOn(MapViewToggle, "MapViewToggle");
 MapViewToggleSpy.mockImplementation((props) => {
-	lastMapViewToggleProps = props as unknown as Record<string, unknown>;
 	return (
 		<button
+			type="button"
 			aria-label={props.title}
 			onClick={(event) => props.handleChangeToggleEvent(event, props.value)}
 		>
@@ -179,11 +184,23 @@ const useDisplayedDefectSpy = vi.spyOn(
 	useAnalysisDisplayedDefect,
 	"useAnalysisDisplayedDefect",
 );
-const useResultJobTypeSpy = vi.spyOn(useAnalysisResultJobType, "useAnalysisResultJobType");
+const useResultJobTypeSpy = vi.spyOn(
+	useAnalysisResultJobType,
+	"useAnalysisResultJobType",
+);
 const useFovListSpy = vi.spyOn(useAnalysisFovList, "useAnalysisFovList");
-const useSelectedDefectSpy = vi.spyOn(useAnalysisSelectedDefect, "useAnalysisSelectedDefect");
-const useResultNameSpy = vi.spyOn(useAnalysisResultName, "useAnalysisResultName");
-const useMapAreaInfoSpy = vi.spyOn(useAnalysisMapAreaInfo, "useAnalysisMapAreaInfo");
+const useSelectedDefectSpy = vi.spyOn(
+	useAnalysisSelectedDefect,
+	"useAnalysisSelectedDefect",
+);
+const useResultNameSpy = vi.spyOn(
+	useAnalysisResultName,
+	"useAnalysisResultName",
+);
+const useMapAreaInfoSpy = vi.spyOn(
+	useAnalysisMapAreaInfo,
+	"useAnalysisMapAreaInfo",
+);
 const useChipHeatMapCountsSpy = vi.spyOn(
 	chipHeatMapCountsHook,
 	"useAnalysisChipHeatMapCounts",
@@ -192,10 +209,7 @@ const useAutoSelectHighestAbnormalityDefectSpy = vi.spyOn(
 	autoSelectHook,
 	"useAnalysisAutoSelectHighestAbnormalityDefect",
 );
-const useSetMapChipFilterSpy = vi.spyOn(
-	useDefectHook,
-	"useSetMapChipFilter",
-);
+const useSetMapChipFilterSpy = vi.spyOn(useDefectHook, "useSetMapChipFilter");
 const useSetCategoryDefectClassSpy = vi.spyOn(
 	useDefectHook,
 	"useSetCategoryDefectClass",
@@ -207,18 +221,12 @@ const defaultAnalysisMapProps: AnalysisMapProps = {
 	onIsShowHeatMapChange: vi.fn(),
 	onMaxChipCountReady: vi.fn(),
 	colorMapSettings: { maxCount: 1, presetId: "orange-brown" },
-	mapAreaHeight: 800,
+	maxChipCount: null,
+	onOpenColorMapSettings: vi.fn(),
 };
 
-let analysisMapAreaHeightForTest = 800;
-const AnalysisMap = (
-	props: Partial<AnalysisMapProps> = {},
-): JSX.Element => (
-	<IntegratedMapComponent
-		{...defaultAnalysisMapProps}
-		mapAreaHeight={analysisMapAreaHeightForTest}
-		{...props}
-	/>
+const AnalysisMap = (props: Partial<AnalysisMapProps> = {}): JSX.Element => (
+	<IntegratedMapComponent {...defaultAnalysisMapProps} {...props} />
 );
 
 const createIntegratedMap = (
@@ -290,7 +298,6 @@ const setupHooks = (overrides?: {
 	const selectedDefect = overrides?.selectedDefect ?? defaultSelectedDefect;
 	const analysisMapAreaWidth = overrides?.analysisMapAreaWidth ?? 200;
 	const analysisMapAreaHeight = overrides?.analysisMapAreaHeight ?? 300;
-	analysisMapAreaHeightForTest = analysisMapAreaHeight;
 	const resultName = overrides?.resultName ?? "";
 	const setIsDisplayedDefect = vi.fn();
 	const setCategoryDefectClass = vi.fn();
@@ -344,7 +351,6 @@ const setupHooks = (overrides?: {
 		analysisMapAreaWidth,
 		analysisMapAreaHeight,
 	});
-	lastMapViewToggleProps = undefined;
 	lastStageProps = undefined;
 
 	return {
@@ -403,6 +409,7 @@ describe("AnalysisMap Render確認", () => {
 		expect(PinSpy).toHaveBeenCalled();
 		expect(MapScaleSpy).toHaveBeenCalled();
 		expect(MapSliderSpy).toHaveBeenCalled();
+		expect(screen.queryByTestId("analysis-viewer-map-color-map")).toBeNull();
 		expect(screen.queryByText("SFovViewOpenModal")).toBeNull();
 		expect(BorderToggleSpy).toHaveBeenCalled();
 		expect(MapNotificationSpy).toHaveBeenCalled();
@@ -415,8 +422,8 @@ describe("AnalysisMap Render確認", () => {
 			),
 		).toBe(true);
 
-		const expectedBottom = `${MapSlider.SCALE_SLIDER_BOTTOM_HEIGHT + MAGNIFICATION_SLIDER_HEIGHT + 10}px`;
-		const expectedRight = `${MapSlider.SCALE_SLIDER_RIGHT_WIDTH}px`;
+		const expectedBottom = `${MapSlider.MAP_POSITION_BUTTON_BOTTOM}px`;
+		const expectedRight = `${MapSlider.MAP_CONTROL_RIGHT_INSET}px`;
 		const positionButtonProps = PositionButtonSpy.mock.calls[0]?.[0];
 		expect(positionButtonProps).toMatchObject({
 			bottom: expectedBottom,
@@ -427,10 +434,50 @@ describe("AnalysisMap Render確認", () => {
 		expect(screen.queryByTestId("ImageIcon")).toBeNull();
 	});
 
+	test("ColorMap is positioned inside the map above the slider and passes map pointer events through", () => {
+		const onOpenColorMapSettings = vi.fn();
+		setupHooks();
+		renderIntegratedMap({
+			showHeatMap: true,
+			maxChipCount: 100,
+			onOpenColorMapSettings,
+		});
+
+		const colorMapOverlay = screen.getByTestId("analysis-viewer-map-color-map");
+		expect(colorMapOverlay.style.position).toBe("absolute");
+		expect(colorMapOverlay.style.top).toBe(`${MapSlider.MAP_COLOR_MAP_TOP}px`);
+		expect(colorMapOverlay.style.right).toBe(
+			`${MapSlider.MAP_COLOR_MAP_RIGHT}px`,
+		);
+		expect(colorMapOverlay.style.left).toBe("");
+		expect(colorMapOverlay.style.bottom).toBe(
+			`${MapSlider.MAP_COLOR_MAP_BOTTOM}px`,
+		);
+		expect(colorMapOverlay.style.maxHeight).toBe(
+			`${MapSlider.MAP_COLOR_MAP_MAX_HEIGHT}px`,
+		);
+		expect(colorMapOverlay.style.width).toBe(
+			`${MapSlider.MAP_COLOR_MAP_WIDTH}px`,
+		);
+		expect(colorMapOverlay.style.maxWidth).toBe("calc(100% - 16px)");
+		expect(colorMapOverlay.style.pointerEvents).toBe("none");
+		expect(colorMapOverlay.style.overflow).toBe("hidden");
+		expect(screen.getByText("Color Map")).toBeTruthy();
+
+		const settingsButton = screen.getByRole("button", {
+			name: "Color Map settings",
+		});
+		expect(settingsButton.closest("span")?.style.pointerEvents).toBe("auto");
+		fireEvent.click(settingsButton);
+		expect(onOpenColorMapSettings).toHaveBeenCalledOnce();
+	});
+
 	test("mFOVクリックはfilterを更新し、同じ検索callbackを共有する", () => {
 		const setMapChipFilter = vi.fn();
 		useSetMapChipFilterSpy.mockReturnValue(setMapChipFilter);
-		const { selectHighestAbnormalityDefect } = setupHooks({ enableDefect: false });
+		const { selectHighestAbnormalityDefect } = setupHooks({
+			enableDefect: false,
+		});
 		render(<AnalysisMap />);
 
 		const drawProps = DrawMFovHexSpy.mock.calls[0]?.[0];
@@ -459,7 +506,7 @@ describe("AnalysisMap Render確認", () => {
 						pending.push({ resolve, reject });
 					}),
 			);
-		const { selectHighestAbnormalityDefect, setCategoryDefectClass } = setupHooks({
+		const { selectHighestAbnormalityDefect } = setupHooks({
 			resultName: "result-name",
 		});
 		render(<AnalysisMap />);
@@ -470,10 +517,7 @@ describe("AnalysisMap Render確認", () => {
 		expect(viewportProps?.onChipHover).toBe(drawProps?.onHoverRegionChange);
 		expect(viewportProps?.onChipHover).toBe(sfovProps?.onHoverRegionChange);
 		act(() => {
-			viewportProps?.onChipHover?.(
-				{ chipX: 2, chipY: 3 },
-				{ x: 120, y: 240 },
-			);
+			viewportProps?.onChipHover?.({ chipX: 2, chipY: 3 }, { x: 120, y: 240 });
 		});
 		expect(screen.queryByTestId("hover-popper")).toBeNull();
 		expect(screen.queryByText("取得中")).toBeNull();
@@ -488,18 +532,12 @@ describe("AnalysisMap Render確認", () => {
 		expect(lastPopperStyle?.pointerEvents).toBe("none");
 		expect(screen.queryByText(`${formatClassName(1)} 0`)).toBeNull();
 		act(() => {
-			viewportProps?.onChipHover?.(
-				{ chipX: 2, chipY: 3 },
-				{ x: 125, y: 245 },
-			);
+			viewportProps?.onChipHover?.({ chipX: 2, chipY: 3 }, { x: 125, y: 245 });
 		});
 		expect(getCountsSpy).toHaveBeenCalledTimes(1);
 
 		act(() => {
-			viewportProps?.onChipHover?.(
-				{ chipX: 5, chipY: 6 },
-				{ x: 180, y: 280 },
-			);
+			viewportProps?.onChipHover?.({ chipX: 5, chipY: 6 }, { x: 180, y: 280 });
 		});
 		expect(screen.queryByTestId("hover-popper")).toBeNull();
 		expect(screen.queryByText("取得中")).toBeNull();
@@ -508,10 +546,7 @@ describe("AnalysisMap Render確認", () => {
 		expect(screen.queryByText("該当カテゴリなし")).toBeNull();
 
 		act(() => {
-			viewportProps?.onChipHover?.(
-				{ chipX: 7, chipY: 8 },
-				{ x: 200, y: 300 },
-			);
+			viewportProps?.onChipHover?.({ chipX: 7, chipY: 8 }, { x: 200, y: 300 });
 		});
 		expect(screen.queryByTestId("hover-popper")).toBeNull();
 		expect(screen.queryByText("取得中")).toBeNull();
@@ -529,7 +564,7 @@ describe("AnalysisMap Render確認", () => {
 			.mockResolvedValue([{ defectClass: 4, count: 3 }]);
 		const { selectHighestAbnormalityDefect, setCategoryDefectClass } =
 			setupHooks({
-			resultName: "result-name",
+				resultName: "result-name",
 			});
 		const pendingAutoSelect = new Promise<void>(() => {});
 		selectHighestAbnormalityDefect
@@ -566,8 +601,14 @@ describe("AnalysisMap Render確認", () => {
 		await user.click(screen.getByRole("button", { name: "CAT4 3" }));
 
 		expect(setCategoryDefectClass).toHaveBeenCalledWith(4);
-		expect(selectHighestAbnormalityDefect).toHaveBeenNthCalledWith(2, region, 4);
-		await waitFor(() => expect(screen.queryByTestId("hover-popper")).toBeNull());
+		expect(selectHighestAbnormalityDefect).toHaveBeenNthCalledWith(
+			2,
+			region,
+			4,
+		);
+		await waitFor(() =>
+			expect(screen.queryByTestId("hover-popper")).toBeNull(),
+		);
 		getCountsSpy.mockRestore();
 	});
 
@@ -575,7 +616,7 @@ describe("AnalysisMap Render確認", () => {
 		const getCountsSpy = vi
 			.spyOn(defectClassCountsApi, "getDefectClassCounts")
 			.mockResolvedValue([]);
-		const { setCategoryDefectClass } = setupHooks({
+		setupHooks({
 			resultName: "result-name",
 		});
 		render(<AnalysisMap />);
@@ -680,7 +721,9 @@ describe("AnalysisMap Render確認", () => {
 	});
 
 	test("Result変更時にカテゴリ条件を解除する", () => {
-		const { setCategoryDefectClass } = setupHooks({ resultName: "result-name" });
+		const { setCategoryDefectClass } = setupHooks({
+			resultName: "result-name",
+		});
 		const { rerender } = render(<AnalysisMap />);
 
 		useResultNameSpy.mockReturnValue({
@@ -730,11 +773,9 @@ describe("AnalysisMap Render確認", () => {
 		expect(getComputedStyle(toolbar).right).toBe("1%");
 		expect(getComputedStyle(toolbar).display).toBe("flex");
 		expect(getComputedStyle(toolbar).gap).toBe("2px");
-		expect(Array.from(toolbar.children).map((child) => child.textContent)).toEqual([
-			"MapViewToggle",
-			"BorderToggle",
-			"MapViewToggle",
-		]);
+		expect(
+			Array.from(toolbar.children).map((child) => child.textContent),
+		).toEqual(["MapViewToggle", "BorderToggle", "MapViewToggle"]);
 		expect(BorderToggleSpy).toHaveBeenLastCalledWith({ inToolbar: true }, {});
 	});
 
@@ -807,9 +848,9 @@ describe("AnalysisMap Render確認", () => {
 		expect(WaferMapSpy.mock.calls.slice(-1)[0]?.[0].heatMapCountMap).toBe(
 			counts,
 		);
-		expect(
-			WaferMapSpy.mock.calls.slice(-1)[0]?.[0].colorMapSettings,
-		).toEqual(appliedSettings);
+		expect(WaferMapSpy.mock.calls.slice(-1)[0]?.[0].colorMapSettings).toEqual(
+			appliedSettings,
+		);
 		expect(DefectSpy.mock.calls.slice(-1)[0]?.[0].suppressGlyphs).toBe(true);
 
 		const selectedToggle = getMapViewToggleProps("Show HeatMap");

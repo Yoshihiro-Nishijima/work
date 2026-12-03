@@ -3,16 +3,15 @@ import { Box } from "@mui/system";
 import { useAnalysisIdw } from "~/features/analysis-viewer/map-data/hooks";
 import { useAnalysisMapAreaInfo } from "../hooks/useMapAreaInfo";
 import { useAnalysisMapInfo } from "../hooks/useMapInfo";
-import { SCALE_SLIDER_BOTTOM_HEIGHT } from "./MapSlider";
+import { MAP_SCALE_RIGHT, MAP_SLIDER_BOTTOM_HEIGHT } from "./MapSlider";
 
 /** スケールの単位をmm表示する範囲の倍率 */
 const DISP_MILLI_MAGNIFICATION = 51;
 /** mm→µmに変換する際の係数 */
 const ONE_TENTH_MICRO_COEFFICOENT = 1000;
 
-/** SFovView画面表示中以外とSFovView画面表示中で表示位置を調整 */
-const bottom = `${SCALE_SLIDER_BOTTOM_HEIGHT}px`;
-const right = "100px";
+const bottom = `${MAP_SLIDER_BOTTOM_HEIGHT}px`;
+const right = `${MAP_SCALE_RIGHT}px`;
 
 /**
  * Map Scale表示

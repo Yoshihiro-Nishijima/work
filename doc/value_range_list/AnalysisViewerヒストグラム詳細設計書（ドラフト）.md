@@ -132,9 +132,34 @@ Analysis Viewer
   表示する。構成比はビン合計に対するカテゴリ件数の割合とし、0件カテゴリはTooltipへ
   表示しない。表示形式・丸めはモック版に合わせ、正の構成比が0.1%未満なら`<0.1%`、
   それ以外は小数第1位まで表示する
+- 数値項目の単位は選択項目に応じて表示する。`Size X`（`width`）と`Size Y`（`height`）
+  は`nm`、`Area`（`area`）は`px²`を使用し、`Abnormality`（`abnormality`）、
+  `Gray`（`gray`）、`Gray Diff`（`grayDiff`）は単位を付けない。未確認の項目に単位を
+  推測で追加しない
+- 単位はSliderのLower／Upper、Tooltipのビン範囲、および詳細ダイアログ内の数値範囲に
+  付ける。数値の桁数・丸めは既存表示方式を維持し、単位を持つ場合は各値に単位を付ける
+  （例：`Lower 28 px² to Upper 1538 px²`）
+- HistogramのX軸は引き続き非表示とし、単位表示を理由に軸線・目盛り・ラベルを追加しない。
+  件数、value(s)、構成比には値項目の単位を付けない
+- 単位は表示上のメタデータであり、`NumericRange`、Slider条件、Histogram Queryの値を
+  変換しない。項目変更時は新しい項目の単位へ即時に切り替える
 - `numericValueCount === 0`のEmpty時は`No matching values.`相当の既存Frontend表記を
   表示し、Histogram、値件数、RangeSliderは表示しない
 - Loading／Error／未設定状態の文言は既存Frontendの表記規則に従う
+
+| 表示項目 | `DefectHistogramField` | 値の単位 |
+|---|---|---|
+| Abnormality | `abnormality` | なし |
+| Size X | `width` | `nm` |
+| Size Y | `height` | `nm` |
+| Gray | `gray` | なし |
+| Gray Diff | `grayDiff` | なし |
+| Area | `area` | `px²` |
+
+Analysis Viewer版Histogramの選択項目は上記6項目とする。既存IntegratedViewerの
+`DefectHistogramField` Registryには`coordX`／`coordY`、`chipX`／`chipY`などの数値項目も
+存在するが、Analysis Viewer版の本機能では選択対象に含めない。これらの単位は本設計で
+定義せず、将来選択対象へ追加する場合に正本仕様を確認する。
 
 責務外：
 
@@ -151,6 +176,7 @@ Analysis Viewer
 データ取得境界は持たない。
 
 - ビン範囲、カテゴリ別件数、ビン内構成比、ビン合計を確認できる
+- ビン範囲の数値には対象項目の単位を付ける。カテゴリ件数、構成比、ビン合計には付けない
 - 対象行の`DefectHistogramResult`を再利用し、ダイアログを開くことによるHistogram Query、
   Snapshot API、Provider呼び出しを行わない
 - Lower／Upper編集値は対象行の`selectedRange`へ通知し、通常行Sliderと双方向同期する
@@ -164,7 +190,7 @@ Analysis Viewer
 責務：
 
 - 下限・上限の入力
-- Lower／Upper数値表示（既存Frontendの表示方式を維持）
+- Lower／Upper数値表示（既存Frontendの表示方式を維持し、対象項目に単位がある場合は各値に付ける）
 - 下限・上限の交差防止
 - UI操作イベントの通知
 
@@ -1888,10 +1914,13 @@ type ValueRangeFilterItemProps = {
   onRangeChange: (range: NumericRange) => void;
 };
 
+type HistogramValueUnit = "nm" | "px²" | null;
+
 type DefectHistogramItemProps = {
   result: DefectHistogramResult | null;
   status: ValueRangeFilterItemStatus;
   error: string | null;
+  valueUnit: HistogramValueUnit;
   dataRange: NumericRange | null;
   selectedRange: NumericRange | null;
   onRangeChange: (range: NumericRange) => void;
@@ -1901,6 +1930,7 @@ type HistogramDetailDialogProps = {
   result: DefectHistogramResult | null;
   status: ValueRangeFilterItemStatus;
   error: string | null;
+  valueUnit: HistogramValueUnit;
   dataRange: NumericRange | null;
   selectedRange: NumericRange | null;
   onRangeChange: (range: NumericRange) => void;
@@ -1908,6 +1938,7 @@ type HistogramDetailDialogProps = {
 };
 
 type RangeSliderProps = {
+  valueUnit: HistogramValueUnit;
   dataRange: NumericRange | null;
   selectedRange: NumericRange | null;
   disabled: boolean;
@@ -1919,9 +1950,13 @@ type RangeSliderProps = {
 各行へ`ValueRangeFilterItemProps`を渡す。`ValueRangeFilterItem`は表示構成とイベント
 通知に限定し、条件連鎖や再集計対象を判断しない。
 
+`ValueRangeFilterItem`は選択中の`field`から表示単位を解決し、Histogram、詳細ダイアログ、
+RangeSliderへ`valueUnit`として渡す。単位対応はUI表示層に閉じ、Domain条件型やProvider
+Queryへ含めない。未設定行では`valueUnit: null`とする。
+
 `DefectHistogramItem`は`result`と`status`を受け取り、`loading`、`empty`、`error`を
 描画状態へ変換する。詳細アイコンとダイアログも行から渡された同一の`result`、`status`、
-`dataRange`、`selectedRange`を使用し、`onRangeChange`で行のRange更新を通知する。
+`valueUnit`、`dataRange`、`selectedRange`を使用し、`onRangeChange`で行のRange更新を通知する。
 詳細表示のためのQueryやProvider呼び出しを持たない。`RangeSlider`は`dataRange`、
 `selectedRange`、`disabled`だけを扱い、`sliderCondition`や後続行の条件はPropsに持たない。
 
@@ -2179,6 +2214,9 @@ Backend APIを先行して単独検証できるようにし、FrontendはProvide
 - Emptyでは`No matching values.`相当だけが表示され、Histogram・件数・RangeSliderは表示されない
 - 凡例がHistogram下部だけに表示され、上部標準凡例が表示されない
 - Tooltipにビン範囲、正数カテゴリの件数・構成比、ビン合計が表示され、0件カテゴリは表示されない
+- `Size X`／`Size Y`は`nm`、`Area`は`px²`がLower／Upper、Tooltipのビン範囲、詳細ダイアログの
+  数値範囲へ表示される。`Abnormality`、`Gray`、`Gray Diff`には単位を付けない
+- 項目変更で表示単位が切り替わり、単位表示による数値変換やQuery条件の変更がない
 - Lower／Upper数値表示が既存方式のまま維持される
 - `dataMin === dataMax`の場合に実データ値が維持され、Slider内部の仮想上限が表示値・Range・Queryへ漏れない
 - 見出しが`Value Range Filter`で、暫定HostのResultName付きタイトルが表示されない

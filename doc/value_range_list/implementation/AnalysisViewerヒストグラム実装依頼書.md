@@ -209,6 +209,10 @@ POST /api/analysis-viewer/histogram-snapshots/{snapshotId}/histogram
 - Tooltipはビン範囲・ビン合計の後に、0件ではないカテゴリの件数・構成比を表示する。
   構成比はカテゴリ件数÷ビン合計×100とし、0.1%未満は`<0.1%`、それ以外は小数第1位まで表示する
 - Lower／Upper数値表示は既存Frontendの方式を維持する
+- `Size X`／`Size Y`は`nm`、`Area`は`px²`をLower／Upper、Tooltipのビン範囲、詳細ダイアログの
+  数値範囲へ表示する。`Abnormality`、`Gray`、`Gray Diff`には単位を付けない
+- 項目変更時に単位表示が切り替わること。表示単位による数値変換やQuery条件変更を行わないこと
+- 座標など現行の選択対象外の数値フィールドへ、根拠のない単位を追加しない
 - `dataMin === dataMax`（Model上で`dataRange.lower === dataRange.upper`）でも実データ値を保持し、
   Slider内部の仮想上限をModelやQueryへ漏らさない
 - 軸タイトルは追加しない。X軸の線・目盛り・ラベルは隠し、Y軸の件数目盛りを表示する

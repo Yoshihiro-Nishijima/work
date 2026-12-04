@@ -33,6 +33,9 @@
 - カテゴリ凡例はHistogram下部だけに表示し、Chart標準の上部凡例を非表示
 - Tooltipはビン範囲・ビン合計の後に、0件ではないカテゴリの件数と構成比を表示する。
   構成比はカテゴリ件数÷ビン合計×100とし、0.1%未満は`<0.1%`、それ以外は小数第1位まで表示
+- 選択項目に応じ、Size X／Size Yは`nm`、Areaは`px²`を表示し、Abnormality／Gray／Gray Diffは
+  単位を付けない。Lower／Upper、Tooltipのビン範囲、詳細ダイアログの数値範囲へ単位を付ける
+- 項目変更時に単位を切り替え、単位表示は値の変換やQuery条件の変更を行わない
 - X軸の軸線・目盛り・ラベルは非表示。値範囲はLower／Upper、Slider、Tooltipで確認
 - Loading／Empty／Error表示
 
@@ -48,6 +51,8 @@
 
 - `dataRange`と`selectedRange`の表示
 - Lower／Upper数値表示は既存Frontendの方式を維持
+- 数値項目の単位をLower／Upper、Tooltipのビン範囲、詳細ダイアログの範囲表示で確認する。
+  単位なし項目、項目変更時の単位切替、Query値が変換されないことも確認する
 - `dataMin === dataMax`（Model上で`dataRange.lower === dataRange.upper`）の場合、
   実データ値を維持しSlider内部に限り仮想上限を利用
 - 入力イベント通知

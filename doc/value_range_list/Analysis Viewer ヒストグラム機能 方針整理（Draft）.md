@@ -511,9 +511,16 @@ IntegratedViewer版とモック版では、UI基盤や使用するコンポー�
 - Tooltipはビン範囲、カテゴリ別件数、構成比、ビン合計を表示する
 - Tooltipでは0件カテゴリを表示しない
 - `min === max`では、実データ値を維持し、Slider内部だけ仮想上限を使用する
-- 単位を持つ項目のLower／Upper、Histogram値範囲、Tooltip値には、項目に応じた単位を付与する。
-  `Size X`／`Size Y`は`nm`、`Area`は`px²`とする。`Abnormality`、`Gray`、`Gray Diff`には
-  物理単位を付与しない
+- 単位が確認できた項目は、`Size X`／`Size Y`に`nm`、`Area`に`px²`を表示する
+- `Abnormality`、`Gray`、`Gray Diff`には単位を付けない。未確認項目に単位を推測で追加しない
+- 単位はSliderのLower／Upper、Histogram Tooltipのビン範囲、詳細ダイアログの数値範囲に付ける。
+  数値の桁数・丸めと既存のLower／Upper表示方式は維持し、単位がある場合は各値に付ける
+- 単位は表示上の情報であり、内部の数値、Range条件、Histogram Queryの値を変換しない。
+  項目変更時は対応する単位へ切り替える
+- X軸は非表示のままとし、単位表示を理由に軸線・目盛り・ラベルを追加しない。
+  件数、value(s)、構成比には値項目の単位を付けない
+- 現行のAnalysis Viewer選択対象は初期6項目に限定する。既存IntegratedViewerに存在する
+  座標などの数値項目は選択対象に含めず、将来追加時に単位の正本仕様を確認する
 
 行追加・未設定行・Loading・Error・Empty時の具体的なレイアウト、MUIテーマの色、
 余白、境界線などの実装上の細部は、既存Frontendの表記規則と画面確認結果に基づいて

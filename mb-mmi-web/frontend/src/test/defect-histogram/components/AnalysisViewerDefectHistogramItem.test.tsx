@@ -24,6 +24,7 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 		render(
 			<AnalysisViewerDefectHistogramItem
 				field="width"
+				valueUnit="nm"
 				result={null}
 				status="loading"
 				error={null}
@@ -38,6 +39,7 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 		const { rerender } = render(
 			<AnalysisViewerDefectHistogramItem
 				field="width"
+				valueUnit="nm"
 				result={null}
 				status="empty"
 				error={null}
@@ -49,6 +51,7 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 		rerender(
 			<AnalysisViewerDefectHistogramItem
 				field="width"
+				valueUnit="nm"
 				result={null}
 				status="error"
 				error="Histogram unavailable."
@@ -70,6 +73,7 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 		const { container } = render(
 			<AnalysisViewerDefectHistogramItem
 				field="width"
+				valueUnit="nm"
 				result={result}
 				status="ready"
 				error={null}
@@ -135,13 +139,47 @@ describe("AnalysisViewerDefectHistogramItem states", () => {
 				getCategoryLabel={(categoryNo) => `CAT${categoryNo}`}
 				index={0}
 				step={0.01}
+				valueUnit="nm"
 			/>,
 		);
 
-		expect(await screen.findByText("0 ～ 5")).toBeTruthy();
+		expect(await screen.findByText("0 nm ～ 5 nm")).toBeTruthy();
 		expect(screen.getByText("Total: 1,001")).toBeTruthy();
 		expect(screen.getByText("CAT1: 1,000 (99.9%)")).toBeTruthy();
 		expect(screen.getByText("CAT2: 1 (<0.1%)")).toBeTruthy();
 		expect(screen.queryByText(/CAT3:/)).toBeNull();
+	});
+
+	it("shows no unit for unitless fields and px squared for area", () => {
+		const tooltipProps = {
+			result: {
+				dataMin: 0,
+				dataMax: 5,
+				edges: [0, 5],
+				counts: [1],
+				categories: [],
+				matchedCount: 1,
+				numericValueCount: 1,
+			},
+			categories: [],
+			getCategoryLabel: (categoryNo: number) => `CAT${categoryNo}`,
+			index: 0,
+			step: 0.01,
+		};
+		const { rerender } = render(
+			<AnalysisViewerHistogramTooltipContent
+				{...tooltipProps}
+				valueUnit={null}
+			/>,
+		);
+		expect(screen.getByText("0 ～ 5")).toBeTruthy();
+
+		rerender(
+			<AnalysisViewerHistogramTooltipContent
+				{...tooltipProps}
+				valueUnit="px²"
+			/>,
+		);
+		expect(screen.getByText("0 px² ～ 5 px²")).toBeTruthy();
 	});
 });

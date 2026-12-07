@@ -112,7 +112,7 @@ describe("ValueRangeFilterItem", () => {
 
 		const dialog = screen.getByRole("dialog");
 		expect(within(dialog).getByText("Histogram details: width")).toBeTruthy();
-		expect(within(dialog).getByText("1 ～ 2")).toBeTruthy();
+		expect(within(dialog).getByText("1 nm ～ 2 nm")).toBeTruthy();
 		expect(within(dialog).getByText("Total")).toBeTruthy();
 		expect(within(dialog).getByText("CAT1")).toBeTruthy();
 		expect(within(dialog).getByText("2 (100.0%)")).toBeTruthy();
@@ -127,6 +127,7 @@ describe("ValueRangeFilterItem", () => {
 		fireEvent.change(lowerInput, { target: { value: "1.5" } });
 		fireEvent.blur(lowerInput);
 		expect(onRangeChange).toHaveBeenCalledWith({ lower: 1.5, upper: 3 });
+		expect(within(dialog).getAllByText("nm")).toHaveLength(2);
 
 		rerender(
 			<ValueRangeFilterItem
@@ -143,6 +144,26 @@ describe("ValueRangeFilterItem", () => {
 		});
 		expect((rowLowerInput as HTMLInputElement).value).toBe("1.5");
 		expect((dialogLowerInput as HTMLInputElement).value).toBe("1.5");
+	});
+
+	it("switches displayed units with the field without changing the range values", () => {
+		const onRangeChange = vi.fn();
+		const { rerender, props } = renderItem(createModel(), onRangeChange);
+		expect(screen.getAllByText("nm")).toHaveLength(2);
+
+		const areaModel = createModel({
+			field: "area",
+			selectedRange: { lower: 1, upper: 3 },
+		});
+		rerender(<ValueRangeFilterItem {...props} model={areaModel} />);
+		expect(screen.queryByText("nm")).toBeNull();
+		expect(screen.getAllByText("px²")).toHaveLength(2);
+
+		fireEvent.change(screen.getByRole("spinbutton", { name: "Lower" }), {
+			target: { value: "1.5" },
+		});
+		fireEvent.blur(screen.getByRole("spinbutton", { name: "Lower" }));
+		expect(onRangeChange).toHaveBeenCalledWith({ lower: 1.5, upper: 3 });
 	});
 
 	it("shows the row error in the detail dialog without enabling its range editor", () => {

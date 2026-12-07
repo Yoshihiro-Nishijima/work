@@ -22,12 +22,13 @@ import { useDefectHistogramCategories } from "../hooks/useDefectHistogramCategor
 import type {
 	DefectHistogramField,
 	DefectHistogramResult,
+	HistogramValueUnit,
 	NumericRange,
 	ValueRangeFilterItemStatus,
 } from "../types";
 import { mapDefectHistogramChartData } from "../utils/mapDefectHistogram";
 import {
-	formatHistogramValue,
+	formatHistogramValueWithUnit,
 	getHistogramStep,
 	histogramPercent,
 } from "../utils/rangeValues";
@@ -36,6 +37,7 @@ import { RangeSlider } from "./RangeSlider";
 
 type Props = {
 	field: DefectHistogramField;
+	valueUnit: HistogramValueUnit;
 	result: DefectHistogramResult | null;
 	status: ValueRangeFilterItemStatus;
 	error: string | null;
@@ -57,6 +59,7 @@ const formatPercentage = (count: number, total: number): string => {
 
 export const AnalysisViewerHistogramDetailsDialog = ({
 	field,
+	valueUnit,
 	result,
 	status,
 	error,
@@ -110,6 +113,7 @@ export const AnalysisViewerHistogramDetailsDialog = ({
 				getCategoryLabel={(categoryNo) => getCategory(categoryNo).label}
 				index={index}
 				step={step}
+				valueUnit={valueUnit}
 			/>
 		);
 	};
@@ -170,6 +174,7 @@ export const AnalysisViewerHistogramDetailsDialog = ({
 								<RangeSlider
 									dataRange={dataRange}
 									selectedRange={selectedRange}
+									valueUnit={valueUnit}
 									disabled={disabled || status !== "ready"}
 									onChange={onRangeChange}
 								/>
@@ -204,8 +209,9 @@ export const AnalysisViewerHistogramDetailsDialog = ({
 										return (
 											<TableRow key={`${lower}-${upper}`}>
 												<TableCell sx={{ whiteSpace: "nowrap" }}>
-													{formatHistogramValue(lower, step)} ～{" "}
-													{formatHistogramValue(upper, step)}
+													{formatHistogramValueWithUnit(lower, step, valueUnit)}{" "}
+													～{" "}
+													{formatHistogramValueWithUnit(upper, step, valueUnit)}
 												</TableCell>
 												<TableCell align="right">
 													{total.toLocaleString()}

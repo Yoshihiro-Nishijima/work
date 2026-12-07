@@ -1,9 +1,18 @@
-import { Box, Slider, TextField, Typography } from "@mui/material";
+import {
+	Box,
+	InputAdornment,
+	Slider,
+	TextField,
+	Typography,
+} from "@mui/material";
 import { useEffect, useState } from "react";
 
-import type { NumericRange } from "../types/analysisViewerHistogram";
+import type {
+	HistogramValueUnit,
+	NumericRange,
+} from "../types/analysisViewerHistogram";
 import {
-	formatHistogramValue,
+	formatHistogramValueWithUnit,
 	getHistogramStep,
 	snapHistogramInput,
 } from "../utils/rangeValues";
@@ -11,6 +20,7 @@ import {
 type Props = {
 	dataRange: NumericRange | null;
 	selectedRange: NumericRange | null;
+	valueUnit: HistogramValueUnit;
 	disabled: boolean;
 	onChange: (range: NumericRange) => void;
 };
@@ -18,6 +28,7 @@ type Props = {
 export const RangeSlider = ({
 	dataRange,
 	selectedRange,
+	valueUnit,
 	disabled,
 	onChange,
 }: Props): JSX.Element => {
@@ -89,7 +100,7 @@ export const RangeSlider = ({
 				value={value}
 				valueLabelDisplay="auto"
 				valueLabelFormat={(rangeValue) =>
-					formatHistogramValue(rangeValue, step)
+					formatHistogramValueWithUnit(rangeValue, step, valueUnit)
 				}
 				onChange={(_, nextValue) => {
 					if (
@@ -109,6 +120,12 @@ export const RangeSlider = ({
 					size="small"
 					disabled={isDisabled}
 					value={lowerInput}
+					InputProps={{
+						endAdornment:
+							valueUnit == null ? undefined : (
+								<InputAdornment position="end">{valueUnit}</InputAdornment>
+							),
+					}}
 					inputProps={{ min: minimum, max: value[1], step }}
 					onChange={(event) => setLowerInput(event.target.value)}
 					onBlur={() => commitEndpoint("lower")}
@@ -120,6 +137,12 @@ export const RangeSlider = ({
 					size="small"
 					disabled={isDisabled}
 					value={upperInput}
+					InputProps={{
+						endAdornment:
+							valueUnit == null ? undefined : (
+								<InputAdornment position="end">{valueUnit}</InputAdornment>
+							),
+					}}
 					inputProps={{ min: value[0], max: dataRange.upper, step }}
 					onChange={(event) => setUpperInput(event.target.value)}
 					onBlur={() => commitEndpoint("upper")}

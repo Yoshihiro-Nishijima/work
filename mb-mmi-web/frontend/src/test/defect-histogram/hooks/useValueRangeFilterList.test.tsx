@@ -125,6 +125,19 @@ describe("useValueRangeFilterList", () => {
 			lower: 3,
 			upper: 8,
 		});
+		await waitFor(() => {
+			const heightQuery = vi
+				.mocked(provider.getHistogram)
+				.mock.calls.map(([query]) => query)
+				.find(
+					(query) =>
+						query.field === "height" &&
+						query.conditions.sliderConditions.length > 0,
+				);
+			expect(heightQuery?.conditions.sliderConditions).toEqual([
+				{ field: "abnormality", lower: 3, upper: 8 },
+			]);
+		});
 
 		rerender({
 			...options,

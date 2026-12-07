@@ -10,6 +10,8 @@ export type NumericRange = {
 	upper: number;
 };
 
+export type HistogramValueUnit = "nm" | "px²" | null;
+
 export type SliderCondition = NumericRange & {
 	field: DefectHistogramField;
 };

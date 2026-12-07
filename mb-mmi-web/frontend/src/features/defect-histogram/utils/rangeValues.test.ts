@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
 	formatHistogramValue,
+	formatHistogramValueWithUnit,
 	getHistogramBinRange,
 	getHistogramStep,
+	getHistogramValueUnit,
 	histogramCountFromLog,
 	histogramLogCount,
 	histogramPercent,
@@ -16,6 +18,18 @@ describe("histogram range value helpers", () => {
 		const step = getHistogramStep(10, 20);
 		expect(step).toBe(0.02);
 		expect(formatHistogramValue(10.123, step)).toBe("10.12");
+	});
+
+	it("maps only the specified histogram fields to display units", () => {
+		expect(getHistogramValueUnit("width")).toBe("nm");
+		expect(getHistogramValueUnit("height")).toBe("nm");
+		expect(getHistogramValueUnit("area")).toBe("px²");
+		expect(getHistogramValueUnit("abnormality")).toBeNull();
+		expect(getHistogramValueUnit("gray")).toBeNull();
+		expect(getHistogramValueUnit("grayDiff")).toBeNull();
+		expect(getHistogramValueUnit("coordX")).toBeNull();
+		expect(formatHistogramValueWithUnit(28, 1, "px²")).toBe("28 px²");
+		expect(formatHistogramValueWithUnit(28, 1, null)).toBe("28");
 	});
 
 	it("rejects empty and non-finite numeric input", () => {

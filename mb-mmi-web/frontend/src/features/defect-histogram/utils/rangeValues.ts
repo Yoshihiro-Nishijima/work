@@ -1,3 +1,5 @@
+import type { DefectHistogramField, HistogramValueUnit } from "../types";
+
 const decimalPlaces = (value: number): number => {
 	const [coefficient = "", exponentText = "0"] = value.toString().split("e");
 	const fractionLength = coefficient.split(".")[1]?.length ?? 0;
@@ -11,6 +13,29 @@ export const formatHistogramValue = (value: number, step: number): string =>
 	value.toLocaleString("ja-JP", {
 		maximumFractionDigits: decimalPlaces(step),
 	});
+
+export const getHistogramValueUnit = (
+	field: DefectHistogramField,
+): HistogramValueUnit => {
+	switch (field) {
+		case "width":
+		case "height":
+			return "nm";
+		case "area":
+			return "px²";
+		default:
+			return null;
+	}
+};
+
+export const formatHistogramValueWithUnit = (
+	value: number,
+	step: number,
+	valueUnit: HistogramValueUnit,
+): string => {
+	const formattedValue = formatHistogramValue(value, step);
+	return valueUnit == null ? formattedValue : `${formattedValue} ${valueUnit}`;
+};
 
 export const snapHistogramInput = (
 	input: string,

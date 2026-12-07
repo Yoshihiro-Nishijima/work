@@ -20,6 +20,7 @@ import {
 	type ValueRangeFilterItemModel,
 	isDefectHistogramField,
 } from "../types";
+import { getHistogramValueUnit } from "../utils/rangeValues";
 import { AnalysisViewerDefectHistogramItem } from "./AnalysisViewerDefectHistogramItem";
 import { AnalysisViewerHistogramDetailsDialog } from "./AnalysisViewerHistogramDetailsDialog";
 import { RangeSlider } from "./RangeSlider";
@@ -52,6 +53,8 @@ export const ValueRangeFilterItem = ({
 }: Props): JSX.Element => {
 	const isSnapshotLoading = snapshotStatus === "preparing";
 	const status = isSnapshotLoading ? "loading" : model.status;
+	const valueUnit =
+		model.field == null ? null : getHistogramValueUnit(model.field);
 	const [detailsOpen, setDetailsOpen] = useState(false);
 	const handleFieldChange = (event: SelectChangeEvent<string>): void => {
 		const value = event.target.value;
@@ -123,6 +126,7 @@ export const ValueRangeFilterItem = ({
 				<>
 					<AnalysisViewerDefectHistogramItem
 						field={model.field}
+						valueUnit={valueUnit}
 						result={model.result}
 						status={status}
 						error={model.error}
@@ -132,12 +136,14 @@ export const ValueRangeFilterItem = ({
 						<RangeSlider
 							dataRange={model.dataRange}
 							selectedRange={model.selectedRange}
+							valueUnit={valueUnit}
 							disabled={disabled || status !== "ready"}
 							onChange={onRangeChange}
 						/>
 					)}
 					<AnalysisViewerHistogramDetailsDialog
 						field={model.field}
+						valueUnit={valueUnit}
 						result={model.result}
 						status={status}
 						error={model.error}

@@ -15,11 +15,12 @@ import { useDefectHistogramCategories } from "../hooks/useDefectHistogramCategor
 import type {
 	DefectHistogramField,
 	DefectHistogramResult,
+	HistogramValueUnit,
 	ValueRangeFilterItemStatus,
 } from "../types";
 import { mapDefectHistogramChartData } from "../utils/mapDefectHistogram";
 import {
-	formatHistogramValue,
+	formatHistogramValueWithUnit,
 	getHistogramStep,
 	histogramPercent,
 } from "../utils/rangeValues";
@@ -30,6 +31,7 @@ type TooltipContentProps = {
 	getCategoryLabel: (categoryNo: number) => string;
 	index: number;
 	step: number;
+	valueUnit: HistogramValueUnit;
 };
 
 export const AnalysisViewerHistogramTooltipContent = ({
@@ -38,6 +40,7 @@ export const AnalysisViewerHistogramTooltipContent = ({
 	getCategoryLabel,
 	index,
 	step,
+	valueUnit,
 }: TooltipContentProps): JSX.Element | null => {
 	const lower = result.edges[index];
 	const upper = result.edges[index + 1];
@@ -51,8 +54,8 @@ export const AnalysisViewerHistogramTooltipContent = ({
 	return (
 		<Box sx={{ p: 1 }}>
 			<Typography variant="caption" display="block">
-				{formatHistogramValue(lower, step)} ～{" "}
-				{formatHistogramValue(upper, step)}
+				{formatHistogramValueWithUnit(lower, step, valueUnit)} ～{" "}
+				{formatHistogramValueWithUnit(upper, step, valueUnit)}
 			</Typography>
 			<Typography variant="caption" display="block" fontWeight="bold">
 				Total: {total.toLocaleString()}
@@ -78,6 +81,7 @@ export const AnalysisViewerHistogramTooltipContent = ({
 
 type Props = {
 	field: DefectHistogramField;
+	valueUnit: HistogramValueUnit;
 	result: DefectHistogramResult | null;
 	status: ValueRangeFilterItemStatus;
 	error: string | null;
@@ -86,6 +90,7 @@ type Props = {
 
 export const AnalysisViewerDefectHistogramItem = ({
 	field,
+	valueUnit,
 	result,
 	status,
 	error,
@@ -135,6 +140,7 @@ export const AnalysisViewerDefectHistogramItem = ({
 				getCategoryLabel={(categoryNo) => getCategory(categoryNo).label}
 				index={index}
 				step={step}
+				valueUnit={valueUnit}
 			/>
 		);
 	};
